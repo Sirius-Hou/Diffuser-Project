@@ -1,0 +1,73 @@
+{
+  "config": {
+    "name": "blocked_main_lag_ours",
+    "description": "Exploratory ablation, not pre-registered (added 2026-11-28): the main scenarios with ours (corners) plus the lag trigger at 1.0, the same trigger main_lag_line gives astar_line. Removes the confound in \"astar_line+lag 29/29 vs ours 25/29\": both now have the lag trigger, only the leg planner differs. Run on macOS with the MuJoCo-3 shim on CPU (mac_check reproduces the VM B0 and ours outcomes exactly).",
+    "env": "maze2d-large-v1",
+    "diffusion_loadpath": "diffusion/H384_T256",
+    "diffusion_epoch": "latest",
+    "device": "cpu",
+    "torch_threads": 4,
+    "success_radius": 0.5,
+    "scenarios": {
+      "seed_start": 1000,
+      "max_seeds": 400,
+      "n_full": 50,
+      "n_partial": 0,
+      "t_appear": [
+        60,
+        100,
+        140
+      ],
+      "min_ahead_cells": 2,
+      "partial_frac": 0.5,
+      "random_goal": true,
+      "min_goal_cells": 8
+    },
+    "n_samples": 16,
+    "k": 10,
+    "k_fixed": 100,
+    "max_triggers": 10,
+    "check_margin": 0.05,
+    "replan_horizon": "remaining",
+    "budget_slack_steps": 40,
+    "steps_per_cell": 32,
+    "min_horizon": 32,
+    "max_leg_cells": 4,
+    "waypoint_radius": 0.5,
+    "leg_grace_steps": 20,
+    "replan_seed_offset": 500000,
+    "oracle_kp": 5.0,
+    "oracle_vmax": 3.0,
+    "oracle_kv": 1.0,
+    "waypoint_mode": "corners",
+    "n_samples_leg": 8,
+    "leg_start_at_rest": true,
+    "save_png": true,
+    "out": "experiments/blocked/results/main_lag_ours",
+    "lag_trigger": 1.0
+  },
+  "config_path": "experiments/blocked/configs/main_lag_ours.json",
+  "method": "ours",
+  "seeds": [
+    1011,
+    1015,
+    1019,
+    1028,
+    1045
+  ],
+  "git_commit": "288f71d",
+  "started": "2026-11-28 06:55:37",
+  "python": "3.11.18",
+  "max_episode_steps": 800,
+  "target": [
+    7.0,
+    9.0
+  ],
+  "diffusion_epoch": 1960000,
+  "horizon": 384,
+  "n_diffusion_steps": 256,
+  "device": "cpu",
+  "torch_threads": 4,
+  "torch_version": "2.5.1",
+  "load_time_s": 12.628457041981164
+}

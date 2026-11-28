@@ -25,7 +25,7 @@ def main():
     m['OLagCI'] = f"{lag['longer']['lo'] * 100:.0f}--{lag['longer']['hi'] * 100:.0f}"
     m['OLagSame'] = f"{lag['same']['k']}/{lag['same']['n']}"
     m['OLagHit'] = str(lag['longer']['hit'])
-    m['OLagTime'] = f"{lag['longer']['plan_s']:.0f}"
+    m['OLagTime'] = '--'                    # run on another CPU: planning seconds not comparable with the VM
     m['OLagSteps'] = f"{lag['longer']['steps']:.0f}" if lag['longer']['steps'] else '--'
     for key, name in (('ours (corners) + lag vs ours (corners)', 'LagVsOurs'),
                       ('A*-line + lag vs ours (corners) + lag', 'LineVsLag'),

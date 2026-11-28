@@ -1,0 +1,13 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[ diffuser/environments/registration ] WARNING: not registering diffuser environments
+[ utils/colab ] Warning: not importing colab dependencies
+[ours] model epoch 1960000 on cpu | 7 scenarios
+[ours] seed 1022 | full    at   4,6 | success=True  | steps=742 | replans=14 | samples=121 | plan 396.9s | 
+[ours] seed 1027 | full    at   1,6 | success=True  | steps=552 | replans=11 | samples= 89 | plan 80.8s | 
+[ours] seed 1031 | full    at   1,7 | success=True  | steps=427 | replans= 9 | samples= 81 | plan 384.6s | 
+[ours] seed 1036 | full    at   3,6 | success=True  | steps=463 | replans= 1 | samples= 17 | plan 332.1s | 
+[ours] seed 1041 | full    at   5,8 | success=True  | steps=503 | replans= 4 | samples= 41 | plan 344.4s | 
+[ours] seed 1044 | full    at   5,7 | success=True  | steps=481 | replans=10 | samples= 89 | plan 372.6s | 
+[ours] seed 1050 | full    at   2,4 | success=True  | steps=533 | replans= 7 | samples= 65 | plan 311.7s | 
+[ours] done: 7 episodes in 2214.6s -> experiments/blocked/results/main_lag_ours/ours

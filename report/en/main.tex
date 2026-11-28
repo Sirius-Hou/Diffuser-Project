@@ -24,7 +24,14 @@ budget it cannot create detours (zero in every such scenario, as Eq.~\eqref{eq:b
 \ERoLLCost--\ERoLSCost{} of the cost of full samples and A* could take over sooner. A sweep of the check step
 shows the gain holds from step 24 to 96; at step 8 the estimate is still too noisy and valid samples are lost.
 \ERclosed}
-\newcommand{\LagResults}{[PENDING]}
+\newcommand{\LagResults}{Adding the lag trigger to ours (corners) removes the confound in Table~\ref{tab:main} but
+changes little: \OLagLong{} on longer detours and \OLagSame{} on the rest, rescuing one scenario in which the
+ball was stuck behind a wall (\LagVsOursA{} vs.\ \LagVsOursB{} discordant). With the same trigger and the same
+corner waypoints, straight-line legs still win (\LineVsLagA{} vs.\ \LineVsLagB{} discordant, $p=\LineVsLagP$);
+all three remaining failures of the Diffuser legs are timeouts, since they reach the goal more slowly (median
+\OLagSteps{} vs.\ 475 steps) and cost about three times the planning time (75 vs.\ 23\,s on the virtual
+machine). Once A* has fixed the corridor and its corners, the learned legs add nothing in this fully actuated
+maze.}
 \newcommand{\ERclosed}{In closed loop on the 29 primary scenarios (Apple GPU, with B2 re-run there as the paired
 baseline), B2-ER succeeds in \ERcER{} against \ERcBT{} for B2 (\ERcOnlyER{} vs.\ \ERcOnlyBT{} discordant,
 $p=\ERcP$, not significant), hits the obstacle in \ERcHitER{} vs.\ \ERcHitBT{} episodes and uses \ERcNfeCut\%
@@ -222,9 +229,10 @@ from all tuning probes); 4 are dropped because the oracle's ball was already ins
 Before running it we registered one primary comparison, B2 vs.\ ours (junctions) on the 29 longer-detour
 scenarios, with a two-sided exact McNemar test at $\alpha=0.05$ and Wilson 95\% intervals; everything else is
 secondary or exploratory. Main runs used an 8-core CPU virtual machine. Extension runs (ours\,+\,lag, B2-ER)
-used an Apple M3 Pro: its CPU runs reproduce the virtual machine episode for episode (B0: 50/50 identical
-outcomes and step counts), whereas its GPU draws different random numbers, so B2-ER is compared with B2
-re-run on the same GPU. Metrics are success, obstacle collision, wall contacts, steps, replans, NFE and
+used an Apple M3 Pro with a MuJoCo~3 port of the environment. Its CPU runs reproduce the virtual machine: B0
+matches in 50/50 outcomes and step counts, and ours\,+\,lag matches ours in all 36 episodes where the lag
+trigger never fires (same outcome and samples; steps within one). Its GPU draws different random numbers, so
+B2-ER is compared with B2 re-run on the same GPU. Metrics are success, obstacle collision, wall contacts, steps, replans, NFE and
 planning time.
 
 \section{Results}
@@ -243,7 +251,7 @@ $t=0.6$\,s. (b) A* on the maze graph without the blocked cell gives a route 12 c
 \centering
 \caption{Main set: success and cost on 46 paired scenarios (29 need a longer detour, 17 have an equally short
 alternative). Hit: obstacle collisions on the 29. Time: mean planning seconds per episode on the 29.
-$^\dagger$Exploratory, not pre-registered.}
+$^\dagger$Exploratory, not pre-registered; run on another CPU, so its time is not comparable.}
 \label{tab:main}
 \setlength{\tabcolsep}{2.5pt}
 \footnotesize
@@ -360,7 +368,8 @@ prior has nothing to add once corners are given. Environments where a straight r
 thresholds such as the 6/8-cell split and the lag threshold were chosen on probes; the limit experiments start
 from rest and score plans offline; the commitment analysis does not explain what sets each scenario's corridor
 probability; the guidance cost is hand-written rather than learned; early rejection and ours\,+\,lag are
-exploratory and were run on a different machine (CPU runs identical, GPU runs a separate draw); partial
+exploratory and were run on a different machine (CPU runs
+matching the virtual machine, GPU runs a separate draw); partial
 blockage remains unsolved at the execution level.
 
 \section{Conclusion}

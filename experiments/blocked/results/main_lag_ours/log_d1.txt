@@ -1,0 +1,11 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[ diffuser/environments/registration ] WARNING: not registering diffuser environments
+[ utils/colab ] Warning: not importing colab dependencies
+[ours] model epoch 1960000 on cpu | 5 scenarios
+[ours] seed 1011 | full    at   1,8 | success=True  | steps=404 | replans= 1 | samples= 17 | plan 273.1s | 
+[ours] seed 1015 | full    at   1,6 | success=True  | steps=465 | replans= 1 | samples= 17 | plan 265.6s | 
+[ours] seed 1019 | full    at   7,5 | success=True  | steps=497 | replans= 1 | samples= 17 | plan 267.0s | 
+[ours] seed 1028 | full    at   7,6 | success=True  | steps=422 | replans= 1 | samples= 17 | plan 191.4s | 
+[ours] seed 1045 | full    at   6,8 | success=True  | steps=500 | replans= 7 | samples= 57 | plan 17.9s | 
+[ours] done: 5 episodes in 1009.8s -> experiments/blocked/results/main_lag_ours/ours
