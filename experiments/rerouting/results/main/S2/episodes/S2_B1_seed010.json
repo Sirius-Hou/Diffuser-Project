@@ -1,0 +1,413 @@
+{
+  "method": "B1",
+  "env": "maze2d-large-v1",
+  "seed": 10,
+  "scenario": "S2",
+  "obstacle": "5,7@111",
+  "start_x": 4.854264128653349,
+  "start_y": 3.70415038987188,
+  "start_cell": "5,4",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 5.714035834913703,
+  "shortest_path_cells": 11,
+  "detour_path_cells": 23,
+  "success": false,
+  "first_success_step": null,
+  "final_dist_to_goal": 7.215188498585348,
+  "min_dist_to_goal": 2.8001359120360636,
+  "reached_goal_ignoring_collision": false,
+  "steps": 800,
+  "d4rl_return": 0.0,
+  "planning_time_s": 825.9382965808618,
+  "planning_time_max_s": 72.52659904200118,
+  "n_plans": 32,
+  "n_samples": 249,
+  "n_replans": 31,
+  "n_checks": 0,
+  "n_triggers": 0,
+  "n_all_collide": 25,
+  "n_astar": 0,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": 25,
+  "episode_time_s": 829.2383380419924,
+  "path_length": 26.692736243827078,
+  "path_length_to_success": null,
+  "exec_cells_visited": 27,
+  "wall_contact_steps": 26,
+  "wall_contact_events": 4,
+  "obstacle_collisions": 0,
+  "obstacle_collision_step": null,
+  "last_plan_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "timeout_still_moving",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 111,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          5,
+          7
+        ],
+        "t_appear": 111,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          4.3,
+          6.3
+        ],
+        "hi": [
+          5.3,
+          7.3
+        ]
+      }
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 38.032953207963146
+    },
+    {
+      "t": 25,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 19.879503583011683
+    },
+    {
+      "t": 50,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 17.833500000007916
+    },
+    {
+      "t": 75,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 19.48176095902454
+    },
+    {
+      "t": 100,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 18.123320124985185
+    },
+    {
+      "t": 125,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 22.884732500009704,
+      "all_collide": true
+    },
+    {
+      "t": 150,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 1,
+      "time_s": 21.05979483301053
+    },
+    {
+      "t": 175,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 23.654709915979765,
+      "all_collide": true
+    },
+    {
+      "t": 200,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 72.52659904200118,
+      "all_collide": true
+    },
+    {
+      "t": 225,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 62.219674166990444,
+      "all_collide": true
+    },
+    {
+      "t": 250,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 26.848204292007722,
+      "all_collide": true
+    },
+    {
+      "t": 275,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 25.169275457970798,
+      "all_collide": true
+    },
+    {
+      "t": 300,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 18.794300750014372,
+      "all_collide": true
+    },
+    {
+      "t": 325,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 24.458611791953444,
+      "all_collide": true
+    },
+    {
+      "t": 350,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 24.472132249968126,
+      "all_collide": true
+    },
+    {
+      "t": 375,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 23.22584437497426,
+      "all_collide": true
+    },
+    {
+      "t": 400,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 24.33101700001862,
+      "all_collide": true
+    },
+    {
+      "t": 425,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 20.583331541973166,
+      "all_collide": true
+    },
+    {
+      "t": 450,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 23.18929179100087,
+      "all_collide": true
+    },
+    {
+      "t": 475,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 24.18674541602377,
+      "all_collide": true
+    },
+    {
+      "t": 500,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 24.53642433299683,
+      "all_collide": true
+    },
+    {
+      "t": 525,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 20.68757754197577,
+      "all_collide": true
+    },
+    {
+      "t": 550,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 22.557193957967684,
+      "all_collide": true
+    },
+    {
+      "t": 575,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 19.515313207986765,
+      "all_collide": true
+    },
+    {
+      "t": 600,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 22.370209750020877,
+      "all_collide": true
+    },
+    {
+      "t": 625,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 23.785005999961868,
+      "all_collide": true
+    },
+    {
+      "t": 650,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 24.809301208006218,
+      "all_collide": true
+    },
+    {
+      "t": 675,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 1,
+      "time_s": 24.82937900000252
+    },
+    {
+      "t": 700,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 20.893011042033322,
+      "all_collide": true
+    },
+    {
+      "t": 725,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 20.30840216699289,
+      "all_collide": true
+    },
+    {
+      "t": 750,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 23.534550708020106,
+      "all_collide": true
+    },
+    {
+      "t": 775,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 27.1566246660077,
+      "all_collide": true
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        5,
+        7
+      ],
+      "t_appear": 111,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        4.3,
+        6.3
+      ],
+      "hi": [
+        5.3,
+        7.3
+      ]
+    }
+  ]
+}

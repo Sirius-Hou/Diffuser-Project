@@ -1,0 +1,32 @@
+{
+  "name": "rerouting_smoke",
+  "description": "Smoke test: every scenario and method, seed 0, N=8. Checks the loop end to end and times one episode per method.",
+  "env": "maze2d-large-v1",
+  "diffusion_loadpath": "diffusion/H384_T256",
+  "diffusion_epoch": "latest",
+  "device": "cpu",
+  "torch_threads": 8,
+  "scenario_file": "experiments/rerouting/scenarios.json",
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "ours_chain",
+    "ours_inpaint",
+    "oracle"
+  ],
+  "seeds": [
+    0
+  ],
+  "success_radius": 0.5,
+  "check_every": 25,
+  "n_samples": 8,
+  "save_png": true,
+  "out": "experiments/rerouting/results/smoke"
+}

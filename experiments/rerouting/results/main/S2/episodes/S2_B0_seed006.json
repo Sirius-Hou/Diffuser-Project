@@ -1,0 +1,117 @@
+{
+  "method": "B0",
+  "env": "maze2d-large-v1",
+  "seed": 6,
+  "scenario": "S2",
+  "obstacle": "5,7@111",
+  "start_x": 4.8785720302872,
+  "start_y": 3.766395961060235,
+  "start_cell": "5,4",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 5.64721771026108,
+  "shortest_path_cells": 11,
+  "detour_path_cells": 23,
+  "success": false,
+  "first_success_step": null,
+  "final_dist_to_goal": 3.638103095212059,
+  "min_dist_to_goal": 2.933912817328252,
+  "reached_goal_ignoring_collision": false,
+  "steps": 206,
+  "d4rl_return": 0.0,
+  "planning_time_s": 3.7470316250110045,
+  "planning_time_max_s": 3.7470316250110045,
+  "n_plans": 1,
+  "n_samples": 1,
+  "n_replans": 0,
+  "n_checks": 0,
+  "n_triggers": 0,
+  "n_all_collide": 0,
+  "n_astar": 0,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": null,
+  "episode_time_s": 3.7642365420470014,
+  "path_length": 6.902500150816568,
+  "path_length_to_success": null,
+  "exec_cells_visited": 7,
+  "wall_contact_steps": 0,
+  "wall_contact_events": 0,
+  "obstacle_collisions": 1,
+  "obstacle_collision_step": 206,
+  "last_plan_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "obstacle_collision",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 111,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          5,
+          7
+        ],
+        "t_appear": 111,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          4.3,
+          6.3
+        ],
+        "hi": [
+          5.3,
+          7.3
+        ]
+      }
+    },
+    {
+      "t": 206,
+      "type": "obstacle_collision",
+      "xy": [
+        4.654130010316705,
+        6.219228861827197
+      ]
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 3.7470316250110045
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        5,
+        7
+      ],
+      "t_appear": 111,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        4.3,
+        6.3
+      ],
+      "hi": [
+        5.3,
+        7.3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "config": {
+    "check_every": 25,
+    "n_samples": 8,
+    "replan_horizon": 384,
+    "check_on_appear": false,
+    "collision_inflate": 0.1,
+    "waypoint_mode": "greedy",
+    "blocked_min_gap": Infinity,
+    "leg_steps_per_cell": 30.0,
+    "arrival_frac": 0.94,
+    "leg_h_min": 48,
+    "leg_h_max": 384,
+    "waypoint_radius": 0.5,
+    "leg_grace": 60,
+    "leg_end": "full",
+    "inpaint_horizon": "fixed",
+    "inpaint_window": 0,
+    "stop_on_collision": true,
+    "stop_on_success": true,
+    "oracle_kp": 10.0,
+    "oracle_kd": 1.0,
+    "oracle_switch_radius": 0.4,
+    "name": "rerouting_main",
+    "description": "Main comparison: 4 scenarios x 13 seeds = 52 episodes per method (proposal: ~50 per method). Same k and N for B1/B2/ours.",
+    "env": "maze2d-large-v1",
+    "diffusion_loadpath": "diffusion/H384_T256",
+    "diffusion_epoch": "latest",
+    "device": "cpu",
+    "torch_threads": 2,
+    "scenario_file": "experiments/rerouting/scenarios.json",
+    "scenarios": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "methods": [
+      "B0",
+      "B1",
+      "B2",
+      "ours_chain",
+      "ours_inpaint",
+      "oracle"
+    ],
+    "seed_start": 0,
+    "n_episodes": 13,
+    "success_radius": 0.5,
+    "save_png": true,
+    "out": "experiments/rerouting/results/main"
+  },
+  "config_path": "experiments/rerouting/configs/main.json",
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "ours_chain",
+    "oracle"
+  ],
+  "scenarios": {
+    "S1": {
+      "description": "full block, detour +8 cells around the top-right",
+      "start_cell": [
+        1,
+        1
+      ],
+      "obstacles": [
+        {
+          "cell": [
+            5,
+            6
+          ],
+          "t_appear": 138,
+          "frac": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "shortest_cells": 14,
+      "detour_cells": 22,
+      "obstacle_route_index": 9,
+      "t_appear_calibration": {
+        "lead_cells": 3,
+        "pilot_steps": [
+          182,
+          138,
+          141,
+          144,
+          147
+        ],
+        "used": "min"
+      }
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "git_commit": "ea1b336",
+  "started": "2026-11-11 01:00:45",
+  "python": "3.11.18",
+  "max_episode_steps": 800,
+  "target": [
+    7.0,
+    9.0
+  ],
+  "diffusion_epoch": 1960000,
+  "horizon": 384,
+  "n_diffusion_steps": 256,
+  "device": "cpu",
+  "torch_threads": 2,
+  "torch_version": "2.5.1",
+  "load_time_s": 23.397847500047646
+}

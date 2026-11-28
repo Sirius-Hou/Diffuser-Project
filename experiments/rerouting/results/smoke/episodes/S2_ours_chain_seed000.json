@@ -1,0 +1,286 @@
+{
+  "method": "ours_chain",
+  "env": "maze2d-large-v1",
+  "seed": 0,
+  "scenario": "S2",
+  "obstacle": "5,7@111",
+  "start_x": 4.809762700785464,
+  "start_y": 3.8430378732744837,
+  "start_cell": "5,4",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 5.602802673961661,
+  "shortest_path_cells": 11,
+  "detour_path_cells": 23,
+  "success": true,
+  "first_success_step": 739,
+  "final_dist_to_goal": 0.4747840210226747,
+  "min_dist_to_goal": 0.4747840210226747,
+  "reached_goal_ignoring_collision": true,
+  "steps": 739,
+  "d4rl_return": 1.0,
+  "planning_time_s": 30.931028081919067,
+  "planning_time_max_s": 8.83521904196823,
+  "n_plans": 5,
+  "n_samples": 33,
+  "n_replans": 1,
+  "n_checks": 25,
+  "n_triggers": 1,
+  "n_all_collide": 1,
+  "n_astar": 1,
+  "n_no_route": 0,
+  "n_legs": 3,
+  "first_replan_step": 125,
+  "episode_time_s": 31.143448291986715,
+  "path_length": 22.922013235072498,
+  "path_length_to_success": 22.922013235072498,
+  "exec_cells_visited": 24,
+  "wall_contact_steps": 79,
+  "wall_contact_events": 3,
+  "obstacle_collisions": 0,
+  "obstacle_collision_step": null,
+  "last_plan_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 111,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          5,
+          7
+        ],
+        "t_appear": 111,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          4.3,
+          6.3
+        ],
+        "hi": [
+          5.3,
+          7.3
+        ]
+      }
+    },
+    {
+      "t": 125,
+      "type": "collision_predicted",
+      "plan_index": 223,
+      "steps_ahead": 98
+    },
+    {
+      "t": 125,
+      "type": "astar",
+      "blocked": [
+        [
+          5,
+          7
+        ]
+      ],
+      "path": [
+        [
+          7,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "waypoints": [
+        [
+          1,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          7,
+          9
+        ]
+      ]
+    },
+    {
+      "t": 351,
+      "type": "waypoint_reached",
+      "cell": [
+        1,
+        8
+      ]
+    },
+    {
+      "t": 538,
+      "type": "waypoint_timeout",
+      "cell": [
+        3,
+        10
+      ]
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 2.2026883749640547
+    },
+    {
+      "t": 125,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 8.83521904196823,
+      "all_collide": true
+    },
+    {
+      "t": 125,
+      "kind": "leg",
+      "target_cell": [
+        1,
+        8
+      ],
+      "is_goal": false,
+      "H": 256,
+      "N": 8,
+      "n_free": 2,
+      "time_s": 7.375573790981434
+    },
+    {
+      "t": 351,
+      "kind": "leg",
+      "target_cell": [
+        3,
+        10
+      ],
+      "is_goal": false,
+      "H": 128,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 5.686330666008871
+    },
+    {
+      "t": 538,
+      "kind": "leg",
+      "target_cell": [
+        7,
+        9
+      ],
+      "is_goal": true,
+      "H": 224,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 6.831216207996476
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        5,
+        7
+      ],
+      "t_appear": 111,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        4.3,
+        6.3
+      ],
+      "hi": [
+        5.3,
+        7.3
+      ]
+    }
+  ]
+}

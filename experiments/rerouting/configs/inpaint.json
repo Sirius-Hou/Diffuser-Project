@@ -1,0 +1,18 @@
+{
+  "name": "rerouting_inpaint",
+  "description": "ours_inpaint (proposal: optional comparison). Expensive when inpainting fails (it replans every k steps), so 3 seeds per scenario. Run once with inpaint_window=0 (single-step pin, as in the doc) and once with inpaint_window=8.",
+  "env": "maze2d-large-v1",
+  "diffusion_loadpath": "diffusion/H384_T256",
+  "diffusion_epoch": "latest",
+  "device": "cpu",
+  "torch_threads": 2,
+  "scenario_file": "experiments/rerouting/scenarios.json",
+  "scenarios": ["S1", "S2", "S3", "S4"],
+  "methods": ["ours_inpaint"],
+  "seeds": [0, 1, 2],
+  "success_radius": 0.5,
+  "check_every": 25,
+  "n_samples": 8,
+  "save_png": true,
+  "out": "experiments/rerouting/results/inpaint_w0"
+}

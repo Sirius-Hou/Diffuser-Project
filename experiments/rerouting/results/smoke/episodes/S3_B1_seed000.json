@@ -1,0 +1,391 @@
+{
+  "method": "B1",
+  "env": "maze2d-large-v1",
+  "seed": 0,
+  "scenario": "S3",
+  "obstacle": "4,6@85",
+  "start_x": 0.809762700785465,
+  "start_y": 2.8430378732744837,
+  "start_cell": "1,3",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 8.730820147644737,
+  "shortest_path_cells": 12,
+  "detour_path_cells": 20,
+  "success": false,
+  "first_success_step": null,
+  "final_dist_to_goal": 3.560237297403301,
+  "min_dist_to_goal": 1.8918082215103085,
+  "reached_goal_ignoring_collision": false,
+  "steps": 800,
+  "d4rl_return": 0.0,
+  "planning_time_s": 244.37282657780452,
+  "planning_time_max_s": 8.896173333982006,
+  "n_plans": 32,
+  "n_samples": 249,
+  "n_replans": 31,
+  "n_checks": 0,
+  "n_triggers": 0,
+  "n_all_collide": 3,
+  "n_astar": 0,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": 25,
+  "episode_time_s": 246.57322712504538,
+  "path_length": 24.10170387611624,
+  "path_length_to_success": null,
+  "exec_cells_visited": 24,
+  "wall_contact_steps": 36,
+  "wall_contact_events": 7,
+  "obstacle_collisions": 0,
+  "obstacle_collision_step": null,
+  "last_plan_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "timeout_still_moving",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 85,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          4,
+          6
+        ],
+        "t_appear": 85,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          3.3,
+          5.3
+        ],
+        "hi": [
+          4.3,
+          6.3
+        ]
+      }
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 1.8858227499877103
+    },
+    {
+      "t": 25,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 8.896173333982006
+    },
+    {
+      "t": 50,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.838718042010441
+    },
+    {
+      "t": 75,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.785183749976568
+    },
+    {
+      "t": 100,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 7.768882917007431,
+      "all_collide": true
+    },
+    {
+      "t": 125,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 7.635608582990244,
+      "all_collide": true
+    },
+    {
+      "t": 150,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 7.705471416004002,
+      "all_collide": true
+    },
+    {
+      "t": 175,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 2,
+      "time_s": 7.701985583000351
+    },
+    {
+      "t": 200,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 6,
+      "time_s": 7.697837165964302
+    },
+    {
+      "t": 225,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 7,
+      "time_s": 7.660072874976322
+    },
+    {
+      "t": 250,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 7,
+      "time_s": 7.663827416021377
+    },
+    {
+      "t": 275,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 3,
+      "time_s": 8.052668957971036
+    },
+    {
+      "t": 300,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.699269666976761
+    },
+    {
+      "t": 325,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.694969208037946
+    },
+    {
+      "t": 350,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 2,
+      "time_s": 7.8293933749664575
+    },
+    {
+      "t": 375,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 8.22665154200513
+    },
+    {
+      "t": 400,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.776258290978149
+    },
+    {
+      "t": 425,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.7200537079479545
+    },
+    {
+      "t": 450,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 6,
+      "time_s": 7.598974999971688
+    },
+    {
+      "t": 475,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.806468416994903
+    },
+    {
+      "t": 500,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 6,
+      "time_s": 7.669874541985337
+    },
+    {
+      "t": 525,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 7,
+      "time_s": 7.70743416598998
+    },
+    {
+      "t": 550,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 6,
+      "time_s": 7.679509541019797
+    },
+    {
+      "t": 575,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 5,
+      "time_s": 7.757994541025255
+    },
+    {
+      "t": 600,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 6,
+      "time_s": 7.804402332985774
+    },
+    {
+      "t": 625,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.756412249989808
+    },
+    {
+      "t": 650,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.865314583003055
+    },
+    {
+      "t": 675,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 2,
+      "time_s": 8.090909625054337
+    },
+    {
+      "t": 700,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 7.8131628329865634
+    },
+    {
+      "t": 725,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 6,
+      "time_s": 8.035564707999583
+    },
+    {
+      "t": 750,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 5,
+      "time_s": 7.765962667006534
+    },
+    {
+      "t": 775,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 4,
+      "time_s": 7.781992790987715
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        4,
+        6
+      ],
+      "t_appear": 85,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        3.3,
+        5.3
+      ],
+      "hi": [
+        4.3,
+        6.3
+      ]
+    }
+  ]
+}

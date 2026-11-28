@@ -1,0 +1,221 @@
+{
+  "method": "B1",
+  "env": "maze2d-large-v1",
+  "seed": 1,
+  "scenario": "S1",
+  "obstacle": "5,6@138",
+  "start_x": 0.7834044009405149,
+  "start_y": 0.8440648986884316,
+  "start_cell": "1,1",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 10.255015271517244,
+  "shortest_path_cells": 14,
+  "detour_path_cells": 22,
+  "success": false,
+  "first_success_step": null,
+  "final_dist_to_goal": 4.193379578869098,
+  "min_dist_to_goal": 4.193379578869098,
+  "reached_goal_ignoring_collision": false,
+  "steps": 287,
+  "d4rl_return": 0.0,
+  "planning_time_s": 207.15859791683033,
+  "planning_time_max_s": 23.182029916963074,
+  "n_plans": 12,
+  "n_samples": 89,
+  "n_replans": 11,
+  "n_checks": 0,
+  "n_triggers": 0,
+  "n_all_collide": 5,
+  "n_astar": 0,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": 25,
+  "episode_time_s": 208.08211570896674,
+  "path_length": 9.065082892447986,
+  "path_length_to_success": null,
+  "exec_cells_visited": 9,
+  "wall_contact_steps": 15,
+  "wall_contact_events": 2,
+  "obstacle_collisions": 1,
+  "obstacle_collision_step": 287,
+  "last_plan_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "obstacle_collision",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 138,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          5,
+          6
+        ],
+        "t_appear": 138,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          4.3,
+          5.3
+        ],
+        "hi": [
+          5.3,
+          6.3
+        ]
+      }
+    },
+    {
+      "t": 287,
+      "type": "obstacle_collision",
+      "xy": [
+        4.225466373090333,
+        5.855736104328415
+      ]
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 4.385449666995555
+    },
+    {
+      "t": 25,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 23.182029916963074
+    },
+    {
+      "t": 50,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 20.817863416974433
+    },
+    {
+      "t": 75,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 20.818161499977577
+    },
+    {
+      "t": 100,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 17.803986082959455
+    },
+    {
+      "t": 125,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 8,
+      "time_s": 16.594364374992438
+    },
+    {
+      "t": 150,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 16.526404583011754,
+      "all_collide": true
+    },
+    {
+      "t": 175,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 1,
+      "time_s": 17.206173666985705
+    },
+    {
+      "t": 200,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 16.551348832959775,
+      "all_collide": true
+    },
+    {
+      "t": 225,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 17.230201500002295,
+      "all_collide": true
+    },
+    {
+      "t": 250,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 17.918007874977775,
+      "all_collide": true
+    },
+    {
+      "t": 275,
+      "kind": "replan",
+      "reason": "periodic",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 18.124606500030495,
+      "all_collide": true
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        5,
+        6
+      ],
+      "t_appear": 138,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        4.3,
+        5.3
+      ],
+      "hi": [
+        5.3,
+        6.3
+      ]
+    }
+  ]
+}

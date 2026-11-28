@@ -1,0 +1,140 @@
+{
+  "method": "B2",
+  "env": "maze2d-large-v1",
+  "seed": 0,
+  "scenario": "S1",
+  "obstacle": "5,6@138",
+  "start_x": 0.809762700785465,
+  "start_y": 0.8430378732744839,
+  "start_cell": "1,1",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 10.239876413190801,
+  "shortest_path_cells": 14,
+  "detour_path_cells": 22,
+  "success": true,
+  "first_success_step": 663,
+  "final_dist_to_goal": 0.4983071270961637,
+  "min_dist_to_goal": 0.4983071270961637,
+  "reached_goal_ignoring_collision": true,
+  "steps": 663,
+  "d4rl_return": 1.0,
+  "planning_time_s": 18.731406125007197,
+  "planning_time_max_s": 8.45378412498394,
+  "n_plans": 3,
+  "n_samples": 17,
+  "n_replans": 2,
+  "n_checks": 21,
+  "n_triggers": 2,
+  "n_all_collide": 1,
+  "n_astar": 0,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": 150,
+  "episode_time_s": 18.89922820799984,
+  "path_length": 20.060184262700226,
+  "path_length_to_success": 20.060184262700226,
+  "exec_cells_visited": 25,
+  "wall_contact_steps": 113,
+  "wall_contact_events": 6,
+  "obstacle_collisions": 0,
+  "obstacle_collision_step": null,
+  "last_plan_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 138,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          5,
+          6
+        ],
+        "t_appear": 138,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          4.3,
+          5.3
+        ],
+        "hi": [
+          5.3,
+          6.3
+        ]
+      }
+    },
+    {
+      "t": 150,
+      "type": "collision_predicted",
+      "plan_index": 217,
+      "steps_ahead": 67
+    },
+    {
+      "t": 175,
+      "type": "collision_predicted",
+      "plan_index": 175,
+      "steps_ahead": 150
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 2.1549327080138028
+    },
+    {
+      "t": 150,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 8.45378412498394,
+      "all_collide": true
+    },
+    {
+      "t": 175,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 1,
+      "time_s": 8.122689292009454
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        5,
+        6
+      ],
+      "t_appear": 138,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        4.3,
+        5.3
+      ],
+      "hi": [
+        5.3,
+        6.3
+      ]
+    }
+  ]
+}

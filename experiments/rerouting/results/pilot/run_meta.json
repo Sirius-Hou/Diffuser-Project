@@ -1,0 +1,179 @@
+{
+  "config": {
+    "check_every": 25,
+    "n_samples": 8,
+    "replan_horizon": 384,
+    "check_on_appear": false,
+    "collision_inflate": 0.1,
+    "waypoint_mode": "greedy",
+    "blocked_min_gap": Infinity,
+    "leg_steps_per_cell": 30.0,
+    "arrival_frac": 0.94,
+    "leg_h_min": 48,
+    "leg_h_max": 384,
+    "waypoint_radius": 0.5,
+    "leg_grace": 60,
+    "leg_end": "full",
+    "inpaint_horizon": "fixed",
+    "stop_on_collision": false,
+    "stop_on_success": true,
+    "oracle_kp": 10.0,
+    "oracle_kd": 1.0,
+    "oracle_switch_radius": 0.4,
+    "name": "rerouting_pilot",
+    "description": "Timing calibration: B0 on every scenario with the obstacle ignored (stop_on_collision=false), pilot seeds 100-104 (disjoint from evaluation seeds). make_scenarios.py --calibrate sets t_appear from these rollouts.",
+    "env": "maze2d-large-v1",
+    "diffusion_loadpath": "diffusion/H384_T256",
+    "diffusion_epoch": "latest",
+    "device": "cpu",
+    "torch_threads": 8,
+    "scenario_file": "experiments/rerouting/scenarios.json",
+    "scenarios": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "methods": [
+      "B0"
+    ],
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "success_radius": 0.5,
+    "save_png": false,
+    "out": "experiments/rerouting/results/pilot"
+  },
+  "config_path": "experiments/rerouting/configs/pilot.json",
+  "methods": [
+    "B0"
+  ],
+  "scenarios": {
+    "S1": {
+      "description": "full block, detour +8 cells around the top-right",
+      "start_cell": [
+        1,
+        1
+      ],
+      "obstacles": [
+        {
+          "cell": [
+            5,
+            6
+          ],
+          "t_appear": 168,
+          "frac": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "shortest_cells": 14,
+      "detour_cells": 22,
+      "obstacle_route_index": 9
+    },
+    "S2": {
+      "description": "full block, detour +12 cells; start of the code-map example rollout",
+      "start_cell": [
+        5,
+        4
+      ],
+      "obstacles": [
+        {
+          "cell": [
+            5,
+            7
+          ],
+          "t_appear": 112,
+          "frac": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "shortest_cells": 11,
+      "detour_cells": 23,
+      "obstacle_route_index": 7
+    },
+    "S3": {
+      "description": "full block of the vertical corridor, detour +8 cells",
+      "start_cell": [
+        1,
+        3
+      ],
+      "obstacles": [
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "t_appear": 84,
+          "frac": [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "shortest_cells": 12,
+      "detour_cells": 20,
+      "obstacle_route_index": 6
+    },
+    "S4": {
+      "description": "partial block: right 55% of the corridor cell, where Diffuser drives (col ~6.0); 0.45 gap on the left",
+      "start_cell": [
+        1,
+        3
+      ],
+      "obstacles": [
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "t_appear": 84,
+          "frac": [
+            0.0,
+            1.0,
+            0.45,
+            1.0
+          ]
+        }
+      ],
+      "shortest_cells": 12,
+      "detour_cells": 20,
+      "obstacle_route_index": 6
+    }
+  },
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "git_commit": "ea1b336",
+  "started": "2026-11-11 00:13:17",
+  "python": "3.11.18",
+  "max_episode_steps": 800,
+  "target": [
+    7.0,
+    9.0
+  ],
+  "diffusion_epoch": 1960000,
+  "horizon": 384,
+  "n_diffusion_steps": 256,
+  "device": "cpu",
+  "torch_threads": 8,
+  "torch_version": "2.5.1",
+  "load_time_s": 9.74819050001679
+}

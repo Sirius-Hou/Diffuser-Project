@@ -1,0 +1,52 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[replan] methods=['B0', 'B1', 'B2', 'ours_chain', 'oracle'] scenarios=['S1'] seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] k=25 N=8
+[replan] S1 B0           seed   0 | success=False | steps=215 | replans=0 astar=0 legs=0 | plan 4.1s | obstacle_collision
+[replan] S1 B0           seed   1 | success=False | steps=200 | replans=0 astar=0 legs=0 | plan 4.4s | obstacle_collision
+[replan] S1 B0           seed   2 | success=False | steps=213 | replans=0 astar=0 legs=0 | plan 3.5s | obstacle_collision
+[replan] S1 B0           seed   3 | success=False | steps=206 | replans=0 astar=0 legs=0 | plan 3.4s | obstacle_collision
+[replan] S1 B0           seed   4 | success=False | steps=288 | replans=0 astar=0 legs=0 | plan 3.5s | obstacle_collision
+[replan] S1 B0           seed   5 | success=False | steps=214 | replans=0 astar=0 legs=0 | plan 3.7s | obstacle_collision
+[replan] S1 B0           seed   6 | success=False | steps=211 | replans=0 astar=0 legs=0 | plan 3.7s | obstacle_collision
+[replan] S1 B0           seed   7 | success=False | steps=232 | replans=0 astar=0 legs=0 | plan 3.6s | obstacle_collision
+[replan] S1 B0           seed   8 | success=False | steps=300 | replans=0 astar=0 legs=0 | plan 4.0s | obstacle_collision
+[replan] S1 B0           seed   9 | success=False | steps=218 | replans=0 astar=0 legs=0 | plan 3.4s | obstacle_collision
+[replan] S1 B0           seed  10 | success=False | steps=293 | replans=0 astar=0 legs=0 | plan 4.4s | obstacle_collision
+[replan] S1 B0           seed  11 | success=False | steps=223 | replans=0 astar=0 legs=0 | plan 4.0s | obstacle_collision
+[replan] S1 B0           seed  12 | success=False | steps=226 | replans=0 astar=0 legs=0 | plan 5.5s | obstacle_collision
+[replan] S1 B1           seed   0 | success=False | steps=303 | replans=12 astar=0 legs=0 | plan 235.7s | obstacle_collision
+[replan] S1 B1           seed   1 | success=False | steps=287 | replans=11 astar=0 legs=0 | plan 207.2s | obstacle_collision
+[replan] S1 B1           seed   2 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 508.8s | timeout_still_moving
+[replan] S1 B1           seed   3 | success=False | steps=256 | replans=10 astar=0 legs=0 | plan 159.3s | obstacle_collision
+[replan] S1 B1           seed   4 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 476.0s | timeout_still_moving
+[replan] S1 B1           seed   5 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 477.4s | timeout_still_moving
+[replan] S1 B1           seed   6 | success=False | steps=627 | replans=25 astar=0 legs=0 | plan 389.7s | obstacle_collision
+[replan] S1 B1           seed   7 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 488.7s | timeout_still_moving
+[replan] S1 B1           seed   8 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 626.1s | timeout_still_moving
+[replan] S1 B1           seed   9 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 689.6s | timeout_still_moving
+[replan] S1 B1           seed  10 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 673.1s | timeout_still_moving
+[replan] S1 B1           seed  11 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 846.5s | timeout_still_moving
+[replan] S1 B1           seed  12 | success=False | steps=800 | replans=31 astar=0 legs=0 | plan 926.2s | timeout_still_moving
+[replan] S1 B2           seed   0 | success=True  | steps=663 | replans=2 astar=0 legs=0 | plan 58.2s | 
+[replan] S1 B2           seed   1 | success=False | steps=800 | replans=3 astar=0 legs=0 | plan 66.2s | stuck_on_wall
+[replan] S1 B2           seed   2 | success=False | steps=800 | replans=3 astar=0 legs=0 | plan 81.0s | stuck_on_wall
+[replan] S1 B2           seed   3 | success=False | steps=800 | replans=2 astar=0 legs=0 | plan 71.0s | stuck_on_wall
+[replan] S1 B2           seed   4 | success=False | steps=725 | replans=23 astar=0 legs=0 | plan 337.9s | obstacle_collision
+[replan] S1 B2           seed   5 | success=False | steps=800 | replans=3 astar=0 legs=0 | plan 48.9s | stuck_on_wall
+[replan] S1 B2           seed   6 | success=True  | steps=561 | replans=3 astar=0 legs=0 | plan 54.0s | 
+[replan] S1 B2           seed   7 | success=False | steps=601 | replans=19 astar=0 legs=0 | plan 299.8s | obstacle_collision
+[replan] S1 B2           seed   8 | success=False | steps=800 | replans=12 astar=0 legs=0 | plan 214.2s | timeout_still_moving
+[replan] S1 B2           seed   9 | success=False | steps=243 | replans=4 astar=0 legs=0 | plan 61.8s | obstacle_collision
+[replan] S1 B2           seed  10 | success=False | steps=800 | replans=13 astar=0 legs=0 | plan 188.7s | timeout_still_moving
+[replan] S1 B2           seed  11 | success=False | steps=226 | replans=4 astar=0 legs=0 | plan 64.4s | obstacle_collision
+[replan] S1 B2           seed  12 | success=False | steps=800 | replans=3 astar=0 legs=0 | plan 47.8s | stuck_on_wall
+[replan] S1 ours_chain   seed   0 | success=True  | steps=575 | replans=1 astar=1 legs=3 | plan 38.1s | 
+[replan] S1 ours_chain   seed   1 | success=True  | steps=670 | replans=1 astar=1 legs=3 | plan 38.5s | 
+[replan] S1 ours_chain   seed   2 | success=True  | steps=659 | replans=1 astar=1 legs=3 | plan 38.6s | 
+[replan] S1 ours_chain   seed   3 | success=True  | steps=661 | replans=1 astar=1 legs=3 | plan 38.1s | 
+[replan] S1 ours_chain   seed   4 | success=False | steps=800 | replans=1 astar=1 legs=3 | plan 51.1s | timeout_still_moving
+[replan] S1 ours_chain   seed   5 | success=True  | steps=675 | replans=1 astar=1 legs=3 | plan 53.1s | 
+[replan] S1 ours_chain   seed   6 | success=True  | steps=668 | replans=1 astar=1 legs=3 | plan 62.0s | 
+[replan] S1 ours_chain   seed   7 | success=True  | steps=600 | replans=1 astar=1 legs=3 | plan 36.9s | 
+[replan] S1 ours_chain   seed   8 | success=True  | steps=705 | replans=1 astar=1 legs=3 | plan 36.4s | 
+[replan] S1 ours_chain   seed   9 | success=True  | steps=586 | replans=1 astar=1 legs=3 | plan 36.7s | 

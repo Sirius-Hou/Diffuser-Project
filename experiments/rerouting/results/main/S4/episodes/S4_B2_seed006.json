@@ -1,0 +1,284 @@
+{
+  "method": "B2",
+  "env": "maze2d-large-v1",
+  "seed": 6,
+  "scenario": "S4",
+  "obstacle": "4,6@85p",
+  "start_x": 0.8785720302872004,
+  "start_y": 2.766395961060235,
+  "start_cell": "1,3",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 8.736686998094205,
+  "shortest_path_cells": 12,
+  "detour_path_cells": 20,
+  "success": false,
+  "first_success_step": null,
+  "final_dist_to_goal": 1.8080286413626645,
+  "min_dist_to_goal": 1.8014210666206534,
+  "reached_goal_ignoring_collision": false,
+  "steps": 800,
+  "d4rl_return": 0.0,
+  "planning_time_s": 163.08315683191177,
+  "planning_time_max_s": 16.137615250016097,
+  "n_plans": 12,
+  "n_samples": 89,
+  "n_replans": 11,
+  "n_checks": 28,
+  "n_triggers": 11,
+  "n_all_collide": 10,
+  "n_astar": 0,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": 100,
+  "episode_time_s": 164.02406366704963,
+  "path_length": 22.823642825594554,
+  "path_length_to_success": null,
+  "exec_cells_visited": 21,
+  "wall_contact_steps": 174,
+  "wall_contact_events": 4,
+  "obstacle_collisions": 0,
+  "obstacle_collision_step": null,
+  "last_plan_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "timeout_still_moving",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 85,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          4,
+          6
+        ],
+        "t_appear": 85,
+        "frac": [
+          0.0,
+          1.0,
+          0.45,
+          1.0
+        ],
+        "lo": [
+          3.3,
+          5.75
+        ],
+        "hi": [
+          4.3,
+          6.3
+        ]
+      }
+    },
+    {
+      "t": 100,
+      "type": "collision_predicted",
+      "plan_index": 168,
+      "steps_ahead": 68
+    },
+    {
+      "t": 125,
+      "type": "collision_predicted",
+      "plan_index": 165,
+      "steps_ahead": 140
+    },
+    {
+      "t": 150,
+      "type": "collision_predicted",
+      "plan_index": 193,
+      "steps_ahead": 168
+    },
+    {
+      "t": 175,
+      "type": "collision_predicted",
+      "plan_index": 189,
+      "steps_ahead": 164
+    },
+    {
+      "t": 200,
+      "type": "collision_predicted",
+      "plan_index": 161,
+      "steps_ahead": 136
+    },
+    {
+      "t": 225,
+      "type": "collision_predicted",
+      "plan_index": 168,
+      "steps_ahead": 143
+    },
+    {
+      "t": 250,
+      "type": "collision_predicted",
+      "plan_index": 164,
+      "steps_ahead": 139
+    },
+    {
+      "t": 275,
+      "type": "collision_predicted",
+      "plan_index": 198,
+      "steps_ahead": 173
+    },
+    {
+      "t": 300,
+      "type": "collision_predicted",
+      "plan_index": 185,
+      "steps_ahead": 160
+    },
+    {
+      "t": 325,
+      "type": "collision_predicted",
+      "plan_index": 177,
+      "steps_ahead": 152
+    },
+    {
+      "t": 350,
+      "type": "collision_predicted",
+      "plan_index": 176,
+      "steps_ahead": 151
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 3.123745124961715
+    },
+    {
+      "t": 100,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 15.13465195801109,
+      "all_collide": true
+    },
+    {
+      "t": 125,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 14.672637333977036,
+      "all_collide": true
+    },
+    {
+      "t": 150,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 14.069667708012275,
+      "all_collide": true
+    },
+    {
+      "t": 175,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 14.601456000003964,
+      "all_collide": true
+    },
+    {
+      "t": 200,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 13.843882874993142,
+      "all_collide": true
+    },
+    {
+      "t": 225,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 14.337389916996472,
+      "all_collide": true
+    },
+    {
+      "t": 250,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 14.30353508295957,
+      "all_collide": true
+    },
+    {
+      "t": 275,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 14.335818082967307,
+      "all_collide": true
+    },
+    {
+      "t": 300,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 16.137615250016097,
+      "all_collide": true
+    },
+    {
+      "t": 325,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 14.111609583022073,
+      "all_collide": true
+    },
+    {
+      "t": 350,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 1,
+      "time_s": 14.411147915991023
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        4,
+        6
+      ],
+      "t_appear": 85,
+      "frac": [
+        0.0,
+        1.0,
+        0.45,
+        1.0
+      ],
+      "lo": [
+        3.3,
+        5.75
+      ],
+      "hi": [
+        4.3,
+        6.3
+      ]
+    }
+  ]
+}

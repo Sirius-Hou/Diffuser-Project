@@ -1,0 +1,124 @@
+{
+  "method": "B2",
+  "env": "maze2d-large-v1",
+  "seed": 4,
+  "scenario": "S2",
+  "obstacle": "5,7@111",
+  "start_x": 4.893405967802735,
+  "start_y": 3.809446449835144,
+  "start_cell": "5,4",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 5.601748349722443,
+  "shortest_path_cells": 11,
+  "detour_path_cells": 23,
+  "success": false,
+  "first_success_step": null,
+  "final_dist_to_goal": 2.8013793848010833,
+  "min_dist_to_goal": 2.8013793848010833,
+  "reached_goal_ignoring_collision": false,
+  "steps": 800,
+  "d4rl_return": 0.0,
+  "planning_time_s": 18.726064083981328,
+  "planning_time_max_s": 15.627371167007368,
+  "n_plans": 2,
+  "n_samples": 9,
+  "n_replans": 1,
+  "n_checks": 27,
+  "n_triggers": 1,
+  "n_all_collide": 0,
+  "n_astar": 0,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": 125,
+  "episode_time_s": 18.837625542015303,
+  "path_length": 15.37283460749106,
+  "path_length_to_success": null,
+  "exec_cells_visited": 15,
+  "wall_contact_steps": 370,
+  "wall_contact_events": 2,
+  "obstacle_collisions": 0,
+  "obstacle_collision_step": null,
+  "last_plan_wall_points": 36,
+  "stalled_last100": true,
+  "failure_reason": "stuck_on_wall",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 111,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          5,
+          7
+        ],
+        "t_appear": 111,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          4.3,
+          6.3
+        ],
+        "hi": [
+          5.3,
+          7.3
+        ]
+      }
+    },
+    {
+      "t": 125,
+      "type": "collision_predicted",
+      "plan_index": 223,
+      "steps_ahead": 98
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 3.0986929169739597
+    },
+    {
+      "t": 125,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 1,
+      "time_s": 15.627371167007368
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        5,
+        7
+      ],
+      "t_appear": 111,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        4.3,
+        6.3
+      ],
+      "hi": [
+        5.3,
+        7.3
+      ]
+    }
+  ]
+}

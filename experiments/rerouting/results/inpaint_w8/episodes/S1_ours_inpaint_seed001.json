@@ -1,0 +1,365 @@
+{
+  "method": "ours_inpaint",
+  "env": "maze2d-large-v1",
+  "seed": 1,
+  "scenario": "S1",
+  "obstacle": "5,6@138",
+  "start_x": 0.7834044009405149,
+  "start_y": 0.8440648986884316,
+  "start_cell": "1,1",
+  "goal_cell": "7,9",
+  "start_goal_euclid": 10.255015271517244,
+  "shortest_path_cells": 14,
+  "detour_path_cells": 22,
+  "success": false,
+  "first_success_step": null,
+  "final_dist_to_goal": 3.8013998882846836,
+  "min_dist_to_goal": 3.8013760609359477,
+  "reached_goal_ignoring_collision": false,
+  "steps": 800,
+  "d4rl_return": 0.0,
+  "planning_time_s": 50.74452916602604,
+  "planning_time_max_s": 27.269098124990705,
+  "n_plans": 3,
+  "n_samples": 17,
+  "n_replans": 1,
+  "n_checks": 26,
+  "n_triggers": 1,
+  "n_all_collide": 1,
+  "n_astar": 1,
+  "n_no_route": 0,
+  "n_legs": 0,
+  "first_replan_step": 150,
+  "episode_time_s": 50.99456837499747,
+  "path_length": 14.964078821686913,
+  "path_length_to_success": null,
+  "exec_cells_visited": 15,
+  "wall_contact_steps": 499,
+  "wall_contact_events": 5,
+  "obstacle_collisions": 0,
+  "obstacle_collision_step": null,
+  "last_plan_wall_points": 32,
+  "stalled_last100": true,
+  "failure_reason": "stuck_on_wall",
+  "k": 25,
+  "N": 8,
+  "waypoint_mode": "greedy",
+  "diffusion_epoch": 1960000,
+  "events": [
+    {
+      "t": 138,
+      "type": "obstacle_appears",
+      "obstacle": {
+        "name": "obs0",
+        "cell": [
+          5,
+          6
+        ],
+        "t_appear": 138,
+        "frac": [
+          0.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "lo": [
+          4.3,
+          5.3
+        ],
+        "hi": [
+          5.3,
+          6.3
+        ]
+      }
+    },
+    {
+      "t": 150,
+      "type": "collision_predicted",
+      "plan_index": 197,
+      "steps_ahead": 47
+    },
+    {
+      "t": 150,
+      "type": "astar",
+      "blocked": [
+        [
+          5,
+          6
+        ]
+      ],
+      "path": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "waypoints": [
+        [
+          1,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          7,
+          9
+        ]
+      ]
+    }
+  ],
+  "plan_log": [
+    {
+      "t": 0,
+      "kind": "initial",
+      "H": 384,
+      "N": 1,
+      "time_s": 4.350565541011747
+    },
+    {
+      "t": 150,
+      "kind": "replan",
+      "reason": "predicted_collision",
+      "H": 384,
+      "N": 8,
+      "n_free": 0,
+      "time_s": 27.269098124990705,
+      "all_collide": true
+    },
+    {
+      "t": 150,
+      "kind": "inpaint",
+      "H": 384,
+      "N": 8,
+      "n_free": 1,
+      "time_s": 19.12486550002359,
+      "pinned": {
+        "105": [
+          0.8,
+          7.8
+        ],
+        "106": [
+          0.8,
+          7.8
+        ],
+        "107": [
+          0.8,
+          7.8
+        ],
+        "108": [
+          0.8,
+          7.8
+        ],
+        "109": [
+          0.8,
+          7.8
+        ],
+        "110": [
+          0.8,
+          7.8
+        ],
+        "111": [
+          0.8,
+          7.8
+        ],
+        "112": [
+          0.8,
+          7.8
+        ],
+        "113": [
+          0.8,
+          7.8
+        ],
+        "114": [
+          0.8,
+          7.8
+        ],
+        "115": [
+          0.8,
+          7.8
+        ],
+        "116": [
+          0.8,
+          7.8
+        ],
+        "117": [
+          0.8,
+          7.8
+        ],
+        "118": [
+          0.8,
+          7.8
+        ],
+        "119": [
+          0.8,
+          7.8
+        ],
+        "120": [
+          0.8,
+          7.8
+        ],
+        "121": [
+          0.8,
+          7.8
+        ],
+        "195": [
+          2.8,
+          9.8
+        ],
+        "196": [
+          2.8,
+          9.8
+        ],
+        "197": [
+          2.8,
+          9.8
+        ],
+        "198": [
+          2.8,
+          9.8
+        ],
+        "199": [
+          2.8,
+          9.8
+        ],
+        "200": [
+          2.8,
+          9.8
+        ],
+        "201": [
+          2.8,
+          9.8
+        ],
+        "202": [
+          2.8,
+          9.8
+        ],
+        "203": [
+          2.8,
+          9.8
+        ],
+        "204": [
+          2.8,
+          9.8
+        ],
+        "205": [
+          2.8,
+          9.8
+        ],
+        "206": [
+          2.8,
+          9.8
+        ],
+        "207": [
+          2.8,
+          9.8
+        ],
+        "208": [
+          2.8,
+          9.8
+        ],
+        "209": [
+          2.8,
+          9.8
+        ],
+        "210": [
+          2.8,
+          9.8
+        ],
+        "211": [
+          2.8,
+          9.8
+        ]
+      }
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "obs0",
+      "cell": [
+        5,
+        6
+      ],
+      "t_appear": 138,
+      "frac": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "lo": [
+        4.3,
+        5.3
+      ],
+      "hi": [
+        5.3,
+        6.3
+      ]
+    }
+  ]
+}

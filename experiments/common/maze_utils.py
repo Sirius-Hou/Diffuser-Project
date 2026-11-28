@@ -130,3 +130,29 @@ def draw_maze(ax, maze_arr, color='0.35'):
     ax.set_xlim(CELL_LO, H + CELL_LO)
     ax.set_ylim(W + CELL_LO, CELL_LO)
     ax.set_aspect('equal')
+
+
+# ---- offline maze layout (for scenario generation / tests without MuJoCo) -------------------------
+# Copy of d4rl.pointmaze.maze_model.LARGE_MAZE ('#' wall, 'O' empty, 'G' goal). At runtime always use
+# env.maze_arr; run_replan.py asserts that the two agree.
+LARGE_MAZE_LAYOUT = (
+    "############\\"
+    "#OOOO#OOOOO#\\"
+    "#O##O#O#O#O#\\"
+    "#OOOOOO#OOO#\\"
+    "#O####O###O#\\"
+    "#OO#O#OOOOO#\\"
+    "##O#O#O#O###\\"
+    "#OO#OOO#OGO#\\"
+    "############"
+)
+
+
+def parse_layout(spec=LARGE_MAZE_LAYOUT):
+    """Same encoding as d4rl.pointmaze.maze_model.parse_maze: 10 wall, 11 empty, 12 goal."""
+    rows = spec.split('\\')
+    arr = np.zeros((len(rows), len(rows[0])), dtype=np.int32)
+    for i, row in enumerate(rows):
+        for j, ch in enumerate(row):
+            arr[i, j] = {'#': WALL, 'O': EMPTY, 'G': GOAL}[ch]
+    return arr

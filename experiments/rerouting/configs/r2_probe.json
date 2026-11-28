@@ -1,0 +1,26 @@
+{
+  "name": "rerouting_r2_probe",
+  "description": "Risk R2 check (discussion draft, 11/8): B2 with N=16 on the full-block scenarios. plan_log[1].n_free of each episode = how many of 16 samples drawn when the blockage is detected avoid it on their own.",
+  "env": "maze2d-large-v1",
+  "diffusion_loadpath": "diffusion/H384_T256",
+  "diffusion_epoch": "latest",
+  "device": "cpu",
+  "torch_threads": 8,
+  "scenario_file": "experiments/rerouting/scenarios.json",
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "methods": [
+    "B2"
+  ],
+  "seed_start": 0,
+  "n_episodes": 5,
+  "success_radius": 0.5,
+  "check_every": 25,
+  "n_samples": 16,
+  "save_png": true,
+  "out": "experiments/rerouting/results/r2_probe"
+}

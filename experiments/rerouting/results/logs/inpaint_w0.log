@@ -1,0 +1,16 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[replan] methods=['ours_inpaint'] scenarios=['S1', 'S2', 'S3', 'S4'] seeds=[0, 1, 2] k=25 N=8
+[replan] S1 ours_inpaint seed   0 | success=False | steps=800 | replans=26 astar=26 legs=0 | plan 933.9s | timeout_still_moving
+[replan] S1 ours_inpaint seed   1 | success=True  | steps=564 | replans=3 astar=2 legs=0 | plan 80.4s | 
+[replan] S1 ours_inpaint seed   2 | success=False | steps=800 | replans=3 astar=2 legs=0 | plan 80.5s | stuck_on_wall
+[replan] S2 ours_inpaint seed   0 | success=False | steps=800 | replans=14 astar=13 legs=0 | plan 414.7s | timeout_still_moving
+[replan] S2 ours_inpaint seed   1 | success=False | steps=800 | replans=2 astar=2 legs=0 | plan 64.1s | stuck_on_wall
+[replan] S2 ours_inpaint seed   2 | success=False | steps=800 | replans=3 astar=2 legs=0 | plan 80.4s | stuck_on_wall
+[replan] S3 ours_inpaint seed   0 | success=False | steps=800 | replans=28 astar=28 legs=0 | plan 870.5s | timeout_still_moving
+[replan] S3 ours_inpaint seed   1 | success=False | steps=800 | replans=22 astar=21 legs=0 | plan 698.8s | timeout_still_moving
+[replan] S3 ours_inpaint seed   2 | success=False | steps=800 | replans=4 astar=4 legs=0 | plan 153.2s | timeout_still_moving
+[replan] S4 ours_inpaint seed   0 | success=False | steps=800 | replans=25 astar=25 legs=0 | plan 1143.9s | timeout_still_moving
+[replan] S4 ours_inpaint seed   1 | success=False | steps=800 | replans=22 astar=21 legs=0 | plan 1165.6s | timeout_still_moving
+[replan] S4 ours_inpaint seed   2 | success=False | steps=800 | replans=4 astar=4 legs=0 | plan 290.8s | timeout_still_moving
+[replan] done in 6033.5s -> experiments/rerouting/results/inpaint_w0

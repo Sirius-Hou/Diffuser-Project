@@ -1,0 +1,2125 @@
+{
+  "n_episodes": 24,
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "ours_chain",
+    "ours_inpaint",
+    "oracle"
+  ],
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "seeds": [
+    0
+  ],
+  "k": 25,
+  "N": 8,
+  "git_commit": "ea1b336",
+  "by_method": {
+    "B0": {
+      "n": 4,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "obstacle_collision_rate": 1.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 4,
+        "mean": 0.25,
+        "std": 0.5,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 4,
+        "mean": 2.11146073974669,
+        "std": 0.18463534200096596,
+        "median": 2.0555272295023315,
+        "min": 1.963943000009749,
+        "max": 2.370845499972347
+      },
+      "n_samples": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {
+        "obstacle_collision": 4
+      }
+    },
+    "B1": {
+      "n": 4,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "obstacle_collision_rate": 0.25,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 4,
+        "mean": 5.25,
+        "std": 2.362907813126304,
+        "median": 6.0,
+        "min": 2.0,
+        "max": 7.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 4,
+        "mean": 26.25,
+        "std": 9.5,
+        "median": 31.0,
+        "min": 12.0,
+        "max": 31.0
+      },
+      "n_astar": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 4,
+        "mean": 214.0094282697828,
+        "std": 76.13225184217491,
+        "median": 242.18734870597837,
+        "min": 101.56162625009893,
+        "max": 270.10138941707555
+      },
+      "n_samples": {
+        "n": 4,
+        "mean": 211.0,
+        "std": 76.0,
+        "median": 249.0,
+        "min": 97.0,
+        "max": 249.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 3,
+        "obstacle_collision": 1
+      }
+    },
+    "B2": {
+      "n": 4,
+      "successes": 1,
+      "success_rate": 0.25,
+      "success_ci95": [
+        0.045586062644636216,
+        0.6993639475573634
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.25,
+      "wall_contact_events": {
+        "n": 4,
+        "mean": 6.0,
+        "std": 0.0,
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 20.060184262700226,
+        "std": 0.0,
+        "median": 20.060184262700226,
+        "min": 20.060184262700226,
+        "max": 20.060184262700226
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 663.0,
+        "std": 0.0,
+        "median": 663.0,
+        "min": 663.0,
+        "max": 663.0
+      },
+      "n_replans": {
+        "n": 4,
+        "mean": 6.75,
+        "std": 6.898067362191626,
+        "median": 4.0,
+        "min": 2.0,
+        "max": 17.0
+      },
+      "n_astar": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 4,
+        "mean": 60.46399336398463,
+        "std": 64.17571418737221,
+        "median": 33.48586593699292,
+        "min": 18.731406125007197,
+        "max": 156.15283545694547
+      },
+      "n_samples": {
+        "n": 4,
+        "mean": 55.0,
+        "std": 55.18453889753301,
+        "median": 33.0,
+        "min": 17.0,
+        "max": 137.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "stuck_on_wall": 2,
+        "timeout_still_moving": 1
+      }
+    },
+    "ours_chain": {
+      "n": 4,
+      "successes": 4,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 4,
+        "mean": 2.0,
+        "std": 0.816496580927726,
+        "median": 2.0,
+        "min": 1.0,
+        "max": 3.0
+      },
+      "path_length_to_success": {
+        "n": 4,
+        "mean": 20.53657300977016,
+        "std": 1.8284650528168362,
+        "median": 20.06045821891024,
+        "min": 19.103362366187646,
+        "max": 22.922013235072498
+      },
+      "steps_to_success": {
+        "n": 4,
+        "mean": 606.0,
+        "std": 89.16651090329074,
+        "median": 565.0,
+        "min": 555.0,
+        "max": 739.0
+      },
+      "n_replans": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_astar": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_legs": {
+        "n": 4,
+        "mean": 3.0,
+        "std": 0.0,
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "planning_time_s": {
+        "n": 4,
+        "mean": 26.294403770458302,
+        "std": 3.164335375134721,
+        "median": 25.101387687493116,
+        "min": 24.043811624927912,
+        "max": 30.931028081919067
+      },
+      "n_samples": {
+        "n": 4,
+        "mean": 33.0,
+        "std": 0.0,
+        "median": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {}
+    },
+    "ours_inpaint": {
+      "n": 4,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 4,
+        "mean": 2.5,
+        "std": 1.2909944487358056,
+        "median": 2.5,
+        "min": 1.0,
+        "max": 4.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 4,
+        "mean": 23.25,
+        "std": 6.2915286960589585,
+        "median": 25.5,
+        "min": 14.0,
+        "max": 28.0
+      },
+      "n_astar": {
+        "n": 4,
+        "mean": 23.0,
+        "std": 6.782329983125268,
+        "median": 25.5,
+        "min": 13.0,
+        "max": 28.0
+      },
+      "n_legs": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 4,
+        "mean": 376.6475463840761,
+        "std": 106.11890753826353,
+        "median": 411.1295163524337,
+        "min": 223.27993408223847,
+        "max": 461.0512187491986
+      },
+      "n_samples": {
+        "n": 4,
+        "mean": 371.0,
+        "std": 104.58808090153804,
+        "median": 409.0,
+        "min": 217.0,
+        "max": 449.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 4
+      }
+    },
+    "oracle": {
+      "n": 4,
+      "successes": 4,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": {
+        "n": 4,
+        "mean": 19.962330547176624,
+        "std": 1.5744576787424545,
+        "median": 19.679158829485377,
+        "min": 18.65894445962893,
+        "max": 21.832060070106813
+      },
+      "steps_to_success": {
+        "n": 4,
+        "mean": 450.0,
+        "std": 28.472208672083497,
+        "median": 446.0,
+        "min": 426.0,
+        "max": 482.0
+      },
+      "n_replans": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_samples": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {}
+    }
+  },
+  "by_scenario_method": {
+    "S1/B0": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 1.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 2.370845499972347,
+        "std": 0.0,
+        "median": 2.370845499972347,
+        "min": 2.370845499972347,
+        "max": 2.370845499972347
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {
+        "obstacle_collision": 1
+      }
+    },
+    "S1/B1": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 1.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 2.0,
+        "std": 0.0,
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 12.0,
+        "std": 0.0,
+        "median": 12.0,
+        "min": 12.0,
+        "max": 12.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 101.56162625009893,
+        "std": 0.0,
+        "median": 101.56162625009893,
+        "min": 101.56162625009893,
+        "max": 101.56162625009893
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 97.0,
+        "std": 0.0,
+        "median": 97.0,
+        "min": 97.0,
+        "max": 97.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "obstacle_collision": 1
+      }
+    },
+    "S1/B2": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 6.0,
+        "std": 0.0,
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 20.060184262700226,
+        "std": 0.0,
+        "median": 20.060184262700226,
+        "min": 20.060184262700226,
+        "max": 20.060184262700226
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 663.0,
+        "std": 0.0,
+        "median": 663.0,
+        "min": 663.0,
+        "max": 663.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 2.0,
+        "std": 0.0,
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 18.731406125007197,
+        "std": 0.0,
+        "median": 18.731406125007197,
+        "min": 18.731406125007197,
+        "max": 18.731406125007197
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 17.0,
+        "std": 0.0,
+        "median": 17.0,
+        "min": 17.0,
+        "max": 17.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {}
+    },
+    "S1/ours_chain": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 21.01755407163284,
+        "std": 0.0,
+        "median": 21.01755407163284,
+        "min": 21.01755407163284,
+        "max": 21.01755407163284
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 575.0,
+        "std": 0.0,
+        "median": 575.0,
+        "min": 575.0,
+        "max": 575.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 3.0,
+        "std": 0.0,
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 24.540571166959126,
+        "std": 0.0,
+        "median": 24.540571166959126,
+        "min": 24.540571166959126,
+        "max": 24.540571166959126
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 33.0,
+        "std": 0.0,
+        "median": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {}
+    },
+    "S1/ours_inpaint": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 3.0,
+        "std": 0.0,
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 26.0,
+        "std": 0.0,
+        "median": 26.0,
+        "min": 26.0,
+        "max": 26.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 26.0,
+        "std": 0.0,
+        "median": 26.0,
+        "min": 26.0,
+        "max": 26.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 430.62375516368775,
+        "std": 0.0,
+        "median": 430.62375516368775,
+        "min": 430.62375516368775,
+        "max": 430.62375516368775
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 417.0,
+        "std": 0.0,
+        "median": 417.0,
+        "min": 417.0,
+        "max": 417.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S1/oracle": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 20.699373199341824,
+        "std": 0.0,
+        "median": 20.699373199341824,
+        "min": 20.699373199341824,
+        "max": 20.699373199341824
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 466.0,
+        "std": 0.0,
+        "median": 466.0,
+        "min": 466.0,
+        "max": 466.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {}
+    },
+    "S2/B0": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 1.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 1.963943000009749,
+        "std": 0.0,
+        "median": 1.963943000009749,
+        "min": 1.963943000009749,
+        "max": 1.963943000009749
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {
+        "obstacle_collision": 1
+      }
+    },
+    "S2/B1": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 5.0,
+        "std": 0.0,
+        "median": 5.0,
+        "min": 5.0,
+        "max": 5.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 31.0,
+        "std": 0.0,
+        "median": 31.0,
+        "min": 31.0,
+        "max": 31.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 270.10138941707555,
+        "std": 0.0,
+        "median": 270.10138941707555,
+        "min": 270.10138941707555,
+        "max": 270.10138941707555
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 249.0,
+        "std": 0.0,
+        "median": 249.0,
+        "min": 249.0,
+        "max": 249.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S2/B2": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 6.0,
+        "std": 0.0,
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 17.0,
+        "std": 0.0,
+        "median": 17.0,
+        "min": 17.0,
+        "max": 17.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 156.15283545694547,
+        "std": 0.0,
+        "median": 156.15283545694547,
+        "min": 156.15283545694547,
+        "max": 156.15283545694547
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 137.0,
+        "std": 0.0,
+        "median": 137.0,
+        "min": 137.0,
+        "max": 137.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S2/ours_chain": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 3.0,
+        "std": 0.0,
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 22.922013235072498,
+        "std": 0.0,
+        "median": 22.922013235072498,
+        "min": 22.922013235072498,
+        "max": 22.922013235072498
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 739.0,
+        "std": 0.0,
+        "median": 739.0,
+        "min": 739.0,
+        "max": 739.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 3.0,
+        "std": 0.0,
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 30.931028081919067,
+        "std": 0.0,
+        "median": 30.931028081919067,
+        "min": 30.931028081919067,
+        "max": 30.931028081919067
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 33.0,
+        "std": 0.0,
+        "median": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {}
+    },
+    "S2/ours_inpaint": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 4.0,
+        "std": 0.0,
+        "median": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 14.0,
+        "std": 0.0,
+        "median": 14.0,
+        "min": 14.0,
+        "max": 14.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 13.0,
+        "std": 0.0,
+        "median": 13.0,
+        "min": 13.0,
+        "max": 13.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 223.27993408223847,
+        "std": 0.0,
+        "median": 223.27993408223847,
+        "min": 223.27993408223847,
+        "max": 223.27993408223847
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 217.0,
+        "std": 0.0,
+        "median": 217.0,
+        "min": 217.0,
+        "max": 217.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S2/oracle": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 21.832060070106813,
+        "std": 0.0,
+        "median": 21.832060070106813,
+        "min": 21.832060070106813,
+        "max": 21.832060070106813
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 482.0,
+        "std": 0.0,
+        "median": 482.0,
+        "min": 482.0,
+        "max": 482.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {}
+    },
+    "S3/B0": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 1.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 1.9964866670197807,
+        "std": 0.0,
+        "median": 1.9964866670197807,
+        "min": 1.9964866670197807,
+        "max": 1.9964866670197807
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {
+        "obstacle_collision": 1
+      }
+    },
+    "S3/B1": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 7.0,
+        "std": 0.0,
+        "median": 7.0,
+        "min": 7.0,
+        "max": 7.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 31.0,
+        "std": 0.0,
+        "median": 31.0,
+        "min": 31.0,
+        "max": 31.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 244.37282657780452,
+        "std": 0.0,
+        "median": 244.37282657780452,
+        "min": 244.37282657780452,
+        "max": 244.37282657780452
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 249.0,
+        "std": 0.0,
+        "median": 249.0,
+        "min": 249.0,
+        "max": 249.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S3/B2": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 6.0,
+        "std": 0.0,
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 4.0,
+        "std": 0.0,
+        "median": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 34.47703108302085,
+        "std": 0.0,
+        "median": 34.47703108302085,
+        "min": 34.47703108302085,
+        "max": 34.47703108302085
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 33.0,
+        "std": 0.0,
+        "median": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "stuck_on_wall": 1
+      }
+    },
+    "S3/ours_chain": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 2.0,
+        "std": 0.0,
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 19.103362366187646,
+        "std": 0.0,
+        "median": 19.103362366187646,
+        "min": 19.103362366187646,
+        "max": 19.103362366187646
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 555.0,
+        "std": 0.0,
+        "median": 555.0,
+        "min": 555.0,
+        "max": 555.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 3.0,
+        "std": 0.0,
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 25.662204208027106,
+        "std": 0.0,
+        "median": 25.662204208027106,
+        "min": 25.662204208027106,
+        "max": 25.662204208027106
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 33.0,
+        "std": 0.0,
+        "median": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {}
+    },
+    "S3/ours_inpaint": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 2.0,
+        "std": 0.0,
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 28.0,
+        "std": 0.0,
+        "median": 28.0,
+        "min": 28.0,
+        "max": 28.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 28.0,
+        "std": 0.0,
+        "median": 28.0,
+        "min": 28.0,
+        "max": 28.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 461.0512187491986,
+        "std": 0.0,
+        "median": 461.0512187491986,
+        "min": 461.0512187491986,
+        "max": 461.0512187491986
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 449.0,
+        "std": 0.0,
+        "median": 449.0,
+        "min": 449.0,
+        "max": 449.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S3/oracle": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 18.65894445962893,
+        "std": 0.0,
+        "median": 18.65894445962893,
+        "min": 18.65894445962893,
+        "max": 18.65894445962893
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 426.0,
+        "std": 0.0,
+        "median": 426.0,
+        "min": 426.0,
+        "max": 426.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {}
+    },
+    "S4/B0": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 1.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 2.114567791984882,
+        "std": 0.0,
+        "median": 2.114567791984882,
+        "min": 2.114567791984882,
+        "max": 2.114567791984882
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {
+        "obstacle_collision": 1
+      }
+    },
+    "S4/B1": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 7.0,
+        "std": 0.0,
+        "median": 7.0,
+        "min": 7.0,
+        "max": 7.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 31.0,
+        "std": 0.0,
+        "median": 31.0,
+        "min": 31.0,
+        "max": 31.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 240.00187083415221,
+        "std": 0.0,
+        "median": 240.00187083415221,
+        "min": 240.00187083415221,
+        "max": 240.00187083415221
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 249.0,
+        "std": 0.0,
+        "median": 249.0,
+        "min": 249.0,
+        "max": 249.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S4/B2": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 6.0,
+        "std": 0.0,
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 4.0,
+        "std": 0.0,
+        "median": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 32.494700790965,
+        "std": 0.0,
+        "median": 32.494700790965,
+        "min": 32.494700790965,
+        "max": 32.494700790965
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 33.0,
+        "std": 0.0,
+        "median": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "stuck_on_wall": 1
+      }
+    },
+    "S4/ours_chain": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 2.0,
+        "std": 0.0,
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 19.103362366187646,
+        "std": 0.0,
+        "median": 19.103362366187646,
+        "min": 19.103362366187646,
+        "max": 19.103362366187646
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 555.0,
+        "std": 0.0,
+        "median": 555.0,
+        "min": 555.0,
+        "max": 555.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 3.0,
+        "std": 0.0,
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 24.043811624927912,
+        "std": 0.0,
+        "median": 24.043811624927912,
+        "min": 24.043811624927912,
+        "max": 24.043811624927912
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 33.0,
+        "std": 0.0,
+        "median": 33.0,
+        "min": 33.0,
+        "max": 33.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {}
+    },
+    "S4/ours_inpaint": {
+      "n": 1,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_ci95": [
+        0.0,
+        0.7934567085261071
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 0.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 1.0,
+        "std": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "path_length_to_success": null,
+      "steps_to_success": null,
+      "n_replans": {
+        "n": 1,
+        "mean": 25.0,
+        "std": 0.0,
+        "median": 25.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 25.0,
+        "std": 0.0,
+        "median": 25.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 391.6352775411797,
+        "std": 0.0,
+        "median": 391.6352775411797,
+        "min": 391.6352775411797,
+        "max": 391.6352775411797
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 401.0,
+        "std": 0.0,
+        "median": 401.0,
+        "min": 401.0,
+        "max": 401.0
+      },
+      "first_replan_free_fraction": 0.0,
+      "failure_reasons": {
+        "timeout_still_moving": 1
+      }
+    },
+    "S4/oracle": {
+      "n": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "success_ci95": [
+        0.20654329147389294,
+        1.0
+      ],
+      "obstacle_collision_rate": 0.0,
+      "reached_goal_ignoring_collision": 1.0,
+      "wall_contact_events": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "path_length_to_success": {
+        "n": 1,
+        "mean": 18.65894445962893,
+        "std": 0.0,
+        "median": 18.65894445962893,
+        "min": 18.65894445962893,
+        "max": 18.65894445962893
+      },
+      "steps_to_success": {
+        "n": 1,
+        "mean": 426.0,
+        "std": 0.0,
+        "median": 426.0,
+        "min": 426.0,
+        "max": 426.0
+      },
+      "n_replans": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_astar": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_legs": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "planning_time_s": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_samples": {
+        "n": 1,
+        "mean": 0.0,
+        "std": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "first_replan_free_fraction": null,
+      "failure_reasons": {}
+    }
+  }
+}
