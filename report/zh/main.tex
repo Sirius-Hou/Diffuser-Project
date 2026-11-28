@@ -28,7 +28,13 @@
 丟掉 \ERoLSRej--\ERoLLRej\% 的樣本，所以只要完整樣本 \ERoLLCost--\ERoLSCost{} 的成本，就能判斷沒有繞路，讓 A* 更早接手。
 對檢查步做掃描，效果在第 24 到 96 步之間都成立；在第 8 步時估計還太嘈雜，會丟掉可用的樣本。\ERclosed}
 \newcommand{\LagResults}{[待填]}
-\newcommand{\ERclosed}{[待填：閉環]}
+\newcommand{\ERclosed}{在 29 個主要情境的閉環中（Apple GPU，並在同一張 GPU 上重跑 B2 作為成對對照），B2-ER
+成功 \ERcER{}，B2 成功 \ERcBT{}（不一致 \ERcOnlyER{} 對 \ERcOnlyBT{}，$p=\ERcP$，不顯著）；撞到障礙物的 episode 為 \ERcHitER{}
+對 \ERcHitBT{}，網路評估次數少 \ERcNfeCut\%（每個 episode 平均 \ERcNfeER{}k 對 \ERcNfeBT{}k）。效益出現在分析預測的地方
+（事後分析）：剩下不超過 15 格時，B2-ER 解出 \ERcInER/\ERcInN{}、B2 解出 \ERcInBT/\ERcInN{}；16 格以上兩者都是
+\ERcOutER/\ERcOutN{}。B2-ER 的 \ERcFails{} 個失敗中有 \ERcStuck{} 個是球卡在牆的另一側，屬於落後觸發要處理的追蹤問題。兩點
+提醒：B2 本身會隨抽樣而變（這裡 \ERcBT{}，虛擬機上 \BTvmLong{}）；在這張 GPU 上，小批次讓 B2-ER 的實際時間較長（每個 episode
+\ERcTimeER{} 對 \ERcTimeBT{} 秒），把各批合成一個 batch 即可消除。}
 \newcommand{\Hcal}{\mathcal{H}}
 \newcommand{\xh}{\hat{x}_0}
 \algrenewcommand\algorithmicindent{0.8em}

@@ -1,0 +1,40 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[ diffuser/environments/registration ] WARNING: not registering diffuser environments
+[ utils/colab ] Warning: not importing colab dependencies
+[B2] model epoch 1960000 on mps | 29 scenarios
+[B2] seed 1000 | full    at   5,7 | success=True  | steps=644 | replans= 1 | samples= 17 | plan 15.7s | 
+[B2] seed 1001 | full    at   1,8 | success=True  | steps=497 | replans= 1 | samples= 17 | plan 13.7s | 
+[B2] seed 1004 | full    at   5,7 | success=False | steps=800 | replans= 4 | samples= 65 | plan 43.2s | stuck_on_wall
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[ diffuser/environments/registration ] WARNING: not registering diffuser environments
+[ utils/colab ] Warning: not importing colab dependencies
+[B2] model epoch 1960000 on mps | 26 scenarios
+[B2] seed 1006 | full    at   4,6 | success=False | steps=406 | replans=10 | samples=161 | plan 74.5s | obstacle_collision
+[B2] seed 1008 | full    at   3,2 | success=True  | steps=456 | replans= 1 | samples= 17 | plan 10.9s | 
+[B2] seed 1010 | full    at   4,6 | success=True  | steps=442 | replans= 3 | samples= 49 | plan 25.8s | 
+[B2] seed 1017 | full    at   3,2 | success=False | steps=800 | replans= 1 | samples= 17 | plan 11.7s | stuck_on_wall
+[B2] seed 1021 | full    at   1,7 | success=False | steps=311 | replans=10 | samples=161 | plan 79.7s | obstacle_collision
+[B2] seed 1022 | full    at   4,6 | success=False | steps=800 | replans=10 | samples=161 | plan 78.6s | stuck_on_wall
+[B2] seed 1025 | full    at   3,3 | success=False | steps=576 | replans= 1 | samples= 17 | plan 11.0s | obstacle_collision
+[B2] seed 1026 | full    at   3,3 | success=False | steps=562 | replans=10 | samples=161 | plan 74.8s | obstacle_collision
+[B2] seed 1027 | full    at   1,6 | success=True  | steps=445 | replans= 2 | samples= 33 | plan 17.5s | 
+[B2] seed 1029 | full    at   1,6 | success=False | steps=100 | replans= 4 | samples= 65 | plan 32.0s | obstacle_collision
+[B2] seed 1030 | full    at   3,3 | success=False | steps=438 | replans=10 | samples=161 | plan 79.4s | obstacle_collision
+[B2] seed 1031 | full    at   1,7 | success=True  | steps=442 | replans= 3 | samples= 49 | plan 26.3s | 
+[B2] seed 1033 | full    at   4,6 | success=False | steps=408 | replans=10 | samples=161 | plan 79.7s | obstacle_collision
+[B2] seed 1034 | full    at   5,9 | success=False | steps=800 | replans= 9 | samples=145 | plan 75.4s | stuck_on_wall
+[B2] seed 1036 | full    at   3,6 | success=False | steps=800 | replans= 1 | samples= 17 | plan 12.2s | stuck_on_wall
+[B2] seed 1038 | full    at   3,3 | success=True  | steps=414 | replans= 2 | samples= 33 | plan 19.4s | 
+[B2] seed 1040 | full    at   3,2 | success=True  | steps=467 | replans= 1 | samples= 17 | plan 12.0s | 
+[B2] seed 1041 | full    at   5,8 | success=True  | steps=448 | replans= 2 | samples= 33 | plan 20.1s | 
+[B2] seed 1042 | full    at   4,6 | success=False | steps=407 | replans=10 | samples=161 | plan 77.5s | obstacle_collision
+[B2] seed 1043 | full    at   5,6 | success=True  | steps=544 | replans= 5 | samples= 81 | plan 38.9s | 
+[B2] seed 1044 | full    at   5,7 | success=False | steps=800 | replans= 1 | samples= 17 | plan 11.2s | stuck_on_wall
+[B2] seed 1046 | full    at   5,7 | success=False | steps=800 | replans= 8 | samples=129 | plan 67.0s | stuck_on_wall
+[B2] seed 1048 | full    at   1,4 | success=True  | steps=624 | replans= 1 | samples= 17 | plan 12.3s | 
+[B2] seed 1050 | full    at   2,4 | success=True  | steps=444 | replans= 1 | samples= 17 | plan 11.9s | 
+[B2] seed 1051 | full    at   3,3 | success=True  | steps=576 | replans= 7 | samples=113 | plan 59.4s | 
+[B2] seed 1052 | full    at   4,6 | success=True  | steps=671 | replans= 1 | samples= 17 | plan 11.4s | 
+[B2] done: 26 episodes in 955.8s -> experiments/blocked/results/main_mps_b2/B2

@@ -94,6 +94,16 @@ def main():
         nfe_er=median([er[x]['nfe'] for x in s]), nfe_b2=median([b2m[x]['nfe'] for x in s]),
         nfe_er_mean=sum(er[x]['nfe'] for x in s) / max(1, len(s)), nfe_b2_mean=sum(b2m[x]['nfe'] for x in s) / max(1, len(s)))
     out['er_closed']['p'] = mcnemar(out['er_closed']['only_er'], out['er_closed']['only_b2'])
+    # split by the route left when the obstacle appears (closed_loop.json, post hoc as in the time-budget analysis)
+    left = {r['seed']: r['total'] for r in json.load(open(os.path.join(RES, 'diag/budget/closed_loop.json')))['remaining']['main']['rows']}
+    for name, cond in (('in', lambda t: t <= 15), ('out', lambda t: t >= 16)):
+        ss = [x for x in s if cond(left[x])]
+        out['er_closed'][name] = dict(n=len(ss), er=sum(er[x]['success'] for x in ss), b2=sum(b2m[x]['success'] for x in ss))
+    fails = [x for x in s if not er[x]['success']]
+    out['er_closed']['fails'] = len(fails)
+    out['er_closed']['stuck'] = sum(er[x]['failure_reason'] == 'stuck_on_wall' for x in fails)
+    out['er_closed']['time_er_mean'] = sum(er[x]['planning_time_s'] for x in s) / max(1, len(s))
+    out['er_closed']['time_b2_mean'] = sum(b2m[x]['planning_time_s'] for x in s) / max(1, len(s))
     os.makedirs(os.path.join(REPO, 'report/figures'), exist_ok=True)
     json.dump(out, open(os.path.join(REPO, 'report/figures/tables.json'), 'w'), indent=1)
     print(f'longer {len(longer)}, same {len(same)}')

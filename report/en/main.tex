@@ -25,7 +25,15 @@ budget it cannot create detours (zero in every such scenario, as Eq.~\eqref{eq:b
 shows the gain holds from step 24 to 96; at step 8 the estimate is still too noisy and valid samples are lost.
 \ERclosed}
 \newcommand{\LagResults}{[PENDING]}
-\newcommand{\ERclosed}{[PENDING closed loop]}
+\newcommand{\ERclosed}{In closed loop on the 29 primary scenarios (Apple GPU, with B2 re-run there as the paired
+baseline), B2-ER succeeds in \ERcER{} against \ERcBT{} for B2 (\ERcOnlyER{} vs.\ \ERcOnlyBT{} discordant,
+$p=\ERcP$, not significant), hits the obstacle in \ERcHitER{} vs.\ \ERcHitBT{} episodes and uses \ERcNfeCut\%
+fewer network evaluations (mean \ERcNfeER{}k vs.\ \ERcNfeBT{}k per episode). The gain sits where the analysis
+predicts (post hoc): with at most 15 cells left B2-ER solves \ERcInER/\ERcInN{} vs.\ \ERcInBT/\ERcInN{}; with 16 or
+more both solve \ERcOutER/\ERcOutN{}. \ERcStuck{} of its \ERcFails{} failures are a ball stuck behind a wall, the
+tracking problem a lag trigger addresses. Two cautions: B2 alone varies with the random draw (\ERcBT{} here vs.\
+\BTvmLong{} on the virtual machine), and on this GPU the small chunks make B2-ER slower in wall-clock time
+(\ERcTimeER{} vs.\ \ERcTimeBT{}\,s per episode); drawing the chunks as one batch would remove that.}
 \newcommand{\Hcal}{\mathcal{H}}
 \newcommand{\xh}{\hat{x}_0}
 \algrenewcommand\algorithmicindent{0.8em}

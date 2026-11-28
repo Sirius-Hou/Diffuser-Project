@@ -39,7 +39,12 @@ def main():
     m['ERcOnlyER'], m['ERcOnlyBT'], m['ERcP'] = str(e['only_er']), str(e['only_b2']), p(e['p'])
     m['ERcNfeER'], m['ERcNfeBT'] = f"{e['nfe_er_mean'] / 1000:.1f}", f"{e['nfe_b2_mean'] / 1000:.1f}"
     m['ERcHitER'], m['ERcHitBT'] = str(e['er']['hit']), str(e['b2']['hit'])
-    m['ERcTimeER'], m['ERcTimeBT'] = f"{e['er']['plan_s']:.0f}", f"{e['b2']['plan_s']:.0f}"
+    m['ERcTimeER'], m['ERcTimeBT'] = f"{e['time_er_mean']:.0f}", f"{e['time_b2_mean']:.0f}"
+    m['ERcNfeCut'] = f"{(1 - e['nfe_er_mean'] / e['nfe_b2_mean']) * 100:.0f}"
+    m['ERcInN'], m['ERcInER'], m['ERcInBT'] = str(e['in']['n']), str(e['in']['er']), str(e['in']['b2'])
+    m['ERcOutN'], m['ERcOutER'], m['ERcOutBT'] = str(e['out']['n']), str(e['out']['er']), str(e['out']['b2'])
+    m['ERcFails'], m['ERcStuck'] = str(e['fails']), str(e['stuck'])
+    m['BTvmLong'] = f"{T['rows']['B2']['longer']['k']}/{T['rows']['B2']['longer']['n']}"
     if os.path.exists(ER):
         s = json.load(open(ER))
         g = s['groups']
