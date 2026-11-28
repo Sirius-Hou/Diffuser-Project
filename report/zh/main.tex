@@ -18,9 +18,17 @@
 \graphicspath{{../figures/}{../../experiments/blocked/figures/}}
 \input{../figures/numbers.tex}
 % --- 延伸實驗結果的文字（跑完後填入）---
-\newcommand{\ERabstract}{[待填]}
-\newcommand{\ERresults}{[待填]}
+\newcommand{\ERabstract}{在預算內、繞路多 8--10 格時，得到可用計畫的期望機率從 \ERoSLBase{} 提高到
+\ERoSLER{}；沒有繞路可走時，也能用一小部分的算力就判斷出來}
+\newcommand{\ERresults}{在路長預算之內，早期拒絕的表現和軟限制的預測一致（圖~\ref{fig:limits}c；每個情境
+256 條樣本）。在第 32 個反向步檢查時，它以八分之一的成本丟掉 \ERoSSRej\% 與 \ERoSLRej\% 的樣本，同時保留了 \ERoSSKept{}
+與 \ERoSLKept{} 的可用樣本。以 best-of-16 的算力，至少得到一條可用計畫的期望機率在繞路多 2--4 格時從 \ERoSSBase{} 提高到
+\ERoSSER{}（\ERoSSBetter{} 個情境變好、\ERoSSWorse{} 個變差），多 8--10 格時從 \ERoSLBase{} 提高到 \ERoSLER{}（\ERoSLBetter{}
+個變好、\ERoSLWorse{} 個變差）。超出預算時它無法變出繞路（這類情境全部為 0，正如式~\eqref{eq:budget} 的預測），但它會提早
+丟掉 \ERoLSRej--\ERoLLRej\% 的樣本，所以只要完整樣本 \ERoLLCost--\ERoLSCost{} 的成本，就能判斷沒有繞路，讓 A* 更早接手。
+對檢查步做掃描，效果在第 24 到 96 步之間都成立；在第 8 步時估計還太嘈雜，會丟掉可用的樣本。\ERclosed}
 \newcommand{\LagResults}{[待填]}
+\newcommand{\ERclosed}{[待填：閉環]}
 \newcommand{\Hcal}{\mathcal{H}}
 \newcommand{\xh}{\hat{x}_0}
 \algrenewcommand\algorithmicindent{0.8em}

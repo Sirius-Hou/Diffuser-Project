@@ -11,9 +11,21 @@
 \graphicspath{{../figures/}{../../experiments/blocked/figures/}}
 \input{../figures/numbers.tex}
 % --- prose for the extension results (filled in after the runs) ---
-\newcommand{\ERabstract}{[PENDING]}
-\newcommand{\ERresults}{[PENDING]}
+\newcommand{\ERabstract}{raises the expected chance of a valid plan from \ERoSLBase{} to \ERoSLER{} when a within-budget
+detour adds 8--10 cells, and detects at a fraction of the cost when no detour fits}
+\newcommand{\ERresults}{Within the length budget, early rejection behaves as the soft limit predicts
+(Fig.~\ref{fig:limits}c; 256 samples per scenario). Checked at reverse step 32, it discards \ERoSSRej\% and
+\ERoSLRej\% of the samples at an eighth of their cost while keeping \ERoSSKept{} and \ERoSLKept{} of the valid
+ones. With the compute of best-of-16, the expected chance of at least one valid plan rises from \ERoSSBase{} to
+\ERoSSER{} when the detour adds 2--4 cells (\ERoSSBetter{} scenarios better, \ERoSSWorse{} worse) and from
+\ERoSLBase{} to \ERoSLER{} when it adds 8--10 cells (\ERoSLBetter{} better, \ERoSLWorse{} worse). Beyond the
+budget it cannot create detours (zero in every such scenario, as Eq.~\eqref{eq:budget} predicts), but it rejects
+\ERoLSRej--\ERoLLRej\% of the samples early, so the absence of a detour is detected at
+\ERoLLCost--\ERoLSCost{} of the cost of full samples and A* could take over sooner. A sweep of the check step
+shows the gain holds from step 24 to 96; at step 8 the estimate is still too noisy and valid samples are lost.
+\ERclosed}
 \newcommand{\LagResults}{[PENDING]}
+\newcommand{\ERclosed}{[PENDING closed loop]}
 \newcommand{\Hcal}{\mathcal{H}}
 \newcommand{\xh}{\hat{x}_0}
 \algrenewcommand\algorithmicindent{0.8em}
