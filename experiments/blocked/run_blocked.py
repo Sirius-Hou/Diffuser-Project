@@ -10,6 +10,10 @@ The obstacle becomes known at t_appear; touching it ends the episode as a failur
   b2_guided : B2, but its replans after the obstacle appears are sampled with test-time guidance by an
            analytic obstacle cost (experiments/common/guidance.py, config key `guide`). No map, no A*.
            With guide scale 0 it draws the same samples as B2.
+  b2_er  : B2, but its replans after the obstacle appears use early rejection (experiments/common/early_reject.py,
+           config key `er`): particles whose x0-hat hits the obstacle at denoising step er.check_step are dropped,
+           chunks of er.chunk particles are drawn until a finished plan is clear or the NFE budget (best-of-N) is
+           used. No map, no A*. Exploratory (local branch ext/early-reject, 2026-11-28).
   ours   : B2, and when all N samples hit: A* around the blocked cell, then one short plan per waypoint.
            With gap_route, a partial obstacle that no route avoids is passed through its gap on waypoint legs.
            With lag_trigger, a ball that falls more than lag_trigger behind its plan to the goal (at a check
@@ -38,6 +42,7 @@ import numpy as np
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, REPO)
+from experiments.common import early_reject as er  # noqa: E402
 from experiments.common import guidance as gd  # noqa: E402
 from experiments.common import maze_graph as mg  # noqa: E402
 from experiments.common import maze_utils as mu  # noqa: E402
@@ -45,7 +50,7 @@ from experiments.common import obstacles as ob  # noqa: E402
 from experiments.common.planner import FrozenDiffuserPlanner, load_env, set_all_seeds, waypoint_action  # noqa: E402
 from experiments.b0_baseline.run_b0 import git_commit  # noqa: E402
 
-METHODS = ('B0', 'B1', 'B2', 'b2_guided', 'ours', 'astar_line', 'oracle')
+METHODS = ('B0', 'B1', 'B2', 'b2_guided', 'b2_er', 'ours', 'astar_line', 'oracle')
 
 
 class PlanningLoop:
@@ -66,6 +71,7 @@ class PlanningLoop:
         self.events = []
         self.planning_time = 0.0
         self.n_calls = self.n_samples = self.n_triggers = self.n_astar = self.n_lag = 0
+        self.nfe = self.er_rejected = 0                # network evaluations spent on replans; b2_er rejections
 
     def log(self, t, event, **info):
         self.events.append(dict(t=int(t), event=event, **info))
@@ -100,8 +106,18 @@ class PlanningLoop:
             plans, _, _ = gd.guided_sample(self.planner, state, goal_xy, n, cost, g['scale'], g.get('window', 'all'),
                                            g.get('variant', 'x0'), horizon=horizon)
             dt = time.perf_counter() - t_start
+            self.nfe += n * self.planner.n_diffusion_steps
+        elif self.method == 'b2_er' and use_obstacle:
+            e = self.cfg['er']
+            plans, _, info = er.er_sample(self.planner, state, goal_xy, self.obstacle, self.cfg['check_margin'],
+                                          horizon=horizon, check_step=e['check_step'], chunk=e.get('chunk', n),
+                                          nfe_budget=e.get('nfe_budget', n * self.planner.n_diffusion_steps))
+            dt, self.nfe, self.er_rejected = info['time_s'], self.nfe + info['nfe'], self.er_rejected + info['rejected']
+            self.log(t, 'er_sample', **{k: info[k] for k in ('particles', 'rejected', 'nfe', 'chunks', 'fallback')})
+            n = info['particles']
         else:
             plans, _, dt = self.planner.plan(state, goal_xy, n=n, horizon=horizon)
+            self.nfe += n * self.planner.n_diffusion_steps
         self.planning_time += dt
         self.n_calls += 1
         self.n_samples += n
@@ -109,7 +125,7 @@ class PlanningLoop:
             hits = [ob.first_collision(p[:, :2], self.obstacle, self.cfg['check_margin']) for p in plans]
             clear = [i for i, h in enumerate(hits) if h is None]
         else:
-            hits, clear = [None] * n, list(range(n))
+            hits, clear = [None] * len(plans), list(range(len(plans)))
         n_on_route = None
         if not clear:
             best = int(np.argmax(hits))
@@ -403,6 +419,7 @@ def run_episode(sc, plan0, method, env, planner, cfg):
         n_plans=loop.n_calls + (0 if method == 'oracle' else 1),
         n_samples=loop.n_samples + (0 if method == 'oracle' else 1),
         n_replans=len(replans), n_triggers=loop.n_triggers, n_astar_calls=loop.n_astar, n_lag_replans=loop.n_lag,
+        nfe=int(loop.nfe + (0 if method == 'oracle' else planner.n_diffusion_steps)), er_rejected=loop.er_rejected,
         first_replan_n_clear=first['n_clear'] if first else None,
         used_astar=bool(loop.n_astar) and loop.reroutes,
         n_no_detour=sum(e['event'] == 'no_detour' for e in loop.events),
