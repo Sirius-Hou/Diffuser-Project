@@ -87,6 +87,9 @@ uncertainty~\cite{punyamoorty2025dynamic} or tracking error~\cite{liu2026dagstl}
 the rest of the plan will hit a new obstacle. Local repulsion~\cite{teshome2025realtime} bends a plan away
 from an obstacle but cannot switch corridors.
 
+The question touches three topics of robot learning: diffusion models as trajectory generators (conditioning by
+inpainting and test-time guidance), receding-horizon replanning, and safety when the environment changes.
+
 \textbf{Contributions.} (1)~A training-free, event-triggered loop around a frozen Diffuser
 (predicted-collision trigger, best-of-$N$, A* corridor choice with waypoint legs), evaluated on 50
 pre-registered scenarios with paired tests. (2)~An analysis of \emph{why} the frozen model cannot reroute: a
@@ -129,6 +132,12 @@ $o$ (wall contacts are reported separately).
 $\tau\in\mathbb{R}^{H\times 4}$ with $H=384$, sampled by $T=256$ reverse steps; at reverse step $j$ (counted
 from the noisiest, $j=0$) the U-Net outputs a clean-trajectory estimate $\xh^{(j)}$. A PD controller tracks
 the plan in time.
+
+\textbf{Planning loop as receding-horizon control.} Our loop is receding-horizon control, as in model
+predictive control, with the frozen Diffuser in the role of the trajectory optimizer. Instead of replanning
+at a fixed rate, it replans on events: the remaining plan is predicted to hit $o$, or the tracking error exceeds
+$\delta$. The obstacle enters only through these events and through which samples are kept, never through
+training.
 
 \textbf{Corridor classes.} After $o$ is blocked, routes from $s$ to $g$ fall into classes
 $h\in\Hcal$ by the corridors they use; let $h_o$ be the class through $o$ and $\pi_\theta(h\mid s,g)$ the
