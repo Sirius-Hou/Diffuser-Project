@@ -15,6 +15,8 @@ Exact two-sided McNemar on the discordant pairs; Wilson 95% CIs.
 
   confirm : the pre-registered test of PREREGISTRATION_ext.md section B (results/confirm): b2_er vs B2 within
             budget (route left <= 15 cells at t_appear) and beyond (>= 16); route left from the B2 rollout.
+  stitch  : the pre-registered test of section E: b2_stitch vs b2_er (and B2) on the same scenarios, beyond budget
+            (E1, E2) and, where it was run, within budget (E3). Writes results/confirm/stitch.{json,md}.
 """
 import glob
 import json
@@ -75,24 +77,13 @@ def compare(name_a, a, name_b, b):
     return lines
 
 
-def confirm():
+def route_left(seeds, b2, src):
+    """Cells left on the shortest route around the blocked cell, from the B2 ball at t_appear (None: no route)."""
     import numpy as np
     sys.path.insert(0, REPO)
     from experiments.common import maze_utils as mu
     from experiments.common.mj3.maze_env import LARGE_MAZE, parse_maze
     maze = parse_maze(LARGE_MAZE)
-    run = os.path.join(RES, 'confirm')                 # outputs go here (pooled over both batches)
-    batches = ('confirm', 'confirm2')                  # PREREGISTRATION_ext.md, Amendment 1
-    b2, er, src = {}, {}, {}
-    for batch in batches:
-        for d, m in ((b2, 'B2'), (er, 'b2_er')):
-            for f in glob.glob(os.path.join(RES, batch, m, 'episodes', 'seed*.json')):
-                r = json.load(open(f))
-                d[r['seed']] = r
-                src[r['seed']] = batch
-    seeds = sorted(set(b2) & set(er))
-    excluded = [s for s in seeds if b2[s]['excluded_reason'] or er[s]['excluded_reason']]
-    seeds = [s for s in seeds if s not in excluded]
     left = {}
     for s in seeds:
         xy = np.load(os.path.join(RES, src[s], 'B2', 'episodes', f'seed{s:04d}.npz'))['rollout_xy']
@@ -102,6 +93,103 @@ def confirm():
         blocked = tuple(int(v) for v in b2[s]['blocked_cell'].split(','))
         path = mu.bfs_path(maze, cell, goal, [blocked])
         left[s] = None if path is None else len(path) - 1
+    return left
+
+
+def load_batches(methods, batches=('confirm', 'confirm2')):
+    runs, src = {m: {} for m in methods}, {}
+    for batch in batches:
+        for m in methods:
+            for f in glob.glob(os.path.join(RES, batch, m, 'episodes', 'seed*.json')):
+                r = json.load(open(f))
+                runs[m][r['seed']] = r
+                src[r['seed']] = batch
+    return runs, src
+
+
+def stitch():
+    """PREREGISTRATION_ext.md section E."""
+    import numpy as np
+    runs, src = load_batches(('B2', 'b2_er', 'b2_stitch'))
+    b2, er, st = runs['B2'], runs['b2_er'], runs['b2_stitch']
+    seeds = sorted(set(b2) & set(er) & set(st))
+    seeds = [s for s in seeds if not (b2[s]['excluded_reason'] or er[s]['excluded_reason'] or st[s]['excluded_reason'])]
+    left = route_left(seeds, b2, src)
+    fails = ('obstacle_collision', 'stuck_on_wall', 'timeout_still_moving', 'stalled_off_goal')
+    lines = ['# Closed-loop window-stitched fallback (PREREGISTRATION_ext.md section E)', '',
+             f'Paired scenarios with b2_stitch run: {len(seeds)}. b2_stitch = b2_er + 16 stitched plans of 576 steps '
+             'when b2_er adopts an invalid plan with >= 576 steps left.', '']
+    res = dict(groups={})
+
+    def pair(name_a, a, name_b, b, ss):
+        oa = [s for s in ss if a[s]['success'] and not b[s]['success']]
+        ob_ = [s for s in ss if b[s]['success'] and not a[s]['success']]
+        return oa, ob_, mcnemar(len(oa), len(ob_))
+
+    groups = [('beyond budget (route left >= 16), E1/E2', lambda v: v is not None and v >= 16),
+              ('beyond, route left 16-17', lambda v: v is not None and 16 <= v <= 17),
+              ('beyond, route left 18-19', lambda v: v is not None and 18 <= v <= 19),
+              ('beyond, route left >= 20', lambda v: v is not None and v >= 20),
+              ('within budget (route left <= 15), E3', lambda v: v is not None and v <= 15)]
+    for name, cond in groups:
+        ss = [s for s in seeds if cond(left[s])]
+        if not ss:
+            continue
+        g = dict(n=len(ss))
+        lines += [f'## {name}: {len(ss)} scenarios', '',
+                  '| method | success | Wilson 95% CI | obstacle hit | mean NFE | mean planning time (s) | failures |',
+                  '|---|---|---|---|---|---|---|']
+        for nm, d in (('b2_stitch', st), ('b2_er', er), ('B2', b2)):
+            k = sum(d[s]['success'] for s in ss)
+            lo, hi = wilson(k, len(ss))
+            fr = {f: sum(d[s]['failure_reason'] == f for s in ss) for f in fails}
+            g[nm] = dict(success=k, hit=sum(d[s]['obstacle_collision'] for s in ss),
+                         nfe=float(np.mean([d[s]['nfe'] for s in ss])),
+                         time=float(np.mean([d[s]['planning_time_s'] for s in ss])), fail=fr)
+            lines.append(f"| {nm} | {k}/{len(ss)} | {lo:.0%}-{hi:.0%} | {g[nm]['hit']} | {g[nm]['nfe']:.0f} | "
+                         f"{g[nm]['time']:.0f} | {', '.join(f'{f} {v}' for f, v in fr.items() if v)} |")
+        for other, d in (('b2_er', er), ('B2', b2)):
+            oa, ob_, p = pair('b2_stitch', st, other, d, ss)
+            g[f'vs_{other}'] = dict(only_stitch=oa, only_other=ob_, p=p)
+            lines.append(f'\nb2_stitch vs {other}: only b2_stitch {len(oa)} {oa}, only {other} {len(ob_)} {ob_}; '
+                         f'exact McNemar p = {p:.3g}.')
+        drew = [s for s in ss if st[s].get('stitch_draws', 0) > 0]
+        adopted = [s for s in ss if st[s].get('stitch_adopted', 0) > 0]
+        same = [s for s in ss if not st[s].get('stitch_adopted', 0)]
+        ident = [s for s in same if (st[s]['success'], st[s]['steps'], st[s]['nfe'] - 8192 * st[s].get('stitch_draws', 0))
+                 == (er[s]['success'], er[s]['steps'], er[s]['nfe'])]
+        ev = [e for s in ss for e in st[s]['events'] if e['event'] == 'stitch']
+        g.update(drew=len(drew), adopted=len(adopted), success_given_adopted=sum(st[s]['success'] for s in adopted),
+                 draws=len(ev), draws_with_valid=sum(e['n_valid'] > 0 for e in ev),
+                 valid_share=float(np.mean([e['n_valid'] / e['n'] for e in ev])) if ev else None,
+                 skipped=sum(e['event'] == 'stitch_skipped' for s in ss for e in st[s]['events']),
+                 no_adoption=len(same), no_adoption_identical=len(ident),
+                 adopted_fail={f: sum(st[s]['failure_reason'] == f for s in adopted) for f in fails})
+        lines += ['', f'- stitched draws: {len(ev)} in {len(drew)} episodes; draws with >= 1 valid plan {g["draws_with_valid"]}'
+                  f' (mean valid share per draw {g["valid_share"] or 0:.3f}); skipped for lack of steps {g["skipped"]}',
+                  f'- stitched plan adopted in {len(adopted)} episodes, {g["success_given_adopted"]} of them succeed; '
+                  f'failures after adoption {g["adopted_fail"]}',
+                  f'- no stitched plan adopted: {len(same)} episodes, {len(ident)} identical to b2_er '
+                  '(success, steps, NFE without the stitched draws)', '']
+        res['groups'][name] = g
+    lines += ['Route left per scenario (beyond budget): ' +
+              ', '.join(f'{s} {left[s]}' for s in seeds if left[s] is not None and left[s] >= 16), '']
+    run = os.path.join(RES, 'confirm')
+    json.dump(res, open(os.path.join(run, 'stitch.json'), 'w'), indent=1)
+    open(os.path.join(run, 'stitch.md'), 'w').write('\n'.join(lines) + '\n')
+    print('\n'.join(lines))
+
+
+def confirm():
+    import numpy as np
+    run = os.path.join(RES, 'confirm')                 # outputs go here (pooled over both batches)
+    batches = ('confirm', 'confirm2')                  # PREREGISTRATION_ext.md, Amendment 1
+    runs, src = load_batches(('B2', 'b2_er'), batches)
+    b2, er = runs['B2'], runs['b2_er']
+    seeds = sorted(set(b2) & set(er))
+    excluded = [s for s in seeds if b2[s]['excluded_reason'] or er[s]['excluded_reason']]
+    seeds = [s for s in seeds if s not in excluded]
+    left = route_left(seeds, b2, src)
     lines = ['# Confirmatory test of early rejection (PREREGISTRATION_ext.md section B, Amendment 1)', '',
              f'Paired scenarios: {len(seeds)} ' + ', '.join(f'{b} {sum(src[s] == b for s in seeds)}' for b in batches) +
              f' (excluded: {len(excluded)} {excluded}; no route left: {[s for s in seeds if left[s] is None]}).',
@@ -142,6 +230,8 @@ def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'lag'
     if what == 'confirm':
         return confirm()
+    if what == 'stitch':
+        return stitch()
     if what == 'lag':
         lag = load('main_lag_ours', 'ours')
         lines = ['# ours + lag trigger on the main scenarios (exploratory)', '',

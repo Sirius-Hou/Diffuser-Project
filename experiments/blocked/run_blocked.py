@@ -19,8 +19,10 @@ The obstacle becomes known at t_appear; touching it ends the episode as a failur
            episode has stitch.length steps left (max_episode_steps - t - budget_slack_steps): stitch.n window-stitched
            plans of stitch.length steps (experiments/common/stitch.py) are drawn and the first valid one is adopted;
            if none is valid, b2_er's plan is kept. The random state is restored after the stitched draw, so an
-           episode whose stitched draws are never adopted repeats b2_er's. No map, no A*. Exploratory
-           (PREREGISTRATION_ext.md section E, local branch alec/ext/map-free, 2026-11-29).
+           episode whose stitched draws are never adopted repeats b2_er's. No A* and no route search; the
+           validity check counts plan points inside walls, so it reads the wall layout (as the offline score of
+           diag/budget_sampling.py). Exploratory (PREREGISTRATION_ext.md section E, local branch alec/ext/map-free,
+           2026-11-29).
   ours   : B2, and when all N samples hit: A* around the blocked cell, then one short plan per waypoint.
            With gap_route, a partial obstacle that no route avoids is passed through its gap on waypoint legs.
            With lag_trigger, a ball that falls more than lag_trigger behind its plan to the goal (at a check
@@ -565,7 +567,7 @@ def main():
             json.dump(rec, f, indent=2)
         np.savez_compressed(stem + '.npz', **traj)
         if save_png:
-            render_episode(stem + '.png', env.maze_arr, rec, loop, traj['rollout_xy'], env._target,
+            render_episode(stem + '.png', env.maze_arr, rec, loop, traj['rollout_xy'], loop.target,
                            cfg['success_radius'])
         print(f"[{args.method}] seed {seed:3d} | {rec['obstacle']:7s} at {rec['blocked_cell']:>5} | "
               f"success={rec['success']!s:5} | steps={rec['steps']:3d} | replans={rec['n_replans']:2d} "

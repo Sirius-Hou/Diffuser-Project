@@ -1,0 +1,109 @@
+{
+  "method": "b2_stitch",
+  "env": "maze2d-large-v1",
+  "seed": 6123,
+  "obstacle": "full",
+  "blocked_cell": "5,6",
+  "t_appear": 100,
+  "start_cell": "3,6",
+  "goal_cell": "7,10",
+  "base_cells": 9,
+  "detour_cells": 17,
+  "success": true,
+  "first_success_step": 677,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 0.48444252338683025,
+  "min_dist_to_goal": 0.48444252338683025,
+  "steps": 677,
+  "planning_time_s": 48.744553540833294,
+  "n_plans": 5,
+  "n_samples": 177,
+  "n_replans": 2,
+  "n_triggers": 2,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 24068,
+  "er_rejected": 132,
+  "stitch_draws": 2,
+  "stitch_adopted": 1,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 45.08643154101446,
+  "path_length": 22.432889433641968,
+  "exec_cells_visited": 23,
+  "wall_contact_steps": 12,
+  "wall_contact_events": 2,
+  "adopted_plans_with_wall_points": 1,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "events": [
+    {
+      "t": 100,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 100,
+      "event": "er_sample",
+      "particles": 64,
+      "rejected": 57,
+      "nfe": 3673,
+      "chunks": 4,
+      "fallback": false
+    },
+    {
+      "t": 100,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 100,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 1,
+      "n_valid": 0,
+      "time_s": 6.5913898749277,
+      "adopted": false
+    },
+    {
+      "t": 110,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 110,
+      "event": "er_sample",
+      "particles": 80,
+      "rejected": 75,
+      "nfe": 3755,
+      "chunks": 5,
+      "fallback": false
+    },
+    {
+      "t": 110,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 110,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 5,
+      "n_valid": 4,
+      "time_s": 6.771598291001283,
+      "adopted": true
+    }
+  ]
+}

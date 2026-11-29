@@ -1,0 +1,378 @@
+{
+ "groups": {
+  "beyond budget (route left >= 16), E1/E2": {
+   "n": 41,
+   "b2_stitch": {
+    "success": 29,
+    "hit": 8,
+    "nfe": 29952.268292682926,
+    "time": 41.48617994118902,
+    "fail": {
+     "obstacle_collision": 8,
+     "stuck_on_wall": 1,
+     "timeout_still_moving": 3,
+     "stalled_off_goal": 0
+    }
+   },
+   "b2_er": {
+    "success": 3,
+    "hit": 28,
+    "nfe": 26443.170731707316,
+    "time": 90.1325638723537,
+    "fail": {
+     "obstacle_collision": 28,
+     "stuck_on_wall": 10,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "B2": {
+    "success": 5,
+    "hit": 25,
+    "nfe": 30526.439024390245,
+    "time": 61.122457271370834,
+    "fail": {
+     "obstacle_collision": 25,
+     "stuck_on_wall": 10,
+     "timeout_still_moving": 1,
+     "stalled_off_goal": 0
+    }
+   },
+   "vs_b2_er": {
+    "only_stitch": [
+     6011,
+     6021,
+     6023,
+     6041,
+     6043,
+     6044,
+     6062,
+     6070,
+     6088,
+     6102,
+     6118,
+     6123,
+     7000,
+     7011,
+     7018,
+     7035,
+     7038,
+     7057,
+     7073,
+     7081,
+     7089,
+     7091,
+     7104,
+     7106,
+     7109,
+     7113
+    ],
+    "only_other": [],
+    "p": 2.9802322387695312e-08
+   },
+   "vs_B2": {
+    "only_stitch": [
+     6011,
+     6021,
+     6023,
+     6041,
+     6043,
+     6044,
+     6062,
+     6070,
+     6076,
+     6088,
+     6102,
+     6118,
+     6123,
+     7000,
+     7011,
+     7018,
+     7035,
+     7038,
+     7073,
+     7081,
+     7089,
+     7091,
+     7104,
+     7106,
+     7109,
+     7113
+    ],
+    "only_other": [
+     6018,
+     6125
+    ],
+    "p": 3.032386302947998e-06
+   },
+   "drew": 40,
+   "adopted": 36,
+   "success_given_adopted": 29,
+   "draws": 101,
+   "draws_with_valid": 36,
+   "valid_share": 0.05012376237623763,
+   "skipped": 0,
+   "no_adoption": 5,
+   "no_adoption_identical": 5,
+   "adopted_fail": {
+    "obstacle_collision": 4,
+    "stuck_on_wall": 0,
+    "timeout_still_moving": 3,
+    "stalled_off_goal": 0
+   }
+  },
+  "beyond, route left 16-17": {
+   "n": 23,
+   "b2_stitch": {
+    "success": 16,
+    "hit": 6,
+    "nfe": 27482.391304347828,
+    "time": 38.25284523383269,
+    "fail": {
+     "obstacle_collision": 6,
+     "stuck_on_wall": 1,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "b2_er": {
+    "success": 3,
+    "hit": 14,
+    "nfe": 24002.260869565216,
+    "time": 81.43746173580723,
+    "fail": {
+     "obstacle_collision": 14,
+     "stuck_on_wall": 6,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "B2": {
+    "success": 5,
+    "hit": 12,
+    "nfe": 26434.782608695652,
+    "time": 52.11627610157871,
+    "fail": {
+     "obstacle_collision": 12,
+     "stuck_on_wall": 6,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "vs_b2_er": {
+    "only_stitch": [
+     6021,
+     6023,
+     6043,
+     6070,
+     6088,
+     7000,
+     7018,
+     7035,
+     7057,
+     7073,
+     7081,
+     7091,
+     7104
+    ],
+    "only_other": [],
+    "p": 0.000244140625
+   },
+   "vs_B2": {
+    "only_stitch": [
+     6021,
+     6023,
+     6043,
+     6070,
+     6076,
+     6088,
+     7000,
+     7018,
+     7035,
+     7073,
+     7081,
+     7091,
+     7104
+    ],
+    "only_other": [
+     6018,
+     6125
+    ],
+    "p": 0.00738525390625
+   },
+   "drew": 22,
+   "adopted": 20,
+   "success_given_adopted": 16,
+   "draws": 52,
+   "draws_with_valid": 20,
+   "valid_share": 0.04447115384615385,
+   "skipped": 0,
+   "no_adoption": 3,
+   "no_adoption_identical": 3,
+   "adopted_fail": {
+    "obstacle_collision": 4,
+    "stuck_on_wall": 0,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   }
+  },
+  "beyond, route left 18-19": {
+   "n": 13,
+   "b2_stitch": {
+    "success": 9,
+    "hit": 2,
+    "nfe": 24340.0,
+    "time": 35.664164294748424,
+    "fail": {
+     "obstacle_collision": 2,
+     "stuck_on_wall": 0,
+     "timeout_still_moving": 2,
+     "stalled_off_goal": 0
+    }
+   },
+   "b2_er": {
+    "success": 0,
+    "hit": 9,
+    "nfe": 25773.23076923077,
+    "time": 90.99186479511599,
+    "fail": {
+     "obstacle_collision": 9,
+     "stuck_on_wall": 4,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "B2": {
+    "success": 0,
+    "hit": 9,
+    "nfe": 33654.153846153844,
+    "time": 68.03647303504225,
+    "fail": {
+     "obstacle_collision": 9,
+     "stuck_on_wall": 4,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "vs_b2_er": {
+    "only_stitch": [
+     6011,
+     6041,
+     6118,
+     6123,
+     7011,
+     7038,
+     7089,
+     7106,
+     7109
+    ],
+    "only_other": [],
+    "p": 0.00390625
+   },
+   "vs_B2": {
+    "only_stitch": [
+     6011,
+     6041,
+     6118,
+     6123,
+     7011,
+     7038,
+     7089,
+     7106,
+     7109
+    ],
+    "only_other": [],
+    "p": 0.00390625
+   },
+   "drew": 13,
+   "adopted": 11,
+   "success_given_adopted": 9,
+   "draws": 26,
+   "draws_with_valid": 11,
+   "valid_share": 0.0889423076923077,
+   "skipped": 0,
+   "no_adoption": 2,
+   "no_adoption_identical": 2,
+   "adopted_fail": {
+    "obstacle_collision": 0,
+    "stuck_on_wall": 0,
+    "timeout_still_moving": 2,
+    "stalled_off_goal": 0
+   }
+  },
+  "beyond, route left >= 20": {
+   "n": 5,
+   "b2_stitch": {
+    "success": 4,
+    "hit": 0,
+    "nfe": 55905.6,
+    "time": 71.49676027577371,
+    "fail": {
+     "obstacle_collision": 0,
+     "stuck_on_wall": 0,
+     "timeout_still_moving": 1,
+     "stalled_off_goal": 0
+    }
+   },
+   "b2_er": {
+    "success": 0,
+    "hit": 5,
+    "nfe": 39413.2,
+    "time": 127.89585130128543,
+    "fail": {
+     "obstacle_collision": 5,
+     "stuck_on_wall": 0,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "B2": {
+    "success": 0,
+    "hit": 4,
+    "nfe": 41216.0,
+    "time": 84.5744496668689,
+    "fail": {
+     "obstacle_collision": 4,
+     "stuck_on_wall": 0,
+     "timeout_still_moving": 1,
+     "stalled_off_goal": 0
+    }
+   },
+   "vs_b2_er": {
+    "only_stitch": [
+     6044,
+     6062,
+     6102,
+     7113
+    ],
+    "only_other": [],
+    "p": 0.125
+   },
+   "vs_B2": {
+    "only_stitch": [
+     6044,
+     6062,
+     6102,
+     7113
+    ],
+    "only_other": [],
+    "p": 0.125
+   },
+   "drew": 5,
+   "adopted": 5,
+   "success_given_adopted": 4,
+   "draws": 23,
+   "draws_with_valid": 5,
+   "valid_share": 0.019021739130434784,
+   "skipped": 0,
+   "no_adoption": 0,
+   "no_adoption_identical": 0,
+   "adopted_fail": {
+    "obstacle_collision": 0,
+    "stuck_on_wall": 0,
+    "timeout_still_moving": 1,
+    "stalled_off_goal": 0
+   }
+  }
+ }
+}
