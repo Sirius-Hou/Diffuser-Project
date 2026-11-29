@@ -112,3 +112,40 @@ no jump ≥ 0.5) and clear of the obstacle.
 
 Both pass → the hard limit is lifted map-free in one-shot sampling. A closed-loop test would follow (not part of
 this section).
+
+## C. Speciation-window guidance (item A, 2026-11-29)
+
+Written on the local branch `alec/ext/map-free` after the pilot below and **before** any sample of the test.
+Committed before running the test. Code: `experiments/common/guidance.py` (windows `first:K`, `range:a:b`,
+variant `xt0`), `diag/speciation_guidance.py`.
+
+**Hypothesis.** Hand-written obstacle guidance failed (Ken's guidance diagnostic: no plan moved to another corridor)
+because it acts after the corridor is chosen. Guidance confined to the first denoising steps, before commitment,
+changes the corridor and leaves the remaining unguided steps to make the plan coherent; the same push after
+commitment, or at every step, tears the plan instead.
+
+**What the smoke test and the pilot showed (done).**
+- Pushing only x0-hat (variant `x0`) in the first 32 steps has no effect at all: the x0-hat hits at steps 32, 64,
+  128 and the final plans are unchanged (2 scenarios × 32 samples). At high noise the posterior mean weighs x0-hat
+  by about 0.004. Variant `xt0` therefore also shifts x_t by gain · sqrt(ᾱ_t) · (the x0-hat push).
+- Pilot: 6 fresh S scenarios (the E1 generator with seed 20261129, no (A, G) pair of the 42), 32 samples each.
+  Pooled valid of 192: none 42; x0 first:32 42; xt0 first:32 with gain 1 / 3 / 10 / 30 / 100: 45 / 45 / 49 / 52 / 56;
+  xt0 first:64 gain 3 / 30: 47 / 61; xt0 every step gain 1: 47 with intact 53 vs 130 for none (torn plans).
+  Rule: the primary arm is the speciation-window arm with the most pooled valid plans, xt0 first:64 gain 30.
+
+**Test.** The 42 time-budget scenarios (E1 + E1r), 64 samples each on the Apple GPU, seed 960000 + 1000·k for
+scenario k, the same for every arm (common random numbers; guided_sample draws its random numbers as planner.plan).
+Arms, all xt0 with guide scale 3, guide margin 0.15, gain 30 unless none:
+`none`; **`xt0_first64_g30`** (primary, steps 0-63); `xt0_first32_g30` (steps 0-31); `xt0_mid_g30` (steps 64-127:
+as long, after commitment); `xt0_all_g30` (every step). Valid = intact and clear (`budget_sampling.score`).
+
+**Checks** (S = the 24 within-budget scenarios, L = the 18 beyond):
+- C1 (*timing*): S pooled valid of the primary ≥ 1.25× that of `xt0_mid_g30` and of `xt0_all_g30`.
+- C2 (*guidance helps*): S pooled valid of the primary ≥ 1.25× `none`, and more scenarios better than worse
+  (exact sign test reported).
+- C3 (*hard limit*): L pooled valid share ≤ 2% for every arm.
+- Descriptive: intact and torn ("split") counts, `xt0_first32_g30`, P(≥ 1 valid) with 16 samples (guidance adds no
+  network evaluations), and early rejection at step 32 on top at the same NFE, compared with early rejection alone.
+
+C1 and C2 pass → the timing account of the guidance failure is supported and speciation-window guidance is a
+map-free improvement within the budget. C3 is expected to pass whatever C1 and C2 do.

@@ -43,9 +43,17 @@ BUDGET_N = 16
 PILOT_ARMS = {'none': ('all', 0.0, 'x0', 1.0), 'x0_first32': ('first:32', 3.0, 'x0', 1.0),
               'xt0_first32_g1': ('first:32', 3.0, 'xt0', 1.0), 'xt0_first32_g3': ('first:32', 3.0, 'xt0', 3.0),
               'xt0_first32_g10': ('first:32', 3.0, 'xt0', 10.0), 'xt0_first64_g3': ('first:64', 3.0, 'xt0', 3.0),
-              'xt0_all_g1': ('all', 3.0, 'xt0', 1.0)}
-ARMS = PILOT_ARMS                                  # replaced by the test arms in PREREGISTRATION_ext.md section C
-PRIMARY = None
+              'xt0_all_g1': ('all', 3.0, 'xt0', 1.0),
+              # pilot extension (gain still rising at 10): added after the first pilot rows, same scenarios and seeds
+              'xt0_first32_g30': ('first:32', 3.0, 'xt0', 30.0), 'xt0_first32_g100': ('first:32', 3.0, 'xt0', 100.0),
+              'xt0_first64_g30': ('first:64', 3.0, 'xt0', 30.0)}
+# Test arms (PREREGISTRATION_ext.md section C): the primary arm is the pilot's best speciation-window arm by pooled
+# valid plans; 'mid' guides as long, with the same gain, but after the corridor is fixed (steps 64-127); 'all' guides
+# every step with the same gain.
+ARMS = {'none': ('all', 0.0, 'x0', 1.0), 'xt0_first64_g30': ('first:64', 3.0, 'xt0', 30.0),
+        'xt0_first32_g30': ('first:32', 3.0, 'xt0', 30.0), 'xt0_mid_g30': ('range:64:128', 3.0, 'xt0', 30.0),
+        'xt0_all_g30': ('all', 3.0, 'xt0', 30.0)}
+PRIMARY = 'xt0_first64_g30'
 PILOT_SEED = 20261129
 SEED_PILOT = 970000
 
@@ -135,8 +143,9 @@ def summarize(pilot=False):
         data.setdefault(r['arm'], {})[r['id']] = r
     names = [nm for nm in arms if nm in data]
     res = dict(groups={}, checks={})
-    lines = ['# Speciation-window guidance: summary (PREREGISTRATION_ext.md section C)', '',
-             'Guidance: obstacle cost on x0-hat (variant x0, guide margin 0.15). Window first:K = only the first K of '
+    lines = ['# Speciation-window guidance: summary (PREREGISTRATION_ext.md section C)' + (' -- pilot' if pilot else ''), '',
+             'Guidance: obstacle cost on x0-hat (guide margin 0.15); x0 = push x0-hat only, xt0 = also shift x_t by '
+             'gain * sqrt(alpha_bar_t) * the push. Window first:K = only the first K of '
              '256 denoising steps. 64 samples per scenario, common random numbers across arms. "valid" = intact and '
              'clear (budget_sampling.score). P(>=1 valid) = 1 - (1 - q)^16 per scenario (guidance adds no network '
              'evaluations); "+ ER" applies early rejection at step 32 at the same NFE.', '',
@@ -169,25 +178,27 @@ def summarize(pilot=False):
         return {r['id']: sum(x['valid'] for x in r['samples']) for r in data.get(nm, {}).values() if pred(r['group'])}
 
     S, Lg = (lambda g: g.startswith('S')), (lambda g: g.startswith('L'))
-    if not pilot and PRIMARY and all(nm in data for nm in ('none', 'all_s1', 'all_s3', 'first32_s1', 'first32_s3')):
-        c1 = {s: (pooled(f'first32_s{s}', S), pooled(f'all_s{s}', S)) for s in (1, 3)}
+    if not pilot and all(nm in data for nm in ARMS):
+        prim = pooled(PRIMARY, S)
+        ctrl = {nm: pooled(nm, S) for nm in ('xt0_mid_g30', 'xt0_all_g30')}
         pr, nb = per(PRIMARY, S), per('none', S)
         bt, wr = sum(pr[i] > nb[i] for i in pr), sum(pr[i] < nb[i] for i in pr)
-        c2 = (pooled(PRIMARY, S), pooled('none', S))
+        c2 = (prim, pooled('none', S))
         n_L = sum(len(r['samples']) for r in data['none'].values() if Lg(r['group']))
         c3 = {nm: pooled(nm, Lg) / n_L for nm in names} if n_L else {}
-        ok1 = all(a >= 1.25 * b and a > b for a, b in c1.values())
+        ok1 = all(prim >= 1.25 * v and prim > v for v in ctrl.values())
         ok2 = c2[0] >= 1.25 * c2[1] and bt > wr
         ok3 = all(v <= 0.02 for v in c3.values())
         lines += ['## Pre-registered checks (S = within budget, 24 scenarios; L = beyond, 18)', '',
-                  f"- C1 timing: first32 vs all-window valid, S pooled: s=1 {c1[1][0]} vs {c1[1][1]}, s=3 {c1[3][0]} vs "
-                  f"{c1[3][1]} (pass if first32 >= 1.25x at both scales) -> {'PASS' if ok1 else 'FAIL'}",
+                  f"- C1 timing: {PRIMARY} vs the same gain after commitment / at every step, S pooled valid: {prim} vs "
+                  + ', '.join(f'{nm} {v}' for nm, v in ctrl.items()) +
+                  f" (pass if >= 1.25x both) -> {'PASS' if ok1 else 'FAIL'}",
                   f"- C2 guidance helps: {PRIMARY} vs none, S pooled {c2[0]} vs {c2[1]}; scenarios better {bt}, worse {wr}, "
                   f"exact sign p = {sign_p(bt, wr):.3g} (pass if >= 1.25x and better > worse) -> {'PASS' if ok2 else 'FAIL'}",
                   f"- C3 hard limit: L pooled valid share per arm " + ', '.join(f'{nm} {v:.1%}' for nm, v in c3.items()) +
                   f" (pass if every arm <= 2%) -> {'PASS' if ok3 else 'FAIL'}", '']
-        res['checks'] = dict(c1=c1, c2=dict(primary=c2[0], none=c2[1], better=bt, worse=wr, p=sign_p(bt, wr)), c3=c3,
-                             pass_=dict(c1=ok1, c2=ok2, c3=ok3))
+        res['checks'] = dict(c1=dict(primary=prim, **ctrl), c2=dict(primary=c2[0], none=c2[1], better=bt, worse=wr,
+                             p=sign_p(bt, wr)), c3=c3, pass_=dict(c1=ok1, c2=ok2, c3=ok3))
     json.dump(res, open(os.path.join(root, 'summary.json'), 'w'), indent=1)
     open(os.path.join(root, 'summary.md'), 'w').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))

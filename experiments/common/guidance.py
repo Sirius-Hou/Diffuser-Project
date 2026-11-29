@@ -100,7 +100,7 @@ class Cost:
 def in_window(window, i, n_timesteps):
     """Whether reverse index i (T - 1 = noisiest) is guided. 'early' / 'late' = first / second half of the reverse
     steps. 'first:K' (added 2026-11-29, alec/ext/map-free) = only the first K reverse steps (j = T - 1 - i < K), i.e.
-    before the corridor is fixed (82% of corridors are final by step 32, corridor F3)."""
+    before the corridor is fixed (82% of corridors are final by step 32, corridor F3). 'range:a:b' = steps a <= j < b."""
     if window == 'all':
         return True
     if window == 'early':
@@ -109,6 +109,9 @@ def in_window(window, i, n_timesteps):
         return i < n_timesteps // 2
     if isinstance(window, str) and window.startswith('first:'):
         return n_timesteps - 1 - i < int(window.split(':')[1])
+    if isinstance(window, str) and window.startswith('range:'):          # 'range:a:b' = steps a <= j < b
+        a, b = (int(v) for v in window.split(':')[1:])
+        return a <= n_timesteps - 1 - i < b
     raise ValueError(window)
 
 
