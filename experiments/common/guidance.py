@@ -12,6 +12,10 @@ sampler, so `guided_sample` re-implements GaussianDiffusion.p_sample_loop step f
   variant 'xt' : as the original locomotion code (diffuser/sampling/functions.py on main): before the
                  model call, push the noisy x_t by scale * posterior_variance * grad, n_guide_steps times,
                  no push for t < t_stopgrad.
+  variant 'xt0': (added 2026-11-29, alec/ext/map-free) the 'x0' push dx0 on x0-hat, and also the shift of x_t that the
+                 same dx0 implies under the forward process, x_t += xt_gain * sqrt(alpha_bar_t) * dx0 (normalized
+                 units). At high noise the posterior mean weighs x0-hat by ~0.004, so the 'x0' push alone never
+                 reaches x_{t-1}; the x_t shift carries it into the next step. Meant for the speciation window.
 
 With scale 0 the loop draws the same random numbers in the same order as p_sample_loop, so its output
 equals planner.plan (checked by diag/guided_sampling.py --check).
@@ -26,7 +30,7 @@ from diffuser.models.helpers import apply_conditioning, extract
 
 from . import maze_utils as mu
 
-WINDOWS = ('all', 'early', 'late')
+WINDOWS = ('all', 'early', 'late')          # also 'first:K' (speciation window, below)
 
 
 def _signed_distance(p, rects):
@@ -94,17 +98,22 @@ class Cost:
 
 
 def in_window(window, i, n_timesteps):
+    """Whether reverse index i (T - 1 = noisiest) is guided. 'early' / 'late' = first / second half of the reverse
+    steps. 'first:K' (added 2026-11-29, alec/ext/map-free) = only the first K reverse steps (j = T - 1 - i < K), i.e.
+    before the corridor is fixed (82% of corridors are final by step 32, corridor F3)."""
     if window == 'all':
         return True
     if window == 'early':
         return i >= n_timesteps // 2
     if window == 'late':
         return i < n_timesteps // 2
+    if isinstance(window, str) and window.startswith('first:'):
+        return n_timesteps - 1 - i < int(window.split(':')[1])
     raise ValueError(window)
 
 
 def guided_sample(planner, obs, goal_xy, n, cost=None, scale=0.0, window='all', variant='x0',
-                  horizon=None, n_guide_steps=2, t_stopgrad=2, max_lr=0.1, via=None):
+                  horizon=None, n_guide_steps=2, t_stopgrad=2, max_lr=0.1, via=None, xt_gain=1.0):
     """Like planner.plan(obs, goal_xy, n, horizon) but with guidance. Returns (observations, actions, info)
     with info = dict(push_mean=mean |push| per guided reverse step in maze units)."""
     diffusion, policy = planner.diffusion, planner.policy
@@ -156,7 +165,7 @@ def guided_sample(planner, obs, goal_xy, n, cost=None, scale=0.0, window='all', 
             x0 = diffusion.predict_start_from_noise(x, t=t, noise=diffusion.model(x, cond, t))
             if diffusion.clip_denoised:
                 x0.clamp_(-1., 1.)
-        if on and variant == 'x0':
+        if on and variant in ('x0', 'xt0'):
             p0 = to_maze(x0[..., sl]).detach()
             p2 = p0.clone()
             n_inner = max(1, int(np.ceil(scale / max_lr)))     # gradient flow for time `scale`, stable steps
@@ -168,6 +177,11 @@ def guided_sample(planner, obs, goal_xy, n, cost=None, scale=0.0, window='all', 
             pushes.append(float((p2 - p0).norm(dim=-1).mean()))
             x0 = x0.clone()
             x0[..., sl] = to_norm(p2).clamp(-1., 1.)
+            if variant == 'xt0':
+                ab = extract(diffusion.alphas_cumprod, t, x.shape)[..., :1].sqrt()
+                x = x.clone()
+                x[..., sl] = x[..., sl] + xt_gain * ab * (to_norm(p2) - to_norm(p0))
+                x = condition(x)
         with torch.no_grad():
             mean, _, logvar = diffusion.q_posterior(x_start=x0, x_t=x, t=t)
             noise = torch.randn_like(x)

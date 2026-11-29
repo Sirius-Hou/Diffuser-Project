@@ -76,3 +76,39 @@ likely too few to detect an effect of the size seen in the exploratory run.
 After the section-A checks were judged, a higher-precision resampling near the break points: U-Maze all
 distances with 256 samples per pair, Large distances 14-19 with 128 samples per pair, other seeds
 (`budget_law.py --mode sample --tag hi`). Reported separately as exploratory.
+
+## D. Window-stitched long plans past the budget (item B, 2026-11-29)
+
+Written on the local branch `alec/ext/map-free` after the pilot below and **before** any sample of the test.
+Committed before running the test. Code: `experiments/common/stitch.py`, `diag/stitch_long.py`.
+
+**Hypothesis.** The hard limit (section A) is a limit of one H-step window, not of the model. Denoising a
+sequence of length L > H on overlapping windows of the trained length H (stride 192; x0-hat averaged where
+windows overlap; start and goal inpainted on the whole sequence) gives plans of about v·L cells that stay intact,
+so detours longer than v·H can be drawn without a map and without training.
+
+**Pilot (done, used only to pick the window-end mode).** No obstacle, Large, BFS distance 12/16/18 (no pair is
+farther), 4 pairs × 32 samples. Rule fixed in the script before the pilot: the end mode with the higher intact share
+for stitched 768 at d ≥ 18. Result: `x0` 0.89 vs `none` 0.39, so `x0` (inner window ends set to the previous step's
+averaged x0-hat). Intact share at d = 16 / 18: plain 384 0.64 / 0.62, stitched 576 0.94 / 1.00, stitched 768
+0.80 / 0.89 (`results/diag/stitch/summary.md`). Stitching was also seen to cost intactness inside the budget
+(d = 12: plain 0.99, stitched 576 0.87).
+
+**Test.** The 42 time-budget scenarios (E1 + E1r, one full obstacle, ball at rest at the centre of A), 64 samples
+each on the Apple GPU, seed 950000 + 1000·k for scenario k (the same seed for every arm). Arms: plain 384 (trained
+horizon), plain 768 (one piece, the model run on a sequence twice its trained length), stitched 576 (2 windows),
+stitched 768 (3 windows), end mode `x0`. Scoring as `budget_sampling.score`: *valid* = intact (≤ 5 points in walls,
+no jump ≥ 0.5) and clear of the obstacle.
+
+**Checks** (L = the 18 scenarios whose route after blocking is ≥ 17 cells, total 17-27; v·768 ≈ 27):
+
+- D1 (*stitching draws detours past the budget*): stitched 768 has ≥ 1 valid plan in at least 9 of the 18 L
+  scenarios, and its pooled valid share in L is ≥ 5% (the stored E1/E1r plain 384 samples had 1/1152).
+- D2 (*stitching, not only length*): in L, stitched 768 has ≥ 2× the pooled valid plans of one-piece 768 and more
+  scenarios better than worse (exact sign test reported).
+- Descriptive: stitched 576 in L (prediction: valid mostly where the route is ≤ 22 cells, v·576 ≈ 20-23); S groups
+  (within budget) for all arms; P(≥ 1 valid) at the NFE of best-of-16 plain plans (a stitched sample costs 2 or 3
+  plain ones); early rejection at step 32 on top.
+
+Both pass → the hard limit is lifted map-free in one-shot sampling. A closed-loop test would follow (not part of
+this section).

@@ -1,0 +1,21 @@
+# Speciation-window guidance: summary (PREREGISTRATION_ext.md section C)
+
+Guidance: obstacle cost on x0-hat (variant x0, guide margin 0.15). Window first:K = only the first K of 256 denoising steps. 64 samples per scenario, common random numbers across arms. "valid" = intact and clear (budget_sampling.score). P(>=1 valid) = 1 - (1 - q)^16 per scenario (guidance adds no network evaluations); "+ ER" applies early rejection at step 32 at the same NFE.
+
+| group | arm | intact | clear | valid | split (clear, not intact) | via b | P(>=1 valid) | + ER | scenarios better / worse than none (valid count) |
+|---|---|---|---|---|---|---|---|---|---|
+| S-small | none | 66/96 | 30/96 | 19/96 (19.8%) | 11 | 66 | 0.76 | 0.95 | 0 / 0 |
+| S-small | x0_first32 | 67/96 | 30/96 | 19/96 (19.8%) | 11 | 66 | 0.76 | 0.95 | 0 / 0 |
+| S-small | xt0_first32_g1 | 67/96 | 32/96 | 20/96 (20.8%) | 12 | 64 | 0.84 | 0.99 | 1 / 0 |
+| S-small | xt0_first32_g3 | 68/96 | 32/96 | 20/96 (20.8%) | 12 | 64 | 0.84 | 0.98 | 1 / 0 |
+| S-small | xt0_first32_g10 | 68/96 | 38/96 | 24/96 (25.0%) | 14 | 58 | 0.97 | 0.99 | 2 / 1 |
+| S-small | xt0_first64_g3 | 65/96 | 36/96 | 23/96 (24.0%) | 13 | 60 | 0.92 | 0.99 | 2 / 0 |
+| S-small | xt0_all_g1 | 28/96 | 36/96 | 23/96 (24.0%) | 13 | 22 | 0.92 | 0.99 | 2 / 0 |
+| S-large | none | 64/96 | 33/96 | 23/96 (24.0%) | 10 | 60 | 0.89 | 0.99 | 0 / 0 |
+| S-large | x0_first32 | 63/96 | 33/96 | 23/96 (24.0%) | 10 | 60 | 0.89 | 0.99 | 0 / 0 |
+| S-large | xt0_first32_g1 | 65/96 | 34/96 | 25/96 (26.0%) | 9 | 60 | 0.94 | 0.99 | 1 / 0 |
+| S-large | xt0_first32_g3 | 65/96 | 34/96 | 25/96 (26.0%) | 9 | 60 | 0.94 | 0.99 | 1 / 0 |
+| S-large | xt0_first32_g10 | 65/96 | 34/96 | 25/96 (26.0%) | 9 | 60 | 0.92 | 0.98 | 2 / 0 |
+| S-large | xt0_first64_g3 | 63/96 | 33/96 | 24/96 (25.0%) | 9 | 60 | 0.92 | 0.99 | 1 / 0 |
+| S-large | xt0_all_g1 | 25/96 | 48/96 | 24/96 (25.0%) | 24 | 3 | 0.92 | 0.99 | 1 / 0 |
+
