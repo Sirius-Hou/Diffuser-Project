@@ -74,15 +74,17 @@ def pairs_by_distance(maze, k):
     return {d: rng.sample(v, min(k, len(v))) for d, v in sorted(by.items())}
 
 
-def sample(env_name, loadpath, device, n, k):
+def sample(env_name, loadpath, device, n, k, dmin=0, dmax=10 ** 6, seed_base=SAMPLE_SEED):
     from experiments.common import maze_utils as mu
     from experiments.common.planner import FrozenDiffuserPlanner, load_env, set_all_seeds
     planner = FrozenDiffuserPlanner(env_name, loadpath, 'latest', device)
     maze = load_env(env_name).maze_arr
     rows = []
     for d, prs in pairs_by_distance(maze, k).items():
+        if not dmin <= d <= dmax:
+            continue
         for i, (a, g) in enumerate(prs):
-            set_all_seeds(SAMPLE_SEED + 1000 * d + i)
+            set_all_seeds(seed_base + 1000 * d + i)
             obs, _, _ = planner.plan(np.r_[mu.cell_center(a), 0.0, 0.0], mu.cell_center(g), n=n)
             for p in obs:
                 xy = p[:, :2]
@@ -138,6 +140,9 @@ def main():
     ap.add_argument('--n', type=int, default=32)
     ap.add_argument('--pairs', type=int, default=8)
     ap.add_argument('--mazes', nargs='*', default=[m for m, _ in MAZES])
+    ap.add_argument('--dmin', type=int, default=0)
+    ap.add_argument('--dmax', type=int, default=10 ** 6)
+    ap.add_argument('--tag', default='', help='exploratory follow-up: other seeds, output sample_<maze>_<tag>.json')
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     if args.mode == 'summarize':
@@ -152,8 +157,10 @@ def main():
         return
     for e, lp in MAZES:
         if e in args.mazes:
-            res = sample(e, lp, args.device, args.n, args.pairs)
-            json.dump(res, open(os.path.join(OUT, f'sample_{short(e)}.json'), 'w'))
+            seed_base = SAMPLE_SEED + (50000 if args.tag else 0)
+            res = sample(e, lp, args.device, args.n, args.pairs, args.dmin, args.dmax, seed_base)
+            suffix = f'_{args.tag}' if args.tag else ''
+            json.dump(res, open(os.path.join(OUT, f'sample_{short(e)}{suffix}.json'), 'w'))
 
 
 if __name__ == '__main__':
