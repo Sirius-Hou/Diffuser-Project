@@ -1,5 +1,25 @@
-% Prose for the pre-registered experiments of PREREGISTRATION_ext.md (filled in after the runs).
-\newcommand{\BLabstract}{[PENDING budget-law result]}
-\newcommand{\BLresults}{[PENDING budget-law results paragraph]}
+% Prose for the pre-registered experiments of PREREGISTRATION_ext.md.
+\newcommand{\BLabstract}{on three pretrained models ($H=128$, 256, 384) plans fill about $vH$ cells and break beyond
+it, with one of the pre-registered checks failing at the boundary of the smallest maze}
+\newcommand{\BLresults}{\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_budget_law.pdf}
+\caption{Budget law on three pretrained models, no obstacle (ball at rest, up to 8 start--goal pairs per BFS
+distance, 32 samples each). Route and plan length are divided by each model's data-only budget $vH$ (4.1, 8.2
+and 13.7 cells). (a) Plans fill the budget whatever route they are asked for. (b) They break once the route
+exceeds it.}
+\label{fig:law}
+\end{figure}
+From the data alone, the U-Maze, Medium and Large models have budgets $vH$ of 4.1, 8.2 and 13.7 cells
+($v=0.032$, $0.032$ and $0.036$ cells per step). Sampled with no obstacle (Fig.~\ref{fig:law}), each plans
+almost the same length whatever route it is asked for: 3.3--4.3 cells for U-Maze routes of 1--4 cells, 8.0--8.5
+for Medium routes of 1--7, 15.0--16.1 for Large routes of 1--13; the median over short routes is 0.87, 1.01 and
+1.13\,$vH$. Short routes are padded with excursions into side corridors, which is also why Large plans to nearby
+goals cut walls more often. Once the route exceeds the budget, intact plans drop: below half at 10 cells for
+Medium and at 18 for Large. Of the pre-registered checks, length scaling (within 25\% of Large) and no break
+inside the budget hold for both new models, and the break point, calibrated on Large, transfers to Medium (10
+observed, 10.8 predicted). It fails formally for U-Maze, whose longest route (6 cells, $1.45\,vH$) still keeps
+exactly half of its plans intact after 0.77 at 5 cells. The hard limit of a pretrained diffusion planner can
+therefore be read from its training data before it is deployed.}
 \newcommand{\ERconfirm}{[PENDING confirmatory test paragraph]}
 \newcommand{\ERconfirmAbstract}{[PENDING confirmatory result]}

@@ -1,5 +1,20 @@
-% 事先登記實驗（PREREGISTRATION_ext.md）的文字（跑完後填入）。
-\newcommand{\BLabstract}{[待填：預算定律結果]}
-\newcommand{\BLresults}{[待填：預算定律結果段落]}
+% 事先登記實驗（PREREGISTRATION_ext.md）的文字。
+\newcommand{\BLabstract}{在三個預訓練模型（$H=128$、256、384）上，計畫都大約填滿 $vH$ 格、超過就破掉；事先登記的檢查中，
+有一項在最小迷宮的邊界上沒有通過}
+\newcommand{\BLresults}{\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_budget_law.pdf}
+\caption{三個預訓練模型上的路長預算定律，無障礙物（球靜止，每個 BFS 距離最多 8 組起點--終點，每組 32 條）。路線長度與
+計畫長度都除以各模型只用資料算出的預算 $vH$（4.1、8.2、13.7 格）。（a）不論要求多長的路，計畫都填滿預算。（b）路線超過
+預算後計畫就破掉。圖中文字為英文。}
+\label{fig:law}
+\end{figure}
+只用資料，U-Maze、Medium、Large 三個模型的預算 $vH$ 分別是 4.1、8.2、13.7 格（$v=0.032$、$0.032$、$0.036$ 格／步）。
+無障礙物抽樣時（圖~\ref{fig:law}），每個模型不論被要求走多長的路，計畫長度都幾乎一樣：U-Maze 1--4 格的路為 3.3--4.3 格，
+Medium 1--7 格的路為 8.0--8.5 格，Large 1--13 格的路為 15.0--16.1 格；短路線的中位數分別是 0.87、1.01、1.13\,$vH$。短的
+路線會被塞進繞到岔路的多餘路程，這也是 Large 對近處終點的計畫較常穿牆的原因。路線超過預算後，完整的計畫就變少：Medium 在
+10 格、Large 在 18 格時低於一半。事先登記的檢查中，長度隨 $vH$ 縮放（與 Large 相差 25\% 以內）和預算內不破掉，兩個新模型都
+通過；以 Large 校準的破掉點也轉移到 Medium（觀察 10、預測 10.8）。U-Maze 在形式上沒有通過：它最長的路（6 格，$1.45\,vH$）
+在 5 格掉到 0.77 之後，仍剛好有一半的計畫完整。因此，一個預訓練擴散規劃器的硬限制，在部署前就能從它的訓練資料讀出來。}
 \newcommand{\ERconfirm}{[待填：確認實驗段落]}
 \newcommand{\ERconfirmAbstract}{[待填：確認實驗結果]}

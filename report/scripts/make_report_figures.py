@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DIAG = os.path.join(REPO, 'experiments/blocked/results/diag')
 OUT = os.path.join(REPO, 'report/figures')
-BLUE, ORANGE, GREY = '#2a78d6', '#eb6834', '#8a8984'
+BLUE, ORANGE, GREY, AQUA = '#2a78d6', '#eb6834', '#8a8984', '#1baf7a'
 INK, INK2, GRID = '#0b0b0b', '#52514e', '#e4e3df'
 GROUPS = ('S-small', 'S-large', 'L-small', 'L-large')
 GROUP_LABEL = {'S-small': '≤13 left\n+2–4', 'S-large': '≤13 left\n+8–10',
@@ -127,3 +127,45 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def budget_law_figure():
+    """fig_budget_law.pdf: the three pretrained models on one axis, distance in units of v*H (budget_law.py)."""
+    s = json.load(open(os.path.join(DIAG, 'budget_law', 'summary.json')))
+    mazes = (('maze2d-umaze-v1', 'U-Maze, H=128', ORANGE), ('maze2d-medium-v1', 'Medium, H=256', AQUA),
+             ('maze2d-large-v1', 'Large, H=384', BLUE))
+    fig, axes = plt.subplots(1, 2, figsize=(3.45, 1.75))
+    for env, label, col in mazes:
+        m = s[env]
+        vh = m['budget_vH']
+        x = [t['d'] / vh for t in m['table']]
+        axes[0].plot(x, [t['arc_median'] / vh for t in m['table']], '-o', color=col, lw=1.2, ms=2.5, label=label)
+        axes[1].plot(x, [t['intact'] for t in m['table']], '-o', color=col, lw=1.2, ms=2.5, label=label)
+    ax = axes[0]
+    ax.axhline(1, color=GRID, lw=0.8, zorder=0)
+    ax.set_xlim(0, 1.5)
+    ax.set_ylim(0, 1.6)
+    ax.set_xlabel('route length / $vH$', fontsize=6.5)
+    ax.set_ylabel('plan length / $vH$', fontsize=6.5)
+    ax.set_title('(a) plans fill the budget', loc='left', fontsize=7)
+    ax.legend(loc='lower right', frameon=False, fontsize=5.5, handlelength=1.2)
+    style(ax)
+    ax = axes[1]
+    ax.axhline(0.5, color=GRID, lw=0.8, zorder=0)
+    ax.axvline(1, color=INK2, lw=0.6, ls=':')
+    ax.set_xlim(0, 1.5)
+    ax.set_ylim(0, 1.05)
+    ax.set_xlabel('route length / $vH$', fontsize=6.5)
+    ax.set_ylabel('intact plans (share)', fontsize=6.5)
+    ax.set_title('(b) and break beyond it', loc='left', fontsize=7)
+    style(ax)
+    for a in axes:
+        a.tick_params(labelsize=6)
+    fig.tight_layout(w_pad=0.6, pad=0.3)
+    fig.savefig(os.path.join(OUT, 'fig_budget_law.pdf'), bbox_inches='tight', pad_inches=0.02)
+    fig.savefig(os.path.join(OUT, 'fig_budget_law.png'), dpi=250, bbox_inches='tight', pad_inches=0.02)
+    print('wrote', os.path.join(OUT, 'fig_budget_law.pdf'))
+
+
+if __name__ == '__main__' and os.path.exists(os.path.join(DIAG, 'budget_law', 'summary.json')):
+    budget_law_figure()
