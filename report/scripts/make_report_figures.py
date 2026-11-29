@@ -86,29 +86,37 @@ def main():
     ax.set_title('(b) Soft limit', loc='left')
     style(ax)
 
-    # (c) early rejection
+    # (c) early rejection: chance of >= 1 valid plan against compute, within the budget (pooled S groups)
     ax = axes[2]
     summ = json.load(open(os.path.join(DIAG, 'early_reject', 'summary_mps_n256.json')))
-    g = summ['groups']
-    base = [g[k_][str(CHECK)]['p16_base'] for k_ in GROUPS]
-    er = [g[k_][str(CHECK)]['p16_er'] for k_ in GROUPS]
-    w = 0.36
-    bars(ax, x - w / 2, base, GREY, w)
-    bars(ax, x + w / 2, er, ORANGE, w)
-    for xi, a, b in zip(x, base, er):
-        if max(a, b) < 0.005:
-            ax.text(xi, 0.02, 'both 0', ha='center', fontsize=6, color=INK2)
-            continue
-        ax.text(xi - w / 2, a + 0.02, f'{a:.2f}', ha='center', fontsize=6, color=INK2)
-        ax.text(xi + w / 2, b + 0.02, f'{b:.2f}', ha='center', fontsize=6, color=INK2)
-    ax.set_xticks(x, [GROUP_LABEL[k_] for k_ in GROUPS])
-    ax.set_ylim(0, 1.12)
+    tr = {r['id']: r for r in (json.load(open(f)) for f in glob.glob(os.path.join(DIAG, 'early_reject', 'mps_n256', '*.json')))}
+    sc = [(summ['scenarios'][i][str(CHECK)], float(np.mean(tr[i]['final_valid']))) for i in tr if tr[i]['group'].startswith('S-')]
+    B = np.linspace(1, 48, 300)
+    base = np.array([np.mean([1 - (1 - p) ** b for _, p in sc]) for b in B])
+    er = np.array([np.mean([1 - (1 - x['q']) ** (b / x['cost']) for x, _ in sc]) for b in B])
+    ax.plot(B, base, color=GREY, lw=1.6)
+    ax.plot(B, er, color=ORANGE, lw=1.6)
+    p16 = float(np.mean([1 - (1 - p) ** 16 for _, p in sc]))
+    b_eq = float(B[np.argmax(er >= p16)])
+    ax.axhline(p16, color=GRID, lw=0.8, zorder=0)
+    ax.plot([16], [p16], 'o', color=GREY, ms=4)
+    ax.plot([b_eq], [p16], 'o', color=ORANGE, ms=4)
+    ax.annotate('', xy=(b_eq, p16 - 0.20), xytext=(16, p16 - 0.20),
+                arrowprops=dict(arrowstyle='->', color=INK2, lw=0.8))
+    for xv in (b_eq, 16):
+        ax.plot([xv, xv], [p16 - 0.20, p16], color=INK2, lw=0.5, ls=':')
+    ax.text(17, p16 - 0.215, f'same success,\n{b_eq / 16:.0%} of the compute', ha='left', va='center', fontsize=6.5,
+            color=INK2)
+    ax.text(30, base[np.argmin(abs(B - 30))] - 0.09, 'best-of-N', color=GREY, fontsize=6.8)
+    ax.text(30, er[np.argmin(abs(B - 30))] + 0.035, 'early rejection', color=ORANGE, fontsize=6.8)
+    ax.set_xlim(0, 48)
+    ax.set_ylim(0, 1.0)
+    ax.set_xticks([0, 8, 16, 24, 32, 48])
+    ax.set_xlabel('compute (full samples of 256 steps)')
     ax.set_ylabel('P(≥1 valid plan)')
-    ax.set_xlabel('cells left after blocking, + extra cells')
-    ax.set_title('(c) Early rejection, equal compute', loc='left')
-    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=GREY), plt.Rectangle((0, 0), 1, 1, color=ORANGE)],
-              labels=['best-of-16', 'early rejection'], loc='upper right', frameon=False)
+    ax.set_title('(c) Early rejection, within budget', loc='left')
     style(ax)
+    json.dump(dict(p16=p16, b_eq=b_eq, frac=b_eq / 16, n=len(sc)), open(os.path.join(OUT, 'er_curve.json'), 'w'))
 
     fig.tight_layout(w_pad=1.2)
     os.makedirs(OUT, exist_ok=True)

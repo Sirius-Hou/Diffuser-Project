@@ -84,6 +84,14 @@ def main():
         oa = sum(data[a][x]['success'] and not data[b][x]['success'] for x in s)
         ob = sum(data[b][x]['success'] and not data[a][x]['success'] for x in s)
         out['pairs'][f'{a} vs {b}'] = dict(n=len(s), only_a=oa, only_b=ob, p=mcnemar(oa, ob))
+    # ladder: each row against the row above, on the longer-detour scenarios
+    order = [label for label, _, _ in RUNS]
+    out['ladder'] = {}
+    for prev, cur in zip(order, order[1:]):
+        s_ = [x for x in longer if x in data[prev] and x in data[cur]]
+        a = sum(data[cur][x]['success'] and not data[prev][x]['success'] for x in s_)
+        b = sum(data[prev][x]['success'] and not data[cur][x]['success'] for x in s_)
+        out['ladder'][cur] = dict(n=len(s_), gain=a, loss=b, p=mcnemar(a, b))
     # early rejection, closed loop (Apple GPU; B2 re-run there as its paired baseline)
     er, b2m = load('main_mps_er', 'b2_er'), load('main_mps_b2', 'B2')
     s = [x for x in longer if x in er and x in b2m]

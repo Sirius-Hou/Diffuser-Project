@@ -32,6 +32,17 @@ def main():
                       ('A*-line + lag vs ours (corners)', 'LineVsOurs')):
         d = T['pairs'][key]
         m[f'{name}N'], m[f'{name}A'], m[f'{name}B'], m[f'{name}P'] = str(d['n']), str(d['only_a']), str(d['only_b']), p(d['p'])
+    names = dict(zip(['B1', 'B2', 'ours (junctions)', 'ours (corners)', 'ours (corners) + lag', 'A*-line + lag', 'oracle'],
+                     ['LadA', 'LadB', 'LadC', 'LadD', 'LadE', 'LadF', 'LadG']))
+    for k, name in names.items():
+        d = T['ladder'][k]
+        m[name] = f"+{d['gain']}/$-${d['loss']}"
+        m[name + 'P'] = p(d['p'])
+    cur = os.path.join(REPO, 'report/figures/er_curve.json')
+    if os.path.exists(cur):
+        c = json.load(open(cur))
+        m['ERcurveFrac'] = f"{c['frac'] * 100:.0f}"
+        m['ERcurvePsixteen'] = f"{c['p16']:.2f}"
     e = T['er_closed']
     m['ERcN'] = str(e['n'])
     m['ERcER'] = f"{e['er']['k']}/{e['n']}"
@@ -56,6 +67,10 @@ def main():
             m[f'ERo{name}Rej'] = f"{g[k][J]['rejected'] * 100:.0f}"
             m[f'ERo{name}Kept'] = f"{g[k][J]['valid_kept']}/{g[k][J]['valid_base']}"
             m[f'ERo{name}Cost'] = f"{g[k][J]['cost']:.2f}"
+            if g[k][J]['valid_base']:
+                rho = g[k][J]['valid_kept'] / g[k][J]['valid_base']
+                m[f'ERo{name}Rho'] = f"{rho:.2f}"
+                m[f'ERo{name}Gain'] = f"{rho / g[k][J]['cost']:.1f}"
         m['EROscen'] = str(s['n_scenarios'])
         sk = [x for x in s['scenarios'].values()]
         m['EROallBetter'] = str(sum(x[J]['p16_er'] > x[J]['p16_base'] + 1e-9 for x in sk))
