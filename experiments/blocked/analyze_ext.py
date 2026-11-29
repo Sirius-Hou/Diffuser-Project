@@ -11,6 +11,10 @@ Exact two-sided McNemar on the discordant pairs; Wilson 95% CIs.
 
     python3 experiments/blocked/analyze_ext.py lag
     python3 experiments/blocked/analyze_ext.py er
+    ../artifacts/env/bin/python experiments/blocked/analyze_ext.py confirm   (needs mujoco for the maze layout)
+
+  confirm : the pre-registered test of PREREGISTRATION_ext.md section B (results/confirm): b2_er vs B2 within
+            budget (route left <= 15 cells at t_appear) and beyond (>= 16); route left from the B2 rollout.
 """
 import glob
 import json
@@ -71,8 +75,64 @@ def compare(name_a, a, name_b, b):
     return lines
 
 
+def confirm():
+    import numpy as np
+    sys.path.insert(0, REPO)
+    from experiments.common import maze_utils as mu
+    from experiments.common.mj3.maze_env import LARGE_MAZE, parse_maze
+    maze = parse_maze(LARGE_MAZE)
+    run = os.path.join(RES, 'confirm')
+    b2, er = ({}, {})
+    for d, m in ((b2, 'B2'), (er, 'b2_er')):
+        for f in glob.glob(os.path.join(run, m, 'episodes', 'seed*.json')):
+            r = json.load(open(f))
+            d[r['seed']] = r
+    seeds = sorted(set(b2) & set(er))
+    excluded = [s for s in seeds if b2[s]['excluded_reason'] or er[s]['excluded_reason']]
+    seeds = [s for s in seeds if s not in excluded]
+    left = {}
+    for s in seeds:
+        xy = np.load(os.path.join(run, 'B2', 'episodes', f'seed{s:04d}.npz'))['rollout_xy']
+        t = b2[s]['t_appear']
+        cell = mu.xy_to_cell(xy[min(t, len(xy) - 1)])
+        goal = tuple(int(v) for v in b2[s]['goal_cell'].split(','))
+        blocked = tuple(int(v) for v in b2[s]['blocked_cell'].split(','))
+        path = mu.bfs_path(maze, cell, goal, [blocked])
+        left[s] = None if path is None else len(path) - 1
+    lines = ['# Confirmatory test of early rejection (PREREGISTRATION_ext.md section B)', '',
+             f'Paired scenarios: {len(seeds)} (excluded: {len(excluded)} {excluded}; no route left: '
+             f'{[s for s in seeds if left[s] is None]}).', '']
+    res = dict(n=len(seeds), excluded=excluded, groups={})
+    for name, cond in (('within budget (route left <= 15)', lambda v: v is not None and v <= 15),
+                       ('beyond budget (route left >= 16)', lambda v: v is not None and v >= 16)):
+        ss = [s for s in seeds if cond(left[s])]
+        ke, kb = sum(er[s]['success'] for s in ss), sum(b2[s]['success'] for s in ss)
+        oe = [s for s in ss if er[s]['success'] and not b2[s]['success']]
+        ob = [s for s in ss if b2[s]['success'] and not er[s]['success']]
+        lo_e, hi_e = wilson(ke, len(ss))
+        lo_b, hi_b = wilson(kb, len(ss))
+        g = dict(n=len(ss), er=ke, b2=kb, only_er=len(oe), only_b2=len(ob), p=mcnemar(len(oe), len(ob)),
+                 nfe_er=float(np.mean([er[s]['nfe'] for s in ss])) if ss else None,
+                 nfe_b2=float(np.mean([b2[s]['nfe'] for s in ss])) if ss else None,
+                 hit_er=sum(er[s]['obstacle_collision'] for s in ss), hit_b2=sum(b2[s]['obstacle_collision'] for s in ss),
+                 fail_er={k: sum(er[s]['failure_reason'] == k for s in ss) for k in ('obstacle_collision', 'stuck_on_wall', 'timeout_still_moving', 'stalled_off_goal')},
+                 fail_b2={k: sum(b2[s]['failure_reason'] == k for s in ss) for k in ('obstacle_collision', 'stuck_on_wall', 'timeout_still_moving', 'stalled_off_goal')})
+        res['groups'][name] = g
+        lines += [f'## {name}: {len(ss)} scenarios', '',
+                  f'- b2_er {ke}/{len(ss)} ({lo_e:.0%}-{hi_e:.0%}), B2 {kb}/{len(ss)} ({lo_b:.0%}-{hi_b:.0%})',
+                  f'- discordant: only b2_er {len(oe)} {oe}, only B2 {len(ob)} {ob}; exact McNemar p = {g["p"]:.3g}',
+                  f'- obstacle collisions: b2_er {g["hit_er"]}, B2 {g["hit_b2"]}; mean NFE per episode: '
+                  f'b2_er {g["nfe_er"] or 0:.0f}, B2 {g["nfe_b2"] or 0:.0f}',
+                  f'- failures b2_er {g["fail_er"]}; B2 {g["fail_b2"]}', '']
+    json.dump(res, open(os.path.join(run, 'confirm.json'), 'w'), indent=1)
+    open(os.path.join(run, 'confirm.md'), 'w').write('\n'.join(lines) + '\n')
+    print('\n'.join(lines))
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'lag'
+    if what == 'confirm':
+        return confirm()
     if what == 'lag':
         lag = load('main_lag_ours', 'ours')
         lines = ['# ours + lag trigger on the main scenarios (exploratory)', '',
