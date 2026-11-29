@@ -1,0 +1,16 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[umaze] d= 1 pairs 8 | intact 0.99 | arc median 3.7
+[umaze] d= 2 pairs 8 | intact 0.99 | arc median 3.3
+[umaze] d= 3 pairs 8 | intact 1.00 | arc median 3.7
+[umaze] d= 4 pairs 6 | intact 1.00 | arc median 4.3
+[umaze] d= 5 pairs 4 | intact 0.81 | arc median 5.1
+[umaze] d= 6 pairs 2 | intact 0.50 | arc median 5.6
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[large] d=14 pairs 8 | intact 0.94 | arc median 16.4
+[large] d=15 pairs 8 | intact 0.80 | arc median 16.8
+[large] d=16 pairs 8 | intact 0.57 | arc median 17.3
+[large] d=17 pairs 8 | intact 0.77 | arc median 18.1
+[large] d=18 pairs 8 | intact 0.48 | arc median 18.7
+[large] d=19 pairs 6 | intact 0.19 | arc median 19.0
