@@ -195,3 +195,30 @@ in tracking long stitched plans; a fail with few adoptions would put it in the p
 
 **Not part of this test.** The 198 within-budget scenarios may be run afterwards as a no-harm check (E3: b2_stitch
 succeeds in at least as many of them as b2_er, discordant pairs reported). Its result does not change E1 or E2.
+
+## F. Stitched fallback without the wall layout (2026-11-29)
+
+Written on the local branch `alec/ext/map-free` after the result of section E (b2_stitch 29/41 vs b2_er 3/41) and
+**before** any episode of the test below. Committed before running it. Configs `configs/confirm_stitch_nowall.json`,
+`configs/confirm2_stitch_nowall.json` (section E's configs with `stitch.max_wall_points` null and output directory
+`b2_stitch_nowall`).
+
+**Question.** Section E's validity check counts plan points inside walls, so b2_stitch reads the wall layout (not to
+search a route, only to reject torn plans). B2 and b2_er use only the obstacle. Does the gain remain when validity uses
+nothing beyond what b2_er uses: clear of the obstacle (margin 0.05) and no step ≥ 0.5?
+
+**Method.** `b2_stitch` with `max_wall_points` null; everything else as section E (same 41 scenarios, same seeds,
+16 stitched plans of 576 steps, ≥ 576 steps left, random state restored). The check changes in two places: whether
+b2_er's plan triggers the fallback, and which stitched plan is adopted.
+
+**Expectation (stated before the test).** Lower than b2_stitch: b2_er's torn but clear plans no longer trigger the
+fallback (b2_er had 10 stuck-on-wall failures in the 41), and a torn stitched plan without a long step can be adopted
+(offline, the intact share of stitched 576 plans was 0.94-1.00 at route 16-18, so the second effect should be small).
+
+**Checks.**
+- F1 (primary): b2_stitch_nowall succeeds in more of the 41 than b2_er, exact two-sided McNemar p < 0.05. A pass says
+  that the closed-loop gain needs no knowledge of the map beyond the obstacle, as for B2 and b2_er.
+- Descriptive: paired with b2_stitch (what the wall check adds), fallback draws and adoptions, failure reasons.
+
+Section E3 (the 198 within-budget scenarios, b2_stitch vs b2_er) is run in the same session, after this test, with
+section E's settings.

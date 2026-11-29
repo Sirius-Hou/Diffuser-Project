@@ -21,7 +21,7 @@ The obstacle becomes known at t_appear; touching it ends the episode as a failur
            if none is valid, b2_er's plan is kept. The random state is restored after the stitched draw, so an
            episode whose stitched draws are never adopted repeats b2_er's. No A* and no route search; the
            validity check counts plan points inside walls, so it reads the wall layout (as the offline score of
-           diag/budget_sampling.py). Exploratory (PREREGISTRATION_ext.md section E, local branch alec/ext/map-free,
+           diag/budget_sampling.py); with stitch.max_wall_points null it does not (section F). Exploratory (PREREGISTRATION_ext.md section E, local branch alec/ext/map-free,
            2026-11-29).
   ours   : B2, and when all N samples hit: A* around the blocked cell, then one short plan per waypoint.
            With gap_route, a partial obstacle that no route avoids is passed through its gap on waypoint legs.
@@ -259,12 +259,14 @@ class PlanningLoop:
     # ---- b2_stitch: window-stitched fallback ---------------------------------------------------
 
     def valid_plan(self, plan):
-        """Clear of the obstacle and intact (the offline score of diag/budget_sampling.py)."""
+        """Clear of the obstacle and intact (the offline score of diag/budget_sampling.py). With max_wall_points
+        None the wall layout is not read: intact means only no step of max_jump or more."""
         s, xy = self.cfg['stitch'], plan[:, :2]
         if ob.first_collision(xy, self.obstacle, self.cfg['check_margin']) is not None:
             return False
-        return (mu.count_points_in_wall(self.maze, xy) <= s['max_wall_points'] and
-                float(np.linalg.norm(np.diff(xy, axis=0), axis=1).max()) < s['max_jump'])
+        if s['max_wall_points'] is not None and mu.count_points_in_wall(self.maze, xy) > s['max_wall_points']:
+            return False
+        return float(np.linalg.norm(np.diff(xy, axis=0), axis=1).max()) < s['max_jump']
 
     def stitch_fallback(self, t, state):
         s = self.cfg['stitch']
@@ -540,7 +542,7 @@ def main():
     plans0 = np.load(os.path.join(base, 'plans0.npz'))
     if args.seeds:
         scen = [s for s in scen if s['seed'] in args.seeds]
-    out = os.path.join(base, args.method)
+    out = os.path.join(base, args.method + cfg.get('run_suffix', ''))     # run_suffix: a variant of a method
     os.makedirs(os.path.join(out, 'episodes'), exist_ok=True)
     save_png = cfg.get('save_png', True) and not args.no_png
     if save_png:
