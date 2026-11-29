@@ -138,7 +138,7 @@ def summarize(pilot=False):
     root = os.path.join(OUT, 'pilot') if pilot else OUT
     arms = PILOT_ARMS if pilot else ARMS
     data = {}
-    for f in glob.glob(os.path.join(root, '*', '*.json')):
+    for f in [f for nm in arms for f in glob.glob(os.path.join(root, nm, '*.json'))]:
         r = json.load(open(f))
         data.setdefault(r['arm'], {})[r['id']] = r
     names = [nm for nm in arms if nm in data]
