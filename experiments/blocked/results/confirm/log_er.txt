@@ -1,0 +1,126 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[ diffuser/environments/registration ] WARNING: not registering diffuser environments
+[ utils/colab ] Warning: not importing colab dependencies
+[b2_er] model epoch 1960000 on mps | 120 scenarios
+[b2_er] seed 6001 | full    at   1,9 | success=True  | steps=497 | replans= 1 | samples= 17 | plan 11.3s | 
+[b2_er] seed 6002 | full    at  4,10 | success=False | steps=800 | replans= 1 | samples= 17 | plan 11.3s | stuck_on_wall
+[b2_er] seed 6004 | full    at   5,8 | success=True  | steps=467 | replans= 1 | samples= 65 | plan 13.9s | 
+[b2_er] seed 6005 | full    at   3,8 | success=True  | steps=505 | replans= 1 | samples= 17 | plan 13.4s | 
+[b2_er] seed 6006 | full    at   3,2 | success=False | steps=370 | replans= 3 | samples=289 | plan 44.7s | obstacle_collision
+[b2_er] seed 6007 | full    at  1,10 | success=True  | steps=459 | replans= 1 | samples= 17 | plan 14.0s | 
+[b2_er] seed 6008 | full    at  4,10 | success=True  | steps=418 | replans= 1 | samples= 17 | plan 12.8s | 
+[b2_er] seed 6009 | full    at   3,2 | success=False | steps=397 | replans= 1 | samples= 17 | plan 13.2s | obstacle_collision
+[b2_er] seed 6010 | full    at   5,6 | success=False | steps=800 | replans= 3 | samples=257 | plan 45.1s | stuck_on_wall
+[b2_er] seed 6011 | full    at   4,6 | success=False | steps=800 | replans= 7 | samples=657 | plan 133.2s | stuck_on_wall
+[b2_er] seed 6012 | full    at   2,6 | success=False | steps=800 | replans= 6 | samples=657 | plan 74.8s | stuck_on_wall
+[b2_er] seed 6014 | full    at   1,8 | success=True  | steps=459 | replans= 1 | samples= 17 | plan 12.2s | 
+[b2_er] seed 6015 | full    at   2,9 | success=True  | steps=429 | replans= 1 | samples= 81 | plan 11.6s | 
+[b2_er] seed 6016 | full    at   1,4 | success=False | steps=800 | replans= 1 | samples= 65 | plan 11.9s | stuck_on_wall
+[b2_er] seed 6017 | full    at   4,6 | success=False | steps=484 | replans=10 | samples=1121 | plan 106.7s | obstacle_collision
+[b2_er] seed 6018 | full    at   3,2 | success=False | steps=382 | replans=10 | samples=1121 | plan 119.6s | obstacle_collision
+[b2_er] seed 6019 | full    at   6,6 | success=True  | steps=500 | replans= 1 | samples= 17 | plan 13.0s | 
+[b2_er] seed 6020 | full    at   2,9 | success=True  | steps=462 | replans= 1 | samples= 17 | plan 12.8s | 
+[b2_er] seed 6021 | full    at   5,6 | success=False | steps=800 | replans= 1 | samples= 97 | plan 21.9s | stuck_on_wall
+[b2_er] seed 6022 | full    at   4,6 | success=False | steps=162 | replans= 7 | samples=785 | plan 82.7s | obstacle_collision
+[b2_er] seed 6023 | full    at   4,6 | success=False | steps=800 | replans= 2 | samples=145 | plan 30.8s | stuck_on_wall
+[b2_er] seed 6024 | full    at   6,9 | success=True  | steps=477 | replans= 1 | samples= 17 | plan 11.5s | 
+[b2_er] seed 6025 | full    at  2,10 | success=True  | steps=276 | replans= 1 | samples= 17 | plan 10.5s | 
+[b2_er] seed 6026 | full    at   3,2 | success=True  | steps=359 | replans= 2 | samples=161 | plan 24.2s | 
+[b2_er] seed 6027 | full    at   3,3 | success=True  | steps=477 | replans= 3 | samples=241 | plan 32.7s | 
+[b2_er] seed 6028 | full    at   1,8 | success=True  | steps=489 | replans= 1 | samples= 17 | plan 12.1s | 
+[b2_er] seed 6029 | full    at   3,2 | success=True  | steps=417 | replans= 1 | samples= 17 | plan 11.8s | 
+[b2_er] seed 6030 | full    at   6,1 | success=False | steps=800 | replans= 1 | samples= 17 | plan 11.2s | stuck_on_wall
+[b2_er] seed 6031 | full    at   3,9 | success=True  | steps=647 | replans= 3 | samples=273 | plan 44.1s | 
+[b2_er] seed 6033 | full    at   2,1 | success=True  | steps=562 | replans= 1 | samples= 17 | plan 12.3s | 
+[b2_er] seed 6034 | full    at   3,1 | success=True  | steps=560 | replans= 2 | samples=225 | plan 29.7s | 
+[b2_er] seed 6035 | full    at   1,4 | success=True  | steps=452 | replans= 1 | samples= 17 | plan 11.2s | 
+[b2_er] seed 6036 | full    at   2,4 | success=False | steps=482 | replans=10 | samples=1121 | plan 135.8s | obstacle_collision
+[b2_er] seed 6037 | full    at   1,4 | success=True  | steps=509 | replans= 6 | samples=673 | plan 78.2s | 
+[b2_er] seed 6038 | full    at   3,2 | success=True  | steps=460 | replans= 1 | samples= 17 | plan 13.4s | 
+[b2_er] seed 6039 | full    at   3,3 | success=False | steps=575 | replans=10 | samples=1089 | plan 124.9s | obstacle_collision
+[b2_er] seed 6040 | full    at   5,7 | success=True  | steps=532 | replans= 4 | samples=433 | plan 46.6s | 
+[b2_er] seed 6041 | full    at   5,6 | success=False | steps=290 | replans= 4 | samples=385 | plan 87.4s | obstacle_collision
+[b2_er] seed 6043 | full    at   3,2 | success=False | steps=558 | replans= 5 | samples=529 | plan 53.9s | obstacle_collision
+[b2_er] seed 6044 | full    at   4,6 | success=False | steps=459 | replans=10 | samples=1089 | plan 120.9s | obstacle_collision
+[b2_er] seed 6045 | full    at   5,9 | success=True  | steps=462 | replans= 1 | samples= 17 | plan 13.2s | 
+[b2_er] seed 6046 | full    at   4,6 | success=True  | steps=340 | replans= 1 | samples= 17 | plan 11.3s | 
+[b2_er] seed 6047 | full    at   3,1 | success=True  | steps=425 | replans= 2 | samples=225 | plan 22.1s | 
+[b2_er] seed 6048 | full    at   3,2 | success=True  | steps=448 | replans= 6 | samples=641 | plan 58.2s | 
+[b2_er] seed 6049 | full    at   3,3 | success=True  | steps=465 | replans= 1 | samples= 17 | plan 10.5s | 
+[b2_er] seed 6050 | full    at   3,2 | success=True  | steps=370 | replans= 2 | samples=129 | plan 22.3s | 
+[b2_er] seed 6051 | full    at  4,10 | success=False | steps=483 | replans= 1 | samples= 65 | plan 11.7s | obstacle_collision
+[b2_er] seed 6052 | full    at   3,2 | success=True  | steps=460 | replans= 1 | samples= 17 | plan 16.1s | 
+[b2_er] seed 6053 | full    at   1,4 | success=True  | steps=705 | replans= 1 | samples=113 | plan 18.5s | 
+[b2_er] seed 6054 | full    at   4,6 | success=False | steps=322 | replans=10 | samples=1121 | plan 132.9s | obstacle_collision
+[b2_er] seed 6055 | full    at   3,3 | success=False | steps=800 | replans= 4 | samples=385 | plan 55.3s | stuck_on_wall
+[b2_er] seed 6056 | full    at   5,7 | success=False | steps=800 | replans= 2 | samples=129 | plan 20.4s | stuck_on_wall
+[b2_er] seed 6057 | full    at   5,9 | success=True  | steps=507 | replans= 1 | samples= 17 | plan 16.7s | 
+[b2_er] seed 6058 | full    at   5,7 | success=True  | steps=421 | replans= 1 | samples= 65 | plan 14.4s | 
+[b2_er] seed 6059 | full    at   1,6 | success=True  | steps=521 | replans= 6 | samples=289 | plan 142.7s | 
+[b2_er] seed 6061 | full    at   3,3 | success=False | steps=493 | replans=10 | samples=1121 | plan 147.3s | obstacle_collision
+[b2_er] seed 6062 | full    at   3,2 | success=False | steps=410 | replans=10 | samples=1121 | plan 153.1s | obstacle_collision
+[b2_er] seed 6063 | full    at   3,2 | success=True  | steps=512 | replans=10 | samples=1057 | plan 143.3s | 
+[b2_er] seed 6064 | full    at   5,9 | success=True  | steps=427 | replans= 1 | samples= 17 | plan 18.4s | 
+[b2_er] seed 6065 | full    at   1,4 | success=True  | steps=483 | replans= 1 | samples= 17 | plan 14.5s | 
+[b2_er] seed 6066 | full    at   5,8 | success=True  | steps=505 | replans= 1 | samples= 17 | plan 17.2s | 
+[b2_er] seed 6068 | full    at  1,10 | success=True  | steps=476 | replans= 1 | samples= 17 | plan 18.9s | 
+[b2_er] seed 6069 | full    at   3,2 | success=False | steps=414 | replans=10 | samples=1121 | plan 159.0s | obstacle_collision
+[b2_er] seed 6070 | full    at   5,6 | success=False | steps=394 | replans=10 | samples=1121 | plan 172.1s | obstacle_collision
+[b2_er] seed 6071 | full    at  4,10 | success=True  | steps=529 | replans= 3 | samples=257 | plan 48.0s | 
+[b2_er] seed 6073 | full    at   4,6 | success=True  | steps=420 | replans= 1 | samples= 65 | plan 18.4s | 
+[b2_er] seed 6074 | full    at  5,10 | success=True  | steps=440 | replans= 1 | samples= 17 | plan 17.3s | 
+[b2_er] seed 6075 | full    at   5,6 | success=True  | steps=509 | replans= 2 | samples=145 | plan 30.7s | 
+[b2_er] seed 6076 | full    at   3,2 | success=True  | steps=530 | replans= 6 | samples=561 | plan 89.0s | 
+[b2_er] seed 6077 | full    at   3,3 | success=True  | steps=470 | replans= 1 | samples= 17 | plan 11.4s | 
+[b2_er] seed 6078 | full    at   3,3 | success=True  | steps=469 | replans= 1 | samples= 33 | plan 24.0s | 
+[b2_er] seed 6079 | full    at   3,2 | success=False | steps=494 | replans= 1 | samples= 17 | plan 12.7s | obstacle_collision
+[b2_er] seed 6080 | full    at   1,7 | success=False | steps=800 | replans= 1 | samples= 17 | plan 11.0s | stuck_on_wall
+[b2_er] seed 6081 | full    at   2,4 | success=True  | steps=439 | replans= 1 | samples= 65 | plan 18.7s | 
+[b2_er] seed 6082 | full    at   1,3 | success=True  | steps=621 | replans= 1 | samples= 17 | plan 16.1s | 
+[b2_er] seed 6083 | full    at   1,7 | success=True  | steps=503 | replans= 1 | samples= 17 | plan 11.2s | 
+[b2_er] seed 6084 | full    at  5,10 | success=False | steps=145 | replans= 3 | samples=289 | plan 48.8s | obstacle_collision
+[b2_er] seed 6085 | full    at   5,7 | success=False | steps=467 | replans=10 | samples=1121 | plan 161.5s | obstacle_collision
+[b2_er] seed 6086 | full    at   3,6 | success=False | steps=800 | replans= 8 | samples=817 | plan 103.5s | stuck_on_wall
+[b2_er] seed 6087 | full    at   5,7 | success=False | steps=388 | replans=10 | samples=1121 | plan 118.1s | obstacle_collision
+[b2_er] seed 6088 | full    at   5,7 | success=False | steps=800 | replans= 1 | samples= 17 | plan 11.3s | stuck_on_wall
+[b2_er] seed 6089 | full    at   5,6 | success=True  | steps=416 | replans= 1 | samples= 17 | plan 11.6s | 
+[b2_er] seed 6090 | full    at   2,4 | success=True  | steps=459 | replans= 1 | samples=113 | plan 16.0s | 
+[b2_er] seed 6091 | full    at   3,3 | success=False | steps=566 | replans=10 | samples=1121 | plan 114.6s | obstacle_collision
+[b2_er] seed 6093 | full    at   1,8 | success=True  | steps=501 | replans= 1 | samples= 17 | plan 11.7s | 
+[b2_er] seed 6094 | full    at   5,8 | success=True  | steps=532 | replans= 1 | samples= 17 | plan 12.6s | 
+[b2_er] seed 6095 | full    at   6,9 | success=False | steps=388 | replans= 1 | samples= 17 | plan 12.5s | obstacle_collision
+[b2_er] seed 6096 | full    at   5,7 | success=True  | steps=456 | replans= 1 | samples= 17 | plan 11.4s | 
+[b2_er] seed 6098 | full    at  3,10 | success=True  | steps=542 | replans= 3 | samples=337 | plan 36.3s | 
+[b2_er] seed 6099 | full    at   3,1 | success=True  | steps=426 | replans= 1 | samples= 17 | plan 9.0s | 
+[b2_er] seed 6100 | full    at   3,1 | success=False | steps=430 | replans= 1 | samples= 81 | plan 12.8s | obstacle_collision
+[b2_er] seed 6101 | full    at   6,1 | success=True  | steps=309 | replans= 1 | samples= 17 | plan 11.2s | 
+[b2_er] seed 6102 | full    at   4,6 | success=False | steps=343 | replans=10 | samples=1121 | plan 120.4s | obstacle_collision
+[b2_er] seed 6104 | full    at   3,1 | success=True  | steps=729 | replans= 1 | samples= 17 | plan 10.4s | 
+[b2_er] seed 6105 | full    at   3,2 | success=True  | steps=463 | replans= 1 | samples= 17 | plan 12.1s | 
+[b2_er] seed 6106 | full    at   2,8 | success=True  | steps=233 | replans= 1 | samples= 17 | plan 11.2s | 
+[b2_er] seed 6107 | full    at   7,7 | success=True  | steps=415 | replans= 1 | samples= 17 | plan 15.8s | 
+[b2_er] seed 6108 | full    at   2,4 | success=False | steps=524 | replans=10 | samples=1121 | plan 123.9s | obstacle_collision
+[b2_er] seed 6109 | full    at  5,10 | success=True  | steps=649 | replans= 1 | samples= 65 | plan 20.7s | 
+[b2_er] seed 6110 | full    at   3,3 | success=False | steps=800 | replans= 2 | samples=129 | plan 21.3s | stuck_on_wall
+[b2_er] seed 6111 | full    at  2,10 | success=True  | steps=421 | replans= 1 | samples= 17 | plan 16.5s | 
+[b2_er] seed 6112 | full    at   2,6 | success=True  | steps=520 | replans= 1 | samples= 17 | plan 17.1s | 
+[b2_er] seed 6113 | full    at   3,3 | success=True  | steps=475 | replans= 6 | samples=657 | plan 76.6s | 
+[b2_er] seed 6114 | full    at   2,6 | success=False | steps=398 | replans= 1 | samples= 49 | plan 29.8s | obstacle_collision
+[b2_er] seed 6115 | full    at   3,9 | success=True  | steps=300 | replans= 1 | samples= 17 | plan 18.5s | 
+[b2_er] seed 6116 | full    at   1,6 | success=False | steps= 89 | replans= 3 | samples=337 | plan 38.1s | obstacle_collision
+[b2_er] seed 6117 | full    at  4,10 | success=True  | steps=337 | replans= 2 | samples= 65 | plan 30.1s | 
+[b2_er] seed 6118 | full    at   5,8 | success=False | steps=126 | replans= 3 | samples=337 | plan 37.7s | obstacle_collision
+[b2_er] seed 6119 | full    at   3,2 | success=True  | steps=637 | replans=10 | samples=1041 | plan 116.4s | 
+[b2_er] seed 6120 | full    at   1,3 | success=True  | steps=558 | replans= 8 | samples=817 | plan 96.9s | 
+[b2_er] seed 6121 | full    at   1,9 | success=True  | steps=318 | replans= 1 | samples= 17 | plan 11.1s | 
+[b2_er] seed 6122 | full    at   5,7 | success=False | steps=351 | replans= 1 | samples= 17 | plan 12.2s | obstacle_collision
+[b2_er] seed 6123 | full    at   5,6 | success=False | steps=800 | replans= 4 | samples=289 | plan 71.6s | stuck_on_wall
+[b2_er] seed 6124 | full    at   3,3 | success=False | steps=423 | replans=10 | samples=1121 | plan 116.6s | obstacle_collision
+[b2_er] seed 6125 | full    at   3,3 | success=False | steps=800 | replans= 9 | samples=929 | plan 101.9s | stuck_on_wall
+[b2_er] seed 6126 | full    at   1,8 | success=True  | steps=499 | replans= 1 | samples= 17 | plan 13.7s | 
+[b2_er] seed 6127 | full    at   1,3 | success=True  | steps=482 | replans= 1 | samples= 33 | plan 13.4s | 
+[b2_er] seed 6128 | full    at  3,10 | success=True  | steps=567 | replans= 7 | samples=785 | plan 76.8s | 
+[b2_er] seed 6129 | full    at  5,10 | success=True  | steps=504 | replans= 1 | samples= 17 | plan 11.6s | 
+[b2_er] seed 6130 | full    at   3,3 | success=True  | steps=420 | replans= 1 | samples= 33 | plan 10.6s | 
+[b2_er] done: 120 episodes in 4850.1s -> experiments/blocked/results/confirm/b2_er

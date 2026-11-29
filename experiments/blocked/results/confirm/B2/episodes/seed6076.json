@@ -1,0 +1,117 @@
+{
+  "method": "B2",
+  "env": "maze2d-large-v1",
+  "seed": 6076,
+  "obstacle": "full",
+  "blocked_cell": "3,2",
+  "t_appear": 60,
+  "start_cell": "2,10",
+  "goal_cell": "4,1",
+  "base_cells": 11,
+  "detour_cells": 15,
+  "success": false,
+  "first_success_step": null,
+  "obstacle_collision": true,
+  "obstacle_collision_step": 505,
+  "obstacle_collisions": 1,
+  "excluded_reason": "",
+  "final_dist_to_goal": 1.702009373600717,
+  "min_dist_to_goal": 1.702009373600717,
+  "steps": 505,
+  "planning_time_s": 54.08194687496871,
+  "n_plans": 7,
+  "n_samples": 97,
+  "n_replans": 6,
+  "n_triggers": 6,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 24832,
+  "er_rejected": 0,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 50.449221041984856,
+  "path_length": 14.886472119109005,
+  "exec_cells_visited": 15,
+  "wall_contact_steps": 145,
+  "wall_contact_events": 7,
+  "adopted_plans_with_wall_points": 3,
+  "stalled_last100": false,
+  "failure_reason": "obstacle_collision",
+  "events": [
+    {
+      "t": 60,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 60,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 70,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 70,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 80,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 80,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 90,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 90,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 100,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 100,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 110,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 110,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 1
+    }
+  ]
+}

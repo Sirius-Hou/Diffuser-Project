@@ -1,0 +1,255 @@
+{
+  "method": "b2_er",
+  "env": "maze2d-large-v1",
+  "seed": 6102,
+  "obstacle": "full",
+  "blocked_cell": "4,6",
+  "t_appear": 100,
+  "start_cell": "7,10",
+  "goal_cell": "5,1",
+  "base_cells": 10,
+  "detour_cells": 20,
+  "success": false,
+  "first_success_step": null,
+  "obstacle_collision": true,
+  "obstacle_collision_step": 343,
+  "obstacle_collisions": 1,
+  "excluded_reason": "",
+  "final_dist_to_goal": 4.967165612081454,
+  "min_dist_to_goal": 4.820897269779402,
+  "steps": 343,
+  "planning_time_s": 120.40785779431462,
+  "n_plans": 11,
+  "n_samples": 1121,
+  "n_replans": 10,
+  "n_triggers": 25,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 39446,
+  "er_rejected": 1120,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 116.89505337493028,
+  "path_length": 9.323827503758162,
+  "exec_cells_visited": 9,
+  "wall_contact_steps": 74,
+  "wall_contact_events": 2,
+  "adopted_plans_with_wall_points": 2,
+  "stalled_last100": false,
+  "failure_reason": "obstacle_collision",
+  "events": [
+    {
+      "t": 100,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 100,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 100,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 110,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 110,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 110,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 120,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 120,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 120,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 130,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 130,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 130,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 140,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 140,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 140,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 150,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 150,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 150,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 160,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 160,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 160,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 170,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 170,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 170,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 180,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 180,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 180,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 190,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 190,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 190,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    }
+  ]
+}

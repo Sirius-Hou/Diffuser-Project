@@ -1,0 +1,134 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[scen] seed 6000 | start (7, 1) | excluded
+[scen] seed 6001 | start (5, 2) | full    at (1, 9) t=140 | route 9 -> detour 9 cells
+[scen] seed 6002 | start (7, 4) | full    at (4, 10) t=60 | route 9 -> detour 11 cells
+[scen] seed 6003 | start (1, 1) | excluded
+[scen] seed 6004 | start (5, 1) | full    at (5, 8) t=100 | route 7 -> detour 7 cells
+[scen] seed 6005 | start (3, 4) | full    at (3, 8) t=140 | route 9 -> detour 11 cells
+[scen] seed 6006 | start (5, 7) | full    at (3, 2) t=100 | route 11 -> detour 15 cells
+[scen] seed 6007 | start (1, 2) | full    at (1, 10) t=100 | route 10 -> detour 12 cells
+[scen] seed 6008 | start (1, 3) | full    at (4, 10) t=60 | route 9 -> detour 9 cells
+[scen] seed 6009 | start (5, 6) | full    at (3, 2) t=60 | route 8 -> detour 12 cells
+[scen] seed 6010 | start (1, 10) | full    at (5, 6) t=140 | route 9 -> detour 13 cells
+[scen] seed 6011 | start (1, 2) | full    at (4, 6) t=100 | route 6 -> detour 18 cells
+[scen] seed 6012 | start (1, 7) | full    at (2, 6) t=60 | route 11 -> detour 15 cells
+[scen] seed 6013 | start (1, 1) | excluded
+[scen] seed 6014 | start (1, 4) | full    at (1, 8) t=100 | route 6 -> detour 12 cells
+[scen] seed 6015 | start (5, 1) | full    at (2, 9) t=60 | route 12 -> detour 12 cells
+[scen] seed 6016 | start (7, 9) | full    at (1, 4) t=140 | route 7 -> detour 11 cells
+[scen] seed 6017 | start (1, 8) | full    at (4, 6) t=140 | route 6 -> detour 14 cells
+[scen] seed 6018 | start (6, 8) | full    at (3, 2) t=100 | route 12 -> detour 16 cells
+[scen] seed 6019 | start (4, 10) | full    at (6, 6) t=140 | route 6 -> detour 6 cells
+[scen] seed 6020 | start (5, 1) | full    at (2, 9) t=100 | route 11 -> detour 11 cells
+[scen] seed 6021 | start (3, 3) | full    at (5, 6) t=60 | route 8 -> detour 16 cells
+[scen] seed 6022 | start (1, 6) | full    at (4, 6) t=100 | route 10 -> detour 18 cells
+[scen] seed 6023 | start (1, 3) | full    at (4, 6) t=60 | route 7 -> detour 15 cells
+[scen] seed 6024 | start (1, 8) | full    at (6, 9) t=100 | route 9 -> detour 9 cells
+[scen] seed 6025 | start (3, 1) | full    at (2, 10) t=100 | route 7 -> detour 7 cells
+[scen] seed 6026 | start (6, 6) | full    at (3, 2) t=100 | route 6 -> detour 10 cells
+[scen] seed 6027 | start (5, 2) | full    at (3, 3) t=100 | route 10 -> detour 14 cells
+[scen] seed 6028 | start (1, 3) | full    at (1, 8) t=140 | route 4 -> detour 4 cells
+[scen] seed 6029 | start (3, 6) | full    at (3, 2) t=60 | route 8 -> detour 12 cells
+[scen] seed 6030 | start (5, 4) | full    at (6, 1) t=140 | route 12 -> detour 12 cells
+[scen] seed 6031 | start (7, 8) | full    at (3, 9) t=140 | route 5 -> detour 7 cells
+[scen] seed 6032 | start (1, 2) | excluded
+[scen] seed 6033 | start (4, 6) | full    at (2, 1) t=100 | route 7 -> detour 7 cells
+[scen] seed 6034 | start (5, 10) | full    at (3, 1) t=100 | route 9 -> detour 11 cells
+[scen] seed 6035 | start (6, 8) | full    at (1, 4) t=60 | route 9 -> detour 13 cells
+[scen] seed 6036 | start (7, 8) | full    at (2, 4) t=60 | route 8 -> detour 14 cells
+[scen] seed 6037 | start (5, 6) | full    at (1, 4) t=60 | route 6 -> detour 8 cells
+[scen] seed 6038 | start (5, 6) | full    at (3, 2) t=100 | route 9 -> detour 13 cells
+[scen] seed 6039 | start (5, 7) | full    at (3, 3) t=140 | route 5 -> detour 9 cells
+[scen] seed 6040 | start (1, 8) | full    at (5, 7) t=140 | route 5 -> detour 5 cells
+[scen] seed 6041 | start (2, 1) | full    at (5, 6) t=60 | route 10 -> detour 18 cells
+[scen] seed 6042 | start (4, 6) | excluded
+[scen] seed 6043 | start (3, 8) | full    at (3, 2) t=100 | route 12 -> detour 16 cells
+[scen] seed 6044 | start (2, 1) | full    at (4, 6) t=140 | route 7 -> detour 19 cells
+[scen] seed 6045 | start (2, 4) | full    at (5, 9) t=100 | route 5 -> detour 5 cells
+[scen] seed 6046 | start (2, 4) | full    at (4, 6) t=60 | route 8 -> detour 10 cells
+[scen] seed 6047 | start (3, 10) | full    at (3, 1) t=60 | route 13 -> detour 13 cells
+[scen] seed 6048 | start (7, 2) | full    at (3, 2) t=100 | route 8 -> detour 12 cells
+[scen] seed 6049 | start (5, 8) | full    at (3, 3) t=100 | route 9 -> detour 13 cells
+[scen] seed 6050 | start (4, 6) | full    at (3, 2) t=100 | route 5 -> detour 9 cells
+[scen] seed 6051 | start (3, 5) | full    at (4, 10) t=60 | route 7 -> detour 7 cells
+[scen] seed 6052 | start (1, 8) | full    at (3, 2) t=100 | route 9 -> detour 13 cells
+[scen] seed 6053 | start (7, 9) | full    at (1, 4) t=140 | route 7 -> detour 11 cells
+[scen] seed 6054 | start (2, 6) | full    at (4, 6) t=60 | route 8 -> detour 16 cells
+[scen] seed 6055 | start (7, 2) | full    at (3, 3) t=60 | route 11 -> detour 15 cells
+[scen] seed 6056 | start (5, 4) | full    at (5, 7) t=140 | route 7 -> detour 19 cells
+[scen] seed 6057 | start (3, 4) | full    at (5, 9) t=140 | route 6 -> detour 6 cells
+[scen] seed 6058 | start (3, 2) | full    at (5, 7) t=60 | route 7 -> detour 15 cells
+[scen] seed 6059 | start (3, 10) | full    at (1, 6) t=60 | route 9 -> detour 13 cells
+[scen] seed 6060 | start (1, 7) | excluded
+[scen] seed 6061 | start (5, 9) | full    at (3, 3) t=140 | route 7 -> detour 11 cells
+[scen] seed 6062 | start (3, 9) | full    at (3, 2) t=100 | route 12 -> detour 16 cells
+[scen] seed 6063 | start (7, 1) | full    at (3, 2) t=60 | route 12 -> detour 16 cells
+[scen] seed 6064 | start (1, 10) | full    at (5, 9) t=60 | route 11 -> detour 11 cells
+[scen] seed 6065 | start (1, 9) | full    at (1, 4) t=100 | route 7 -> detour 11 cells
+[scen] seed 6066 | start (4, 1) | full    at (5, 8) t=140 | route 7 -> detour 13 cells
+[scen] seed 6067 | start (3, 6) | excluded
+[scen] seed 6068 | start (1, 3) | full    at (1, 10) t=100 | route 9 -> detour 11 cells
+[scen] seed 6069 | start (3, 10) | full    at (3, 2) t=140 | route 13 -> detour 17 cells
+[scen] seed 6070 | start (2, 4) | full    at (5, 6) t=60 | route 8 -> detour 16 cells
+[scen] seed 6071 | start (7, 6) | full    at (4, 10) t=140 | route 6 -> detour 10 cells
+[scen] seed 6072 | start (3, 4) | excluded
+[scen] seed 6073 | start (2, 1) | full    at (4, 6) t=140 | route 8 -> detour 10 cells
+[scen] seed 6074 | start (1, 9) | full    at (5, 10) t=60 | route 10 -> detour 14 cells
+[scen] seed 6075 | start (1, 4) | full    at (5, 6) t=140 | route 6 -> detour 14 cells
+[scen] seed 6076 | start (2, 10) | full    at (3, 2) t=60 | route 11 -> detour 15 cells
+[scen] seed 6077 | start (5, 7) | full    at (3, 3) t=100 | route 10 -> detour 14 cells
+[scen] seed 6078 | start (1, 6) | full    at (3, 3) t=100 | route 10 -> detour 14 cells
+[scen] seed 6079 | start (6, 4) | full    at (3, 2) t=100 | route 10 -> detour 14 cells
+[scen] seed 6080 | start (6, 2) | full    at (1, 7) t=140 | route 9 -> detour 15 cells
+[scen] seed 6081 | start (7, 4) | full    at (2, 4) t=100 | route 9 -> detour 11 cells
+[scen] seed 6082 | start (1, 6) | full    at (1, 3) t=140 | route 7 -> detour 7 cells
+[scen] seed 6083 | start (7, 6) | full    at (1, 7) t=140 | route 8 -> detour 8 cells
+[scen] seed 6084 | start (2, 10) | full    at (5, 10) t=100 | route 7 -> detour 15 cells
+[scen] seed 6085 | start (6, 2) | full    at (5, 7) t=100 | route 11 -> detour 19 cells
+[scen] seed 6086 | start (1, 8) | full    at (3, 6) t=60 | route 7 -> detour 15 cells
+[scen] seed 6087 | start (1, 9) | full    at (5, 7) t=100 | route 9 -> detour 15 cells
+[scen] seed 6088 | start (4, 1) | full    at (5, 7) t=140 | route 8 -> detour 16 cells
+[scen] seed 6089 | start (3, 4) | full    at (5, 6) t=60 | route 6 -> detour 6 cells
+[scen] seed 6090 | start (1, 8) | full    at (2, 4) t=100 | route 5 -> detour 11 cells
+[scen] seed 6091 | start (5, 8) | full    at (3, 3) t=140 | route 9 -> detour 15 cells
+[scen] seed 6092 | start (5, 1) | excluded
+[scen] seed 6093 | start (7, 4) | full    at (1, 8) t=140 | route 3 -> detour 3 cells
+[scen] seed 6094 | start (7, 4) | full    at (5, 8) t=60 | route 8 -> detour 12 cells
+[scen] seed 6095 | start (3, 6) | full    at (6, 9) t=100 | route 5 -> detour 5 cells
+[scen] seed 6096 | start (1, 3) | full    at (5, 7) t=100 | route 6 -> detour 6 cells
+[scen] seed 6097 | start (4, 1) | excluded
+[scen] seed 6098 | start (3, 4) | full    at (3, 10) t=60 | route 7 -> detour 7 cells
+[scen] seed 6099 | start (6, 8) | full    at (3, 1) t=60 | route 10 -> detour 10 cells
+[scen] seed 6100 | start (4, 6) | full    at (3, 1) t=60 | route 10 -> detour 10 cells
+[scen] seed 6101 | start (2, 6) | full    at (6, 1) t=100 | route 7 -> detour 7 cells
+[scen] seed 6102 | start (7, 10) | full    at (4, 6) t=100 | route 10 -> detour 20 cells
+[scen] seed 6103 | start (3, 5) | excluded
+[scen] seed 6104 | start (4, 6) | full    at (3, 1) t=100 | route 11 -> detour 11 cells
+[scen] seed 6105 | start (7, 6) | full    at (3, 2) t=100 | route 9 -> detour 13 cells
+[scen] seed 6106 | start (1, 10) | full    at (2, 8) t=60 | route 8 -> detour 8 cells
+[scen] seed 6107 | start (5, 4) | full    at (7, 7) t=60 | route 7 -> detour 7 cells
+[scen] seed 6108 | start (7, 1) | full    at (2, 4) t=100 | route 8 -> detour 8 cells
+[scen] seed 6109 | start (3, 8) | full    at (5, 10) t=60 | route 6 -> detour 14 cells
+[scen] seed 6110 | start (2, 6) | full    at (3, 3) t=60 | route 10 -> detour 14 cells
+[scen] seed 6111 | start (3, 3) | full    at (2, 10) t=60 | route 9 -> detour 9 cells
+[scen] seed 6112 | start (4, 10) | full    at (2, 6) t=60 | route 10 -> detour 12 cells
+[scen] seed 6113 | start (6, 2) | full    at (3, 3) t=60 | route 10 -> detour 14 cells
+[scen] seed 6114 | start (1, 1) | full    at (2, 6) t=100 | route 9 -> detour 19 cells
+[scen] seed 6115 | start (3, 4) | full    at (3, 9) t=60 | route 6 -> detour 6 cells
+[scen] seed 6116 | start (1, 9) | full    at (1, 6) t=60 | route 7 -> detour 15 cells
+[scen] seed 6117 | start (2, 10) | full    at (4, 10) t=100 | route 7 -> detour 9 cells
+[scen] seed 6118 | start (2, 10) | full    at (5, 8) t=100 | route 10 -> detour 18 cells
+[scen] seed 6119 | start (6, 2) | full    at (3, 2) t=60 | route 11 -> detour 15 cells
+[scen] seed 6120 | start (6, 6) | full    at (1, 3) t=140 | route 8 -> detour 10 cells
+[scen] seed 6121 | start (4, 1) | full    at (1, 9) t=140 | route 7 -> detour 7 cells
+[scen] seed 6122 | start (7, 9) | full    at (5, 7) t=100 | route 6 -> detour 12 cells
+[scen] seed 6123 | start (3, 6) | full    at (5, 6) t=100 | route 9 -> detour 17 cells
+[scen] seed 6124 | start (7, 10) | full    at (3, 3) t=60 | route 11 -> detour 15 cells
+[scen] seed 6125 | start (3, 9) | full    at (3, 3) t=100 | route 11 -> detour 15 cells
+[scen] seed 6126 | start (1, 3) | full    at (1, 8) t=140 | route 8 -> detour 10 cells
+[scen] seed 6127 | start (1, 9) | full    at (1, 3) t=60 | route 9 -> detour 11 cells
+[scen] seed 6128 | start (3, 3) | full    at (3, 10) t=140 | route 7 -> detour 9 cells
+[scen] seed 6129 | start (2, 6) | full    at (5, 10) t=100 | route 12 -> detour 12 cells
+[scen] seed 6130 | start (3, 4) | full    at (3, 3) t=60 | route 10 -> detour 14 cells
+[scen] 120 scenarios, 11 seeds excluded, unfilled {'full': 0, 'partial': 0} -> experiments/blocked/results/confirm

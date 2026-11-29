@@ -1,0 +1,69 @@
+{
+  "method": "B2",
+  "env": "maze2d-large-v1",
+  "seed": 6098,
+  "obstacle": "full",
+  "blocked_cell": "3,10",
+  "t_appear": 60,
+  "start_cell": "3,4",
+  "goal_cell": "2,10",
+  "base_cells": 7,
+  "detour_cells": 7,
+  "success": false,
+  "first_success_step": null,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 3.601377143016399,
+  "min_dist_to_goal": 3.5763860021705502,
+  "steps": 800,
+  "planning_time_s": 26.85556675004773,
+  "n_plans": 3,
+  "n_samples": 33,
+  "n_replans": 2,
+  "n_triggers": 2,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 8448,
+  "er_rejected": 0,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 23.282299583079293,
+  "path_length": 12.984241419700984,
+  "exec_cells_visited": 14,
+  "wall_contact_steps": 455,
+  "wall_contact_events": 3,
+  "adopted_plans_with_wall_points": 1,
+  "stalled_last100": true,
+  "failure_reason": "stuck_on_wall",
+  "events": [
+    {
+      "t": 60,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 60,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 70,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 70,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 1
+    }
+  ]
+}

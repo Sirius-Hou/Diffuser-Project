@@ -26,5 +26,14 @@ equally far in both directions (median 4.27 cells). The budget law therefore des
 region the data are organized around, the model can exceed it (untested explanation). Large's break point is
 unchanged at 18 cells (0.48, 95\% CI 0.45--0.51, 1024 samples). The hard limit of a pretrained diffusion planner
 can thus be read from its training data before it is deployed.}
-\newcommand{\ERconfirm}{[PENDING confirmatory test paragraph]}
-\newcommand{\ERconfirmAbstract}{[PENDING confirmatory result]}
+\newcommand{\ERconfirm}{\textbf{Pre-registered confirmation.} On 240 new scenarios (two batches of 120; the second
+batch and the pooled test were registered before any outcome of the first was inspected), the primary test
+holds: within the budget B2-ER succeeds in \CFinER/\CFinN{} against \CFinBT/\CFinN{} for B2 (\CFinPctER\% vs.\
+\CFinPctBT\%; \CFinOE{} vs.\ \CFinOB{} discordant, exact McNemar $p=\CFinP$), with fewer obstacle collisions
+(\CFinHitER{} vs.\ \CFinHitBT) and \CFinNfeCut\% fewer network evaluations. Beyond the budget both stay low, as
+predicted (\CFoutER/\CFoutN{} vs.\ \CFoutBT/\CFoutN; \CFoutOE{} vs.\ \CFoutOB, $p=\CFoutP$). Both batches point the
+same way (\CFaOE{} vs.\ \CFaOB{} and \CFbOE{} vs.\ \CFbOB{} discordant); the first alone would not have been
+significant ($p=\CFaP$).}
+\newcommand{\ERconfirmAbstract}{in a pre-registered closed-loop test on 240 new scenarios it raises
+success where the route fits the budget from \CFinPctBT\% to \CFinPctER\% ($p=\CFinP$) and, as predicted, not
+beyond it}

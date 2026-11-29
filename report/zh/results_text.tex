@@ -20,5 +20,11 @@ Medium 1--7 格的路為 8.0--8.5 格，Large 1--13 格的路為 15.0--16.1 格�
 一樣（中位數 4.27 格）。所以預算定律描述的是一般的路線；在資料集中的那一區附近，模型可以超過預算（原因尚未驗證）。Large
 的破掉點不變，仍在 18 格（0.48，95\% CI 0.45--0.51，1024 條樣本）。因此，一個預訓練擴散規劃器的硬限制，在部署前就能從它的
 訓練資料讀出來。}
-\newcommand{\ERconfirm}{[待填：確認實驗段落]}
-\newcommand{\ERconfirmAbstract}{[待填：確認實驗結果]}
+\newcommand{\ERconfirm}{\textbf{事先登記的確認實驗。}在 240 個新情境上（兩批各 120 個；第二批與合併檢定是在看第一批任何
+結果之前登記的），主要檢定成立：在預算內，B2-ER 成功 \CFinER/\CFinN{}，B2 成功 \CFinBT/\CFinN{}（\CFinPctER\% 對
+\CFinPctBT\%；不一致 \CFinOE{} 對 \CFinOB{}，exact McNemar $p=\CFinP$），撞到障礙物較少（\CFinHitER{} 對 \CFinHitBT），
+網路評估少 \CFinNfeCut\%。超出預算時兩者都很低，和預測一致（\CFoutER/\CFoutN{} 對 \CFoutBT/\CFoutN；\CFoutOE{} 對
+\CFoutOB，$p=\CFoutP$）。兩批方向一致（不一致 \CFaOE{} 對 \CFaOB{} 與 \CFbOE{} 對 \CFbOB{}）；只看第一批則不顯著
+（$p=\CFaP$）。}
+\newcommand{\ERconfirmAbstract}{在 240 個新情境的事先登記閉環檢驗中，於路線在預算內時把成功率從
+\CFinPctBT\% 提高到 \CFinPctER\%（$p=\CFinP$），而且如預測，在預算外沒有效果}

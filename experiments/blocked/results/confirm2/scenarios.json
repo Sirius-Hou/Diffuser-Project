@@ -1,0 +1,5533 @@
+{
+  "config": {
+    "name": "blocked_confirm2",
+    "description": "Confirmatory test of early rejection, second batch (PREREGISTRATION_ext.md, Amendment 1): 120 new full blockages, seeds from 7000, otherwise identical to confirm.json. Local branch report/ieee, 2026-11-28.",
+    "env": "maze2d-large-v1",
+    "diffusion_loadpath": "diffusion/H384_T256",
+    "diffusion_epoch": "latest",
+    "device": "mps",
+    "torch_threads": 2,
+    "success_radius": 0.5,
+    "scenarios": {
+      "seed_start": 7000,
+      "max_seeds": 900,
+      "n_full": 120,
+      "n_partial": 0,
+      "t_appear": [
+        60,
+        100,
+        140
+      ],
+      "min_ahead_cells": 2,
+      "partial_frac": 0.5,
+      "random_goal": true,
+      "min_goal_cells": 8
+    },
+    "n_samples": 16,
+    "k": 10,
+    "k_fixed": 100,
+    "max_triggers": 10,
+    "check_margin": 0.05,
+    "replan_horizon": "remaining",
+    "budget_slack_steps": 40,
+    "steps_per_cell": 32,
+    "min_horizon": 32,
+    "max_leg_cells": 4,
+    "waypoint_radius": 0.5,
+    "leg_grace_steps": 20,
+    "replan_seed_offset": 500000,
+    "oracle_kp": 5.0,
+    "oracle_vmax": 3.0,
+    "oracle_kv": 1.0,
+    "waypoint_mode": "corners",
+    "n_samples_leg": 8,
+    "leg_start_at_rest": true,
+    "save_png": true,
+    "out": "experiments/blocked/results/confirm2",
+    "er": {
+      "check_step": 32,
+      "chunk": 16
+    }
+  },
+  "device": "mps",
+  "scenarios": [
+    {
+      "seed": 7000,
+      "qpos": [
+        7.077849448427202,
+        0.9664329610303396
+      ],
+      "qvel": [
+        0.05119014712919101,
+        -0.1557856402759078
+      ],
+      "start_cell": [
+        7,
+        1
+      ],
+      "goal_cell": [
+        1,
+        8
+      ],
+      "target": [
+        0.8,
+        7.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 11.489251666003838,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        2
+      ],
+      "base_cells": 12,
+      "detour_cells": 16
+    },
+    {
+      "seed": 7001,
+      "qpos": [
+        5.047905610494139,
+        3.926796859830864
+      ],
+      "qvel": [
+        0.06839957630307895,
+        0.028068198019974535
+      ],
+      "start_cell": [
+        5,
+        4
+      ],
+      "goal_cell": [
+        1,
+        8
+      ],
+      "target": [
+        0.8,
+        7.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.754049709066749,
+      "obstacle": {
+        "cell": [
+          1,
+          7
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        7,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7002,
+      "qpos": [
+        1.095740081016764,
+        6.912354925903372
+      ],
+      "qvel": [
+        0.016879230325982455,
+        0.08164567711774846
+      ],
+      "start_cell": [
+        1,
+        7
+      ],
+      "goal_cell": [
+        4,
+        1
+      ],
+      "target": [
+        3.8,
+        0.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 4.559685749933124,
+      "obstacle": {
+        "cell": [
+          1,
+          4
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7003,
+      "qpos": [
+        7.045127862715024,
+        9.096054737779538
+      ],
+      "qvel": [
+        -0.1896425239248042,
+        -0.07933045468527962
+      ],
+      "start_cell": [
+        7,
+        9
+      ],
+      "goal_cell": [
+        1,
+        1
+      ],
+      "target": [
+        0.8,
+        0.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.582164290943183,
+      "obstacle": {
+        "cell": [
+          3,
+          1
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          0.30000000000000004,
+          1.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        7
+      ],
+      "base_cells": 10,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7004,
+      "qpos": [
+        5.996644561267248,
+        7.920303755817519
+      ],
+      "qvel": [
+        0.19150239591757837,
+        0.013264563418736386
+      ],
+      "start_cell": [
+        6,
+        8
+      ],
+      "goal_cell": [
+        5,
+        2
+      ],
+      "target": [
+        4.8,
+        1.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.499329624930397,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 9,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7005,
+      "qpos": [
+        2.963685666361989,
+        8.067256285422195
+      ],
+      "qvel": [
+        -0.07323027265290882,
+        -0.0672473808687162
+      ],
+      "start_cell": [
+        3,
+        8
+      ],
+      "goal_cell": [
+        3,
+        2
+      ],
+      "target": [
+        2.8,
+        1.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.746633999980986,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        1,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7007,
+      "qpos": [
+        6.955459375193973,
+        5.096461234835478
+      ],
+      "qvel": [
+        0.06322920288748389,
+        0.07667131685820189
+      ],
+      "start_cell": [
+        7,
+        5
+      ],
+      "goal_cell": [
+        7,
+        10
+      ],
+      "target": [
+        6.8,
+        9.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.906323124887422,
+      "obstacle": {
+        "cell": [
+          6,
+          7
+        ],
+        "rect": [
+          5.3,
+          6.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        7
+      ],
+      "base_cells": 5,
+      "detour_cells": 5
+    },
+    {
+      "seed": 7008,
+      "qpos": [
+        4.9777318988885755,
+        10.042068874445595
+      ],
+      "qvel": [
+        0.008546418815391482,
+        0.06967772829993714
+      ],
+      "start_cell": [
+        5,
+        10
+      ],
+      "goal_cell": [
+        2,
+        1
+      ],
+      "target": [
+        1.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.1602229999843985,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7009,
+      "qpos": [
+        3.0548772638825907,
+        4.010134150766509
+      ],
+      "qvel": [
+        -0.1227138097817349,
+        0.07633435109985984
+      ],
+      "start_cell": [
+        3,
+        4
+      ],
+      "goal_cell": [
+        2,
+        10
+      ],
+      "target": [
+        1.8,
+        9.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.4190713330172,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7010,
+      "qpos": [
+        7.086846310724935,
+        8.96576629387168
+      ],
+      "qvel": [
+        0.022500687790018115,
+        0.03021342198410645
+      ],
+      "start_cell": [
+        7,
+        9
+      ],
+      "goal_cell": [
+        1,
+        4
+      ],
+      "target": [
+        0.8,
+        3.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.353748832945712,
+      "obstacle": {
+        "cell": [
+          2,
+          4
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7011,
+      "qpos": [
+        6.037768225318176,
+        1.996006981037861
+      ],
+      "qvel": [
+        -0.13029956663879735,
+        0.04001123083295992
+      ],
+      "start_cell": [
+        6,
+        2
+      ],
+      "goal_cell": [
+        1,
+        9
+      ],
+      "target": [
+        0.8,
+        8.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.582922499976121,
+      "obstacle": {
+        "cell": [
+          2,
+          6
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        2
+      ],
+      "base_cells": 9,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7012,
+      "qpos": [
+        3.0694987442845854,
+        9.901395455747167
+      ],
+      "qvel": [
+        -0.0012801929317161516,
+        -0.1311169328689657
+      ],
+      "start_cell": [
+        3,
+        10
+      ],
+      "goal_cell": [
+        4,
+        1
+      ],
+      "target": [
+        3.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.956929792067967,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        1,
+        7
+      ],
+      "base_cells": 9,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7013,
+      "qpos": [
+        6.95949684427165,
+        6.003094771617065
+      ],
+      "qvel": [
+        -0.013659474959878482,
+        -0.19377655548749198
+      ],
+      "start_cell": [
+        7,
+        6
+      ],
+      "goal_cell": [
+        5,
+        1
+      ],
+      "target": [
+        4.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.052742582978681,
+      "obstacle": {
+        "cell": [
+          5,
+          2
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7014,
+      "qpos": [
+        3.079371092995985,
+        2.9988871064443567
+      ],
+      "qvel": [
+        -0.06808076461317662,
+        -0.019902498934325812
+      ],
+      "start_cell": [
+        3,
+        3
+      ],
+      "goal_cell": [
+        3,
+        10
+      ],
+      "target": [
+        2.8,
+        9.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 4.932601250009611,
+      "obstacle": {
+        "cell": [
+          1,
+          8
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7015,
+      "qpos": [
+        2.9989538631917747,
+        10.088879649482944
+      ],
+      "qvel": [
+        -0.15704192154339536,
+        0.09822985745280535
+      ],
+      "start_cell": [
+        3,
+        10
+      ],
+      "goal_cell": [
+        3,
+        4
+      ],
+      "target": [
+        2.8,
+        3.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.289620833005756,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        8
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7016,
+      "qpos": [
+        0.9769323599946554,
+        7.9729087398655665
+      ],
+      "qvel": [
+        0.034267207125642275,
+        -0.04403331148298097
+      ],
+      "start_cell": [
+        1,
+        8
+      ],
+      "goal_cell": [
+        1,
+        2
+      ],
+      "target": [
+        0.8,
+        1.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.0747587089426816,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7017,
+      "qpos": [
+        3.042721417372313,
+        10.09391889399804
+      ],
+      "qvel": [
+        0.029925224671129194,
+        0.1515972629650606
+      ],
+      "start_cell": [
+        3,
+        10
+      ],
+      "goal_cell": [
+        3,
+        4
+      ],
+      "target": [
+        2.8,
+        3.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.528858083998784,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        10
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7018,
+      "qpos": [
+        7.057520788293765,
+        0.9011705905014373
+      ],
+      "qvel": [
+        -0.021807474695742308,
+        -0.07175171478469161
+      ],
+      "start_cell": [
+        7,
+        1
+      ],
+      "goal_cell": [
+        1,
+        8
+      ],
+      "target": [
+        0.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.862845541909337,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        1
+      ],
+      "base_cells": 11,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7019,
+      "qpos": [
+        7.067989415934152,
+        8.01071146899416
+      ],
+      "qvel": [
+        -0.12441465606970468,
+        0.014218436543322582
+      ],
+      "start_cell": [
+        7,
+        8
+      ],
+      "goal_cell": [
+        1,
+        8
+      ],
+      "target": [
+        0.8,
+        7.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.49789179104846,
+      "obstacle": {
+        "cell": [
+          3,
+          10
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        8
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7020,
+      "qpos": [
+        2.900873542043722,
+        4.009200083577347
+      ],
+      "qvel": [
+        0.034719572333330395,
+        0.11093441441701768
+      ],
+      "start_cell": [
+        3,
+        4
+      ],
+      "goal_cell": [
+        1,
+        10
+      ],
+      "target": [
+        0.8,
+        9.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 5.4500607079826295,
+      "obstacle": {
+        "cell": [
+          5,
+          8
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7021,
+      "qpos": [
+        0.9212803705714556,
+        6.9340200246148
+      ],
+      "qvel": [
+        -0.0240492433941383,
+        -0.08938349802162197
+      ],
+      "start_cell": [
+        1,
+        7
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "target": [
+        6.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.082908333046362,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        1,
+        8
+      ],
+      "base_cells": 10,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7022,
+      "qpos": [
+        3.9871257574790255,
+        0.9306955568641455
+      ],
+      "qvel": [
+        0.2171900751003328,
+        0.04316316572417873
+      ],
+      "start_cell": [
+        4,
+        1
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "target": [
+        6.8,
+        7.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.313652499928139,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 7,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7024,
+      "qpos": [
+        6.01414396806076,
+        6.0097448597623755
+      ],
+      "qvel": [
+        0.061934335011932566,
+        -0.04130804382946855
+      ],
+      "start_cell": [
+        6,
+        6
+      ],
+      "goal_cell": [
+        4,
+        1
+      ],
+      "target": [
+        3.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.938874040963128,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7025,
+      "qpos": [
+        5.003839106324492,
+        4.016150697253584
+      ],
+      "qvel": [
+        0.0446466721306755,
+        0.265160959156241
+      ],
+      "start_cell": [
+        5,
+        4
+      ],
+      "goal_cell": [
+        6,
+        8
+      ],
+      "target": [
+        5.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.48722545907367,
+      "obstacle": {
+        "cell": [
+          5,
+          9
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          8.3,
+          9.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        7,
+        5
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7026,
+      "qpos": [
+        7.0746202813138686,
+        5.052906196244156
+      ],
+      "qvel": [
+        0.23153300994153755,
+        -0.09359368614048451
+      ],
+      "start_cell": [
+        7,
+        5
+      ],
+      "goal_cell": [
+        5,
+        2
+      ],
+      "target": [
+        4.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 4.4977887499844655,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 10,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7027,
+      "qpos": [
+        1.050190702740346,
+        1.981202508086652
+      ],
+      "qvel": [
+        0.044661327481192586,
+        0.06499478731326289
+      ],
+      "start_cell": [
+        1,
+        2
+      ],
+      "goal_cell": [
+        6,
+        6
+      ],
+      "target": [
+        5.8,
+        5.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.48967045894824,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        2,
+        4
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7028,
+      "qpos": [
+        1.9038538973769938,
+        10.038382894145174
+      ],
+      "qvel": [
+        -0.06440051709256094,
+        -0.007641834690166042
+      ],
+      "start_cell": [
+        2,
+        10
+      ],
+      "goal_cell": [
+        3,
+        4
+      ],
+      "target": [
+        2.8,
+        3.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.7440530840540305,
+      "obstacle": {
+        "cell": [
+          1,
+          8
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        10
+      ],
+      "base_cells": 10,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7029,
+      "qpos": [
+        6.068594466280716,
+        8.085792553839509
+      ],
+      "qvel": [
+        0.08571516188982892,
+        -0.004858479013356384
+      ],
+      "start_cell": [
+        6,
+        8
+      ],
+      "goal_cell": [
+        4,
+        1
+      ],
+      "target": [
+        3.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.742532999953255,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7030,
+      "qpos": [
+        2.965813457796879,
+        0.9009156586070207
+      ],
+      "qvel": [
+        0.14740685592446687,
+        0.09161682913975273
+      ],
+      "start_cell": [
+        3,
+        1
+      ],
+      "goal_cell": [
+        1,
+        7
+      ],
+      "target": [
+        0.8,
+        6.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.895723208086565,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 3,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7031,
+      "qpos": [
+        7.048710607823631,
+        10.048036966770562
+      ],
+      "qvel": [
+        0.02372048757038739,
+        0.0280030915764809
+      ],
+      "start_cell": [
+        7,
+        10
+      ],
+      "goal_cell": [
+        2,
+        1
+      ],
+      "target": [
+        1.8,
+        0.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.394531209021807,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        8
+      ],
+      "base_cells": 10,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7032,
+      "qpos": [
+        5.053450891613382,
+        6.072730988476299
+      ],
+      "qvel": [
+        -0.16673855377130142,
+        0.09742957298896855
+      ],
+      "start_cell": [
+        5,
+        6
+      ],
+      "goal_cell": [
+        5,
+        1
+      ],
+      "target": [
+        4.8,
+        0.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.290945917018689,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 6,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7033,
+      "qpos": [
+        1.9807150452071218,
+        3.9706677139662125
+      ],
+      "qvel": [
+        0.08835843381818374,
+        0.08161701875535902
+      ],
+      "start_cell": [
+        2,
+        4
+      ],
+      "goal_cell": [
+        4,
+        10
+      ],
+      "target": [
+        3.8,
+        9.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.3579011670080945,
+      "obstacle": {
+        "cell": [
+          5,
+          6
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        2,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7034,
+      "qpos": [
+        3.096704758310347,
+        6.080577667737624
+      ],
+      "qvel": [
+        0.0421120836348817,
+        -0.15608195740189884
+      ],
+      "start_cell": [
+        3,
+        6
+      ],
+      "goal_cell": [
+        7,
+        1
+      ],
+      "target": [
+        6.8,
+        0.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.409091291949153,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        4
+      ],
+      "base_cells": 9,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7035,
+      "qpos": [
+        5.064839619494822,
+        10.082557260769065
+      ],
+      "qvel": [
+        0.19769588822585882,
+        -0.0472049099154306
+      ],
+      "start_cell": [
+        5,
+        10
+      ],
+      "goal_cell": [
+        1,
+        3
+      ],
+      "target": [
+        0.8,
+        2.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.322128082974814,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        8
+      ],
+      "base_cells": 9,
+      "detour_cells": 17
+    },
+    {
+      "seed": 7037,
+      "qpos": [
+        2.9497470367903413,
+        1.011746898493929
+      ],
+      "qvel": [
+        0.02334565018445832,
+        -0.11723473093385506
+      ],
+      "start_cell": [
+        3,
+        1
+      ],
+      "goal_cell": [
+        2,
+        8
+      ],
+      "target": [
+        1.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.130896999966353,
+      "obstacle": {
+        "cell": [
+          2,
+          6
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        4
+      ],
+      "base_cells": 7,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7038,
+      "qpos": [
+        7.046283849633271,
+        2.081223074700484
+      ],
+      "qvel": [
+        0.013464110632753757,
+        0.1624476567018668
+      ],
+      "start_cell": [
+        7,
+        2
+      ],
+      "goal_cell": [
+        5,
+        9
+      ],
+      "target": [
+        4.8,
+        8.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 8.05411858309526,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        1
+      ],
+      "base_cells": 12,
+      "detour_cells": 18
+    },
+    {
+      "seed": 7039,
+      "qpos": [
+        2.916883404110106,
+        2.9208374736045233
+      ],
+      "qvel": [
+        0.021740163540815982,
+        0.09156067692486358
+      ],
+      "start_cell": [
+        3,
+        3
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "target": [
+        6.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.044229208957404,
+      "obstacle": {
+        "cell": [
+          5,
+          6
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7040,
+      "qpos": [
+        2.957349386297491,
+        1.0108456073920546
+      ],
+      "qvel": [
+        -0.2034438665243279,
+        0.06096362394511637
+      ],
+      "start_cell": [
+        3,
+        1
+      ],
+      "goal_cell": [
+        7,
+        4
+      ],
+      "target": [
+        6.8,
+        3.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.0813798339804634,
+      "obstacle": {
+        "cell": [
+          2,
+          6
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        4
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7042,
+      "qpos": [
+        1.0917330476091645,
+        0.9416006018951383
+      ],
+      "qvel": [
+        -0.16879122942308208,
+        0.010306582013776754
+      ],
+      "start_cell": [
+        1,
+        1
+      ],
+      "goal_cell": [
+        6,
+        8
+      ],
+      "target": [
+        5.8,
+        7.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.339081292040646,
+      "obstacle": {
+        "cell": [
+          2,
+          4
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        1,
+        3
+      ],
+      "base_cells": 10,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7043,
+      "qpos": [
+        6.9442316677662,
+        10.079818921870872
+      ],
+      "qvel": [
+        0.12769913973584698,
+        0.013440613873633628
+      ],
+      "start_cell": [
+        7,
+        10
+      ],
+      "goal_cell": [
+        3,
+        5
+      ],
+      "target": [
+        2.8,
+        4.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.831347208004445,
+      "obstacle": {
+        "cell": [
+          6,
+          8
+        ],
+        "rect": [
+          5.3,
+          6.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        8
+      ],
+      "base_cells": 5,
+      "detour_cells": 5
+    },
+    {
+      "seed": 7044,
+      "qpos": [
+        6.070005176404266,
+        6.075149953678697
+      ],
+      "qvel": [
+        -0.028935690667444815,
+        0.05188306145008359
+      ],
+      "start_cell": [
+        6,
+        6
+      ],
+      "goal_cell": [
+        5,
+        1
+      ],
+      "target": [
+        4.8,
+        0.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.290814083069563,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7045,
+      "qpos": [
+        5.92853122067265,
+        4.075854815563582
+      ],
+      "qvel": [
+        0.017779936204210842,
+        0.02546446857925394
+      ],
+      "start_cell": [
+        6,
+        4
+      ],
+      "goal_cell": [
+        3,
+        8
+      ],
+      "target": [
+        2.8,
+        7.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.898439332959242,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        6,
+        6
+      ],
+      "base_cells": 9,
+      "detour_cells": 9
+    },
+    {
+      "seed": 7046,
+      "qpos": [
+        4.998502885577504,
+        4.06857818431024
+      ],
+      "qvel": [
+        0.08802868947585056,
+        -0.09241773135356562
+      ],
+      "start_cell": [
+        5,
+        4
+      ],
+      "goal_cell": [
+        1,
+        8
+      ],
+      "target": [
+        0.8,
+        7.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.842193125048652,
+      "obstacle": {
+        "cell": [
+          2,
+          6
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        7,
+        4
+      ],
+      "base_cells": 10,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7047,
+      "qpos": [
+        2.085665374244736,
+        1.0790949128295175
+      ],
+      "qvel": [
+        0.10884374341139263,
+        0.03318741220470263
+      ],
+      "start_cell": [
+        2,
+        1
+      ],
+      "goal_cell": [
+        1,
+        9
+      ],
+      "target": [
+        0.8,
+        8.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.60359795903787,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 6,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7048,
+      "qpos": [
+        6.956871789102314,
+        5.0815627352772434
+      ],
+      "qvel": [
+        -0.12113011407024532,
+        0.16130206560474447
+      ],
+      "start_cell": [
+        7,
+        5
+      ],
+      "goal_cell": [
+        1,
+        3
+      ],
+      "target": [
+        0.8,
+        2.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.2266988339833915,
+      "obstacle": {
+        "cell": [
+          1,
+          4
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        6,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7050,
+      "qpos": [
+        6.9089253103275805,
+        9.034349552989301
+      ],
+      "qvel": [
+        -0.18616454816190517,
+        -0.008226130614505674
+      ],
+      "start_cell": [
+        7,
+        9
+      ],
+      "goal_cell": [
+        1,
+        7
+      ],
+      "target": [
+        0.8,
+        6.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.092652958002873,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 5,
+      "detour_cells": 5
+    },
+    {
+      "seed": 7051,
+      "qpos": [
+        2.920653580284912,
+        3.004931758326629
+      ],
+      "qvel": [
+        0.026982864383856345,
+        0.055556812702941286
+      ],
+      "start_cell": [
+        3,
+        3
+      ],
+      "goal_cell": [
+        7,
+        8
+      ],
+      "target": [
+        6.8,
+        7.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.590360207948834,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        1,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7052,
+      "qpos": [
+        1.030238768281068,
+        0.9890841339492238
+      ],
+      "qvel": [
+        -0.2431953986314783,
+        0.04803999217763352
+      ],
+      "start_cell": [
+        1,
+        1
+      ],
+      "goal_cell": [
+        1,
+        6
+      ],
+      "target": [
+        0.8,
+        5.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.352023666957393,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        1
+      ],
+      "base_cells": 9,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7053,
+      "qpos": [
+        1.993166305911392,
+        6.071030134982557
+      ],
+      "qvel": [
+        -0.16096452123878016,
+        -0.17327970490969155
+      ],
+      "start_cell": [
+        2,
+        6
+      ],
+      "goal_cell": [
+        7,
+        1
+      ],
+      "target": [
+        6.8,
+        0.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.930277915904298,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        4
+      ],
+      "base_cells": 9,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7054,
+      "qpos": [
+        2.9910729420161566,
+        10.088108828578871
+      ],
+      "qvel": [
+        -0.038542579665836435,
+        -0.15088624566705539
+      ],
+      "start_cell": [
+        3,
+        10
+      ],
+      "goal_cell": [
+        3,
+        5
+      ],
+      "target": [
+        2.8,
+        4.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.488422209047712,
+      "obstacle": {
+        "cell": [
+          5,
+          8
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        9
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7055,
+      "qpos": [
+        1.0252388076703658,
+        4.087991018623785
+      ],
+      "qvel": [
+        0.05043511225383978,
+        0.14133558783098443
+      ],
+      "start_cell": [
+        1,
+        4
+      ],
+      "goal_cell": [
+        2,
+        8
+      ],
+      "target": [
+        1.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 4.91617979190778,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 6,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7056,
+      "qpos": [
+        4.046289345339241,
+        10.015533575458983
+      ],
+      "qvel": [
+        0.028365866023690497,
+        0.013729011192472216
+      ],
+      "start_cell": [
+        4,
+        10
+      ],
+      "goal_cell": [
+        1,
+        3
+      ],
+      "target": [
+        0.8,
+        2.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.196518833981827,
+      "obstacle": {
+        "cell": [
+          1,
+          4
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7057,
+      "qpos": [
+        5.063164382175708,
+        3.9752758001242112
+      ],
+      "qvel": [
+        0.012798956539891746,
+        -0.03163530943334175
+      ],
+      "start_cell": [
+        5,
+        4
+      ],
+      "goal_cell": [
+        5,
+        2
+      ],
+      "target": [
+        4.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.814248292008415,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        7,
+        6
+      ],
+      "base_cells": 12,
+      "detour_cells": 16
+    },
+    {
+      "seed": 7058,
+      "qpos": [
+        3.0865408844054474,
+        6.060822610057934
+      ],
+      "qvel": [
+        0.00889459971577363,
+        0.17001224633145032
+      ],
+      "start_cell": [
+        3,
+        6
+      ],
+      "goal_cell": [
+        6,
+        2
+      ],
+      "target": [
+        5.8,
+        1.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.122702082968317,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7059,
+      "qpos": [
+        1.08274822553115,
+        3.029491369656162
+      ],
+      "qvel": [
+        0.13490629392939557,
+        0.013513216988502256
+      ],
+      "start_cell": [
+        1,
+        3
+      ],
+      "goal_cell": [
+        6,
+        6
+      ],
+      "target": [
+        5.8,
+        5.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.506374499993399,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 4,
+      "detour_cells": 4
+    },
+    {
+      "seed": 7060,
+      "qpos": [
+        6.9474085495710645,
+        8.994232763539031
+      ],
+      "qvel": [
+        -0.13753356212643697,
+        0.11530323188253454
+      ],
+      "start_cell": [
+        7,
+        9
+      ],
+      "goal_cell": [
+        1,
+        6
+      ],
+      "target": [
+        0.8,
+        5.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.229199999943376,
+      "obstacle": {
+        "cell": [
+          3,
+          5
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          4.3,
+          5.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        9
+      ],
+      "base_cells": 7,
+      "detour_cells": 7
+    },
+    {
+      "seed": 7061,
+      "qpos": [
+        4.953179180920555,
+        0.9395255496209854
+      ],
+      "qvel": [
+        -0.2623718562686191,
+        0.009747028187064459
+      ],
+      "start_cell": [
+        5,
+        1
+      ],
+      "goal_cell": [
+        2,
+        8
+      ],
+      "target": [
+        1.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.833942000055686,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        2
+      ],
+      "base_cells": 9,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7062,
+      "qpos": [
+        4.086803101386098,
+        1.0062461394966564
+      ],
+      "qvel": [
+        0.06024510557302594,
+        -0.06986628808035607
+      ],
+      "start_cell": [
+        4,
+        1
+      ],
+      "goal_cell": [
+        5,
+        9
+      ],
+      "target": [
+        4.8,
+        8.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.139863291988149,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        3
+      ],
+      "base_cells": 8,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7063,
+      "qpos": [
+        1.0004324154798743,
+        4.075557823017007
+      ],
+      "qvel": [
+        0.06674376981728479,
+        0.0428855122708343
+      ],
+      "start_cell": [
+        1,
+        4
+      ],
+      "goal_cell": [
+        1,
+        8
+      ],
+      "target": [
+        0.8,
+        7.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.407024999964051,
+      "obstacle": {
+        "cell": [
+          1,
+          9
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          8.3,
+          9.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 5,
+      "detour_cells": 5
+    },
+    {
+      "seed": 7065,
+      "qpos": [
+        2.004848708105508,
+        8.025876987304713
+      ],
+      "qvel": [
+        -0.061273436620947246,
+        -0.056613666122859965
+      ],
+      "start_cell": [
+        2,
+        8
+      ],
+      "goal_cell": [
+        3,
+        1
+      ],
+      "target": [
+        2.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.142346583073959,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        1,
+        7
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7066,
+      "qpos": [
+        1.0793391021523957,
+        7.064383566151016
+      ],
+      "qvel": [
+        0.16736125584378492,
+        0.04716963280687917
+      ],
+      "start_cell": [
+        1,
+        7
+      ],
+      "goal_cell": [
+        5,
+        9
+      ],
+      "target": [
+        4.8,
+        8.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.62386637495365,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 5,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7067,
+      "qpos": [
+        1.0706766275839426,
+        1.9431199238042225
+      ],
+      "qvel": [
+        0.030857591576528107,
+        0.0496868351794037
+      ],
+      "start_cell": [
+        1,
+        2
+      ],
+      "goal_cell": [
+        7,
+        9
+      ],
+      "target": [
+        6.8,
+        8.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.378481333027594,
+      "obstacle": {
+        "cell": [
+          5,
+          6
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        1,
+        4
+      ],
+      "base_cells": 11,
+      "detour_cells": 19
+    },
+    {
+      "seed": 7068,
+      "qpos": [
+        6.030131590590702,
+        4.064944932662182
+      ],
+      "qvel": [
+        0.0010025240910467475,
+        0.1989950957422063
+      ],
+      "start_cell": [
+        6,
+        4
+      ],
+      "goal_cell": [
+        3,
+        2
+      ],
+      "target": [
+        2.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.9227133330423385,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        7,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7070,
+      "qpos": [
+        3.0334276221527947,
+        2.9284336540533578
+      ],
+      "qvel": [
+        0.02630855171102128,
+        0.18662227310599136
+      ],
+      "start_cell": [
+        3,
+        3
+      ],
+      "goal_cell": [
+        6,
+        8
+      ],
+      "target": [
+        5.8,
+        7.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.1781378330197185,
+      "obstacle": {
+        "cell": [
+          5,
+          9
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          8.3,
+          9.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 3,
+      "detour_cells": 3
+    },
+    {
+      "seed": 7071,
+      "qpos": [
+        6.999895731695095,
+        3.9860080211394076
+      ],
+      "qvel": [
+        -0.0001949781858509946,
+        0.1436319561510551
+      ],
+      "start_cell": [
+        7,
+        4
+      ],
+      "goal_cell": [
+        3,
+        2
+      ],
+      "target": [
+        2.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.540032916003838,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        6,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7072,
+      "qpos": [
+        0.9381327639383151,
+        4.0276098472468185
+      ],
+      "qvel": [
+        -0.12145650958518835,
+        0.1244870126469304
+      ],
+      "start_cell": [
+        1,
+        4
+      ],
+      "goal_cell": [
+        2,
+        8
+      ],
+      "target": [
+        1.8,
+        7.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.9903067499399185,
+      "obstacle": {
+        "cell": [
+          1,
+          7
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        4
+      ],
+      "base_cells": 7,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7073,
+      "qpos": [
+        2.957487361113279,
+        0.939487580702012
+      ],
+      "qvel": [
+        -0.04866009202802591,
+        -0.03488335105533912
+      ],
+      "start_cell": [
+        3,
+        1
+      ],
+      "goal_cell": [
+        7,
+        10
+      ],
+      "target": [
+        6.8,
+        9.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.501768709043972,
+      "obstacle": {
+        "cell": [
+          5,
+          6
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 16
+    },
+    {
+      "seed": 7074,
+      "qpos": [
+        6.9037988503108245,
+        9.942942054540023
+      ],
+      "qvel": [
+        -0.22621274768786642,
+        -0.032621465333521935
+      ],
+      "start_cell": [
+        7,
+        10
+      ],
+      "goal_cell": [
+        7,
+        5
+      ],
+      "target": [
+        6.8,
+        4.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.5693250419572,
+      "obstacle": {
+        "cell": [
+          3,
+          5
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          4.3,
+          5.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 3,
+      "detour_cells": 3
+    },
+    {
+      "seed": 7075,
+      "qpos": [
+        1.0404363120457674,
+        6.993573805022264
+      ],
+      "qvel": [
+        -0.21188939087687786,
+        -0.019621278482127524
+      ],
+      "start_cell": [
+        1,
+        7
+      ],
+      "goal_cell": [
+        1,
+        2
+      ],
+      "target": [
+        0.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.294686042005196,
+      "obstacle": {
+        "cell": [
+          1,
+          3
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        2,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 9
+    },
+    {
+      "seed": 7076,
+      "qpos": [
+        0.9861398928442903,
+        7.991150088205009
+      ],
+      "qvel": [
+        -0.01699243471144783,
+        -0.07695280817602779
+      ],
+      "start_cell": [
+        1,
+        8
+      ],
+      "goal_cell": [
+        2,
+        1
+      ],
+      "target": [
+        1.8,
+        0.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.929212916060351,
+      "obstacle": {
+        "cell": [
+          3,
+          1
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          0.30000000000000004,
+          1.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        2,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 9
+    },
+    {
+      "seed": 7077,
+      "qpos": [
+        3.089764986088265,
+        0.9399117995181748
+      ],
+      "qvel": [
+        0.10071395306931996,
+        -0.07376058583152366
+      ],
+      "start_cell": [
+        3,
+        1
+      ],
+      "goal_cell": [
+        7,
+        6
+      ],
+      "target": [
+        6.8,
+        5.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.698566459002905,
+      "obstacle": {
+        "cell": [
+          5,
+          7
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 3,
+      "detour_cells": 3
+    },
+    {
+      "seed": 7078,
+      "qpos": [
+        2.090386403571918,
+        5.96413625853077
+      ],
+      "qvel": [
+        0.03168094768983521,
+        0.24826022589498772
+      ],
+      "start_cell": [
+        2,
+        6
+      ],
+      "goal_cell": [
+        4,
+        10
+      ],
+      "target": [
+        3.8,
+        9.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.569468874949962,
+      "obstacle": {
+        "cell": [
+          5,
+          8
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        6,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7079,
+      "qpos": [
+        1.9770836002386667,
+        5.963382029839433
+      ],
+      "qvel": [
+        -0.14451268396533132,
+        0.14446082049166958
+      ],
+      "start_cell": [
+        2,
+        6
+      ],
+      "goal_cell": [
+        7,
+        2
+      ],
+      "target": [
+        6.8,
+        1.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.851021957932971,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 10,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7080,
+      "qpos": [
+        4.969795009387171,
+        6.064705007693876
+      ],
+      "qvel": [
+        -0.0373304592726448,
+        0.08390611284642135
+      ],
+      "start_cell": [
+        5,
+        6
+      ],
+      "goal_cell": [
+        1,
+        1
+      ],
+      "target": [
+        0.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.0728654590202495,
+      "obstacle": {
+        "cell": [
+          4,
+          1
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          0.30000000000000004,
+          1.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        4
+      ],
+      "base_cells": 5,
+      "detour_cells": 5
+    },
+    {
+      "seed": 7081,
+      "qpos": [
+        2.998000931064243,
+        9.012810167814958
+      ],
+      "qvel": [
+        -0.06684290285278728,
+        -0.25197542662560907
+      ],
+      "start_cell": [
+        3,
+        9
+      ],
+      "goal_cell": [
+        1,
+        2
+      ],
+      "target": [
+        0.8,
+        1.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.236439124913886,
+      "obstacle": {
+        "cell": [
+          1,
+          7
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        2,
+        8
+      ],
+      "base_cells": 11,
+      "detour_cells": 17
+    },
+    {
+      "seed": 7082,
+      "qpos": [
+        0.9884548988347597,
+        9.054812247692244
+      ],
+      "qvel": [
+        0.07538106690101493,
+        -0.14655828258609546
+      ],
+      "start_cell": [
+        1,
+        9
+      ],
+      "goal_cell": [
+        5,
+        2
+      ],
+      "target": [
+        4.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.0671459580771625,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        1,
+        6
+      ],
+      "base_cells": 10,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7083,
+      "qpos": [
+        1.046652701719863,
+        1.0950187675304612
+      ],
+      "qvel": [
+        0.14975603002156967,
+        0.21253872307976163
+      ],
+      "start_cell": [
+        1,
+        1
+      ],
+      "goal_cell": [
+        7,
+        1
+      ],
+      "target": [
+        6.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.270238749915734,
+      "obstacle": {
+        "cell": [
+          4,
+          2
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        1
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7084,
+      "qpos": [
+        3.053697877295775,
+        4.058523243405429
+      ],
+      "qvel": [
+        -0.03664221309291698,
+        -0.10139558548593935
+      ],
+      "start_cell": [
+        3,
+        4
+      ],
+      "goal_cell": [
+        2,
+        10
+      ],
+      "target": [
+        1.8,
+        9.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.9727625420782715,
+      "obstacle": {
+        "cell": [
+          3,
+          10
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 7
+    },
+    {
+      "seed": 7085,
+      "qpos": [
+        6.989622915792821,
+        8.093022356581743
+      ],
+      "qvel": [
+        0.1640396627328758,
+        -0.07689681595063123
+      ],
+      "start_cell": [
+        7,
+        8
+      ],
+      "goal_cell": [
+        3,
+        1
+      ],
+      "target": [
+        2.8,
+        0.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 4.285326375043951,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        7
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7086,
+      "qpos": [
+        6.046429449809538,
+        2.02623029091551
+      ],
+      "qvel": [
+        0.16526163157686702,
+        0.029340930906934865
+      ],
+      "start_cell": [
+        6,
+        2
+      ],
+      "goal_cell": [
+        2,
+        6
+      ],
+      "target": [
+        1.8,
+        5.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 10.557578457985073,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        1
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7087,
+      "qpos": [
+        7.072912274333184,
+        5.074941530094233
+      ],
+      "qvel": [
+        -0.06120182434694167,
+        0.10403950170240138
+      ],
+      "start_cell": [
+        7,
+        5
+      ],
+      "goal_cell": [
+        1,
+        4
+      ],
+      "target": [
+        0.8,
+        3.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.662608542013913,
+      "obstacle": {
+        "cell": [
+          2,
+          4
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 4,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7088,
+      "qpos": [
+        1.9440174472470222,
+        7.995488540625485
+      ],
+      "qvel": [
+        0.02832596391670862,
+        0.053894637241698296
+      ],
+      "start_cell": [
+        2,
+        8
+      ],
+      "goal_cell": [
+        7,
+        4
+      ],
+      "target": [
+        6.8,
+        3.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.560413833940402,
+      "obstacle": {
+        "cell": [
+          2,
+          6
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        1,
+        8
+      ],
+      "base_cells": 10,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7089,
+      "qpos": [
+        5.998084596108134,
+        1.9805978657453591
+      ],
+      "qvel": [
+        -0.019768080339504012,
+        0.02128542561814463
+      ],
+      "start_cell": [
+        6,
+        2
+      ],
+      "goal_cell": [
+        7,
+        9
+      ],
+      "target": [
+        6.8,
+        8.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.081470250035636,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        4,
+        1
+      ],
+      "base_cells": 13,
+      "detour_cells": 17
+    },
+    {
+      "seed": 7090,
+      "qpos": [
+        4.983297941011074,
+        9.069374132820787
+      ],
+      "qvel": [
+        0.03362514653900262,
+        0.11907664276567292
+      ],
+      "start_cell": [
+        5,
+        9
+      ],
+      "goal_cell": [
+        2,
+        4
+      ],
+      "target": [
+        1.8,
+        3.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.2719218749552965,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        8
+      ],
+      "base_cells": 7,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7091,
+      "qpos": [
+        5.08428203632976,
+        7.939292876884926
+      ],
+      "qvel": [
+        -0.09157864582649658,
+        -0.01474646736276352
+      ],
+      "start_cell": [
+        5,
+        8
+      ],
+      "goal_cell": [
+        7,
+        2
+      ],
+      "target": [
+        6.8,
+        1.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 8.145981792011298,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 12,
+      "detour_cells": 16
+    },
+    {
+      "seed": 7092,
+      "qpos": [
+        6.099832969296479,
+        6.090501090072092
+      ],
+      "qvel": [
+        0.1408437271613964,
+        -0.06312451872876694
+      ],
+      "start_cell": [
+        6,
+        6
+      ],
+      "goal_cell": [
+        2,
+        1
+      ],
+      "target": [
+        1.8,
+        0.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 5.370834125089459,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 9
+    },
+    {
+      "seed": 7093,
+      "qpos": [
+        4.922713961435436,
+        9.067680385160173
+      ],
+      "qvel": [
+        -0.15540612237955675,
+        0.13297134457384288
+      ],
+      "start_cell": [
+        5,
+        9
+      ],
+      "goal_cell": [
+        5,
+        1
+      ],
+      "target": [
+        4.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 5.070162791991606,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7094,
+      "qpos": [
+        0.9792491105529012,
+        10.081090390332673
+      ],
+      "qvel": [
+        -0.011406119303428303,
+        -0.06122460992596954
+      ],
+      "start_cell": [
+        1,
+        10
+      ],
+      "goal_cell": [
+        1,
+        4
+      ],
+      "target": [
+        0.8,
+        3.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.869806500035338,
+      "obstacle": {
+        "cell": [
+          2,
+          4
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        1,
+        8
+      ],
+      "base_cells": 8,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7095,
+      "qpos": [
+        6.922412461996348,
+        3.9713177980707868
+      ],
+      "qvel": [
+        0.12508339583593037,
+        -0.012152904682132655
+      ],
+      "start_cell": [
+        7,
+        4
+      ],
+      "goal_cell": [
+        2,
+        10
+      ],
+      "target": [
+        1.8,
+        9.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.86839824996423,
+      "obstacle": {
+        "cell": [
+          5,
+          10
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        7,
+        6
+      ],
+      "base_cells": 9,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7096,
+      "qpos": [
+        1.0341020483653882,
+        0.9165261819283126
+      ],
+      "qvel": [
+        0.2073072653798197,
+        -0.06593818185250495
+      ],
+      "start_cell": [
+        1,
+        1
+      ],
+      "goal_cell": [
+        5,
+        9
+      ],
+      "target": [
+        4.8,
+        8.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.356490375008434,
+      "obstacle": {
+        "cell": [
+          5,
+          8
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        3
+      ],
+      "base_cells": 8,
+      "detour_cells": 14
+    },
+    {
+      "seed": 7097,
+      "qpos": [
+        0.9711655656509534,
+        0.9383396365300066
+      ],
+      "qvel": [
+        0.19795388470035946,
+        0.2185864573799825
+      ],
+      "start_cell": [
+        1,
+        1
+      ],
+      "goal_cell": [
+        4,
+        10
+      ],
+      "target": [
+        3.8,
+        9.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 3.990675124921836,
+      "obstacle": {
+        "cell": [
+          5,
+          10
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        2,
+        4
+      ],
+      "base_cells": 10,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7098,
+      "qpos": [
+        4.999025279951005,
+        6.94967300961842
+      ],
+      "qvel": [
+        0.028612555375979943,
+        0.012703503787508924
+      ],
+      "start_cell": [
+        5,
+        7
+      ],
+      "goal_cell": [
+        6,
+        2
+      ],
+      "target": [
+        5.8,
+        1.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.062887084088288,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 11,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7099,
+      "qpos": [
+        0.9367269188275924,
+        10.092433714092543
+      ],
+      "qvel": [
+        0.09601871574051982,
+        -0.15084761773176203
+      ],
+      "start_cell": [
+        1,
+        10
+      ],
+      "goal_cell": [
+        7,
+        9
+      ],
+      "target": [
+        6.8,
+        8.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.316919333068654,
+      "obstacle": {
+        "cell": [
+          5,
+          10
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        4,
+        10
+      ],
+      "base_cells": 6,
+      "detour_cells": 16
+    },
+    {
+      "seed": 7100,
+      "qpos": [
+        7.099333680175727,
+        9.094527966005295
+      ],
+      "qvel": [
+        -0.11414621638067875,
+        -0.040756125519010644
+      ],
+      "start_cell": [
+        7,
+        9
+      ],
+      "goal_cell": [
+        2,
+        6
+      ],
+      "target": [
+        1.8,
+        5.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.270936249988154,
+      "obstacle": {
+        "cell": [
+          3,
+          5
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          4.3,
+          5.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        7
+      ],
+      "base_cells": 4,
+      "detour_cells": 4
+    },
+    {
+      "seed": 7101,
+      "qpos": [
+        1.04886999893443,
+        8.045377204075852
+      ],
+      "qvel": [
+        -0.1591509806700647,
+        0.11391177777061252
+      ],
+      "start_cell": [
+        1,
+        8
+      ],
+      "goal_cell": [
+        2,
+        1
+      ],
+      "target": [
+        1.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.303557374980301,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7102,
+      "qpos": [
+        0.9145867285673334,
+        1.920437644581264
+      ],
+      "qvel": [
+        0.10471115602527244,
+        -0.016440970058408187
+      ],
+      "start_cell": [
+        1,
+        2
+      ],
+      "goal_cell": [
+        3,
+        8
+      ],
+      "target": [
+        2.8,
+        7.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.496877917088568,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        3,
+        5
+      ],
+      "base_cells": 7,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7103,
+      "qpos": [
+        4.076759359274677,
+        9.934515221968308
+      ],
+      "qvel": [
+        0.12797695313390162,
+        0.024081408363019422
+      ],
+      "start_cell": [
+        4,
+        10
+      ],
+      "goal_cell": [
+        2,
+        6
+      ],
+      "target": [
+        1.8,
+        5.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.935326083097607,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        6,
+        8
+      ],
+      "base_cells": 6,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7104,
+      "qpos": [
+        4.034928570952431,
+        0.9675596448104451
+      ],
+      "qvel": [
+        0.09897085753184552,
+        -0.0959683597372472
+      ],
+      "start_cell": [
+        4,
+        1
+      ],
+      "goal_cell": [
+        1,
+        8
+      ],
+      "target": [
+        0.8,
+        7.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.682563707930967,
+      "obstacle": {
+        "cell": [
+          1,
+          6
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        2
+      ],
+      "base_cells": 8,
+      "detour_cells": 16
+    },
+    {
+      "seed": 7105,
+      "qpos": [
+        3.067969824573093,
+        8.071586910640344
+      ],
+      "qvel": [
+        -0.09856214471397373,
+        -0.03956005641947876
+      ],
+      "start_cell": [
+        3,
+        8
+      ],
+      "goal_cell": [
+        7,
+        6
+      ],
+      "target": [
+        6.8,
+        5.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.427373207989149,
+      "obstacle": {
+        "cell": [
+          1,
+          8
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          7.3,
+          8.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        8
+      ],
+      "base_cells": 10,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7106,
+      "qpos": [
+        6.0815289462825515,
+        7.987663504473931
+      ],
+      "qvel": [
+        -0.11976966024230856,
+        -0.03892292942580702
+      ],
+      "start_cell": [
+        6,
+        8
+      ],
+      "goal_cell": [
+        2,
+        4
+      ],
+      "target": [
+        1.8,
+        3.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.7890825000358745,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        6,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 18
+    },
+    {
+      "seed": 7107,
+      "qpos": [
+        1.0236278045180376,
+        6.913291026447391
+      ],
+      "qvel": [
+        -0.12295344231069377,
+        0.13284572171439873
+      ],
+      "start_cell": [
+        1,
+        7
+      ],
+      "goal_cell": [
+        4,
+        1
+      ],
+      "target": [
+        3.8,
+        0.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.915493709035218,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        1,
+        7
+      ],
+      "base_cells": 9,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7108,
+      "qpos": [
+        2.0626745897154577,
+        1.0527570121698138
+      ],
+      "qvel": [
+        -0.02245354911134092,
+        -0.10691358902765431
+      ],
+      "start_cell": [
+        2,
+        1
+      ],
+      "goal_cell": [
+        2,
+        10
+      ],
+      "target": [
+        1.8,
+        9.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 7.001060375012457,
+      "obstacle": {
+        "cell": [
+          1,
+          7
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        3
+      ],
+      "base_cells": 10,
+      "detour_cells": 12
+    },
+    {
+      "seed": 7109,
+      "qpos": [
+        5.971749873719812,
+        1.9179902899595664
+      ],
+      "qvel": [
+        -0.10116658641159407,
+        0.08490681318278978
+      ],
+      "start_cell": [
+        6,
+        2
+      ],
+      "goal_cell": [
+        7,
+        4
+      ],
+      "target": [
+        6.8,
+        3.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 5.474089417024516,
+      "obstacle": {
+        "cell": [
+          3,
+          3
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          2.3,
+          3.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        4,
+        1
+      ],
+      "base_cells": 12,
+      "detour_cells": 16
+    },
+    {
+      "seed": 7110,
+      "qpos": [
+        7.02340107804447,
+        5.972916434381397
+      ],
+      "qvel": [
+        -0.05278084505961165,
+        -0.12857639220141742
+      ],
+      "start_cell": [
+        7,
+        6
+      ],
+      "goal_cell": [
+        3,
+        10
+      ],
+      "target": [
+        2.8,
+        9.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.931889708037488,
+      "obstacle": {
+        "cell": [
+          5,
+          9
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          8.3,
+          9.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        6,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7111,
+      "qpos": [
+        3.0607801842850315,
+        1.9085990942326483
+      ],
+      "qvel": [
+        0.0430155515089753,
+        -0.042991698597398105
+      ],
+      "start_cell": [
+        3,
+        2
+      ],
+      "goal_cell": [
+        3,
+        9
+      ],
+      "target": [
+        2.8,
+        8.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 6.821169208968058,
+      "obstacle": {
+        "cell": [
+          3,
+          10
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7112,
+      "qpos": [
+        3.013484530177236,
+        10.065653320023907
+      ],
+      "qvel": [
+        -0.10644141525688527,
+        -0.01649873122718564
+      ],
+      "start_cell": [
+        3,
+        10
+      ],
+      "goal_cell": [
+        3,
+        6
+      ],
+      "target": [
+        2.8,
+        5.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.023163500009105,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        9
+      ],
+      "base_cells": 5,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7113,
+      "qpos": [
+        1.089935325193228,
+        0.9570419396388808
+      ],
+      "qvel": [
+        -0.17675513551051156,
+        -0.02681008369730354
+      ],
+      "start_cell": [
+        1,
+        1
+      ],
+      "goal_cell": [
+        7,
+        5
+      ],
+      "target": [
+        6.8,
+        4.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 4.972092124982737,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        2,
+        3
+      ],
+      "base_cells": 9,
+      "detour_cells": 21
+    },
+    {
+      "seed": 7114,
+      "qpos": [
+        0.9593715160149655,
+        5.90846794025658
+      ],
+      "qvel": [
+        0.04504491273595615,
+        -0.1571180291354079
+      ],
+      "start_cell": [
+        1,
+        6
+      ],
+      "goal_cell": [
+        7,
+        10
+      ],
+      "target": [
+        6.8,
+        9.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 4.97337870800402,
+      "obstacle": {
+        "cell": [
+          5,
+          10
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        5,
+        6
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7115,
+      "qpos": [
+        5.933235182711162,
+        5.927289652335601
+      ],
+      "qvel": [
+        0.12766199673406844,
+        -0.00280168381215238
+      ],
+      "start_cell": [
+        6,
+        6
+      ],
+      "goal_cell": [
+        6,
+        2
+      ],
+      "target": [
+        5.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 6.628248666995205,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 9,
+      "detour_cells": 13
+    },
+    {
+      "seed": 7116,
+      "qpos": [
+        0.957361021462688,
+        5.965929750311087
+      ],
+      "qvel": [
+        -0.08026968889478941,
+        -0.1106326536027797
+      ],
+      "start_cell": [
+        1,
+        6
+      ],
+      "goal_cell": [
+        7,
+        9
+      ],
+      "target": [
+        6.8,
+        8.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.315002958988771,
+      "obstacle": {
+        "cell": [
+          5,
+          6
+        ],
+        "rect": [
+          4.3,
+          5.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 7,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7117,
+      "qpos": [
+        0.9308345165396621,
+        1.9030108747814256
+      ],
+      "qvel": [
+        0.024046751068390933,
+        0.005860856882477233
+      ],
+      "start_cell": [
+        1,
+        2
+      ],
+      "goal_cell": [
+        3,
+        10
+      ],
+      "target": [
+        2.8,
+        9.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.890346041996963,
+      "obstacle": {
+        "cell": [
+          4,
+          6
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        2,
+        4
+      ],
+      "base_cells": 11,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7118,
+      "qpos": [
+        3.936419281655584,
+        1.0250493872818445
+      ],
+      "qvel": [
+        -0.053035225305266144,
+        -0.05697660882928077
+      ],
+      "start_cell": [
+        4,
+        1
+      ],
+      "goal_cell": [
+        6,
+        6
+      ],
+      "target": [
+        5.8,
+        5.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 4.330382375046611,
+      "obstacle": {
+        "cell": [
+          2,
+          4
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          3.3,
+          4.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        1,
+        1
+      ],
+      "base_cells": 10,
+      "detour_cells": 10
+    },
+    {
+      "seed": 7119,
+      "qpos": [
+        3.0926642963540454,
+        2.0670759447101426
+      ],
+      "qvel": [
+        -0.030773638168223025,
+        -0.15665118646904605
+      ],
+      "start_cell": [
+        3,
+        2
+      ],
+      "goal_cell": [
+        2,
+        10
+      ],
+      "target": [
+        1.8,
+        9.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 7.1352935830364,
+      "obstacle": {
+        "cell": [
+          4,
+          10
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          9.3,
+          10.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        4,
+        6
+      ],
+      "base_cells": 8,
+      "detour_cells": 8
+    },
+    {
+      "seed": 7121,
+      "qpos": [
+        1.0008186426002719,
+        6.048334263828471
+      ],
+      "qvel": [
+        0.01221082894572338,
+        0.03103237320367235
+      ],
+      "start_cell": [
+        1,
+        6
+      ],
+      "goal_cell": [
+        6,
+        2
+      ],
+      "target": [
+        5.8,
+        1.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 6.85232366702985,
+      "obstacle": {
+        "cell": [
+          6,
+          1
+        ],
+        "rect": [
+          5.3,
+          6.3,
+          0.30000000000000004,
+          1.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        6
+      ],
+      "base_cells": 9,
+      "detour_cells": 9
+    },
+    {
+      "seed": 7122,
+      "qpos": [
+        2.989988974305758,
+        10.047368670467415
+      ],
+      "qvel": [
+        -0.1139012216594189,
+        0.13341892140611034
+      ],
+      "start_cell": [
+        3,
+        10
+      ],
+      "goal_cell": [
+        1,
+        1
+      ],
+      "target": [
+        0.8,
+        0.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 4.963939292007126,
+      "obstacle": {
+        "cell": [
+          3,
+          2
+        ],
+        "rect": [
+          2.3,
+          3.3,
+          1.3,
+          2.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        1,
+        8
+      ],
+      "base_cells": 11,
+      "detour_cells": 11
+    },
+    {
+      "seed": 7123,
+      "qpos": [
+        5.002102826338868,
+        8.980388121413169
+      ],
+      "qvel": [
+        -0.05121258033643525,
+        -0.10391848317660529
+      ],
+      "start_cell": [
+        5,
+        9
+      ],
+      "goal_cell": [
+        3,
+        2
+      ],
+      "target": [
+        2.8,
+        1.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.592713583027944,
+      "obstacle": {
+        "cell": [
+          7,
+          6
+        ],
+        "rect": [
+          6.3,
+          7.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        5,
+        7
+      ],
+      "base_cells": 7,
+      "detour_cells": 7
+    },
+    {
+      "seed": 7124,
+      "qpos": [
+        0.9668360460710351,
+        8.982041796783175
+      ],
+      "qvel": [
+        -0.17472576188762035,
+        -0.0675550898208062
+      ],
+      "start_cell": [
+        1,
+        9
+      ],
+      "goal_cell": [
+        2,
+        4
+      ],
+      "target": [
+        1.8,
+        3.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.3959956670878455,
+      "obstacle": {
+        "cell": [
+          6,
+          6
+        ],
+        "rect": [
+          5.3,
+          6.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        1,
+        7
+      ],
+      "base_cells": 6,
+      "detour_cells": 6
+    },
+    {
+      "seed": 7125,
+      "qpos": [
+        2.968611696240321,
+        1.958835742349832
+      ],
+      "qvel": [
+        -0.0766261547267052,
+        -0.16204182903786013
+      ],
+      "start_cell": [
+        3,
+        2
+      ],
+      "goal_cell": [
+        7,
+        4
+      ],
+      "target": [
+        6.8,
+        3.8
+      ],
+      "t_appear": 60,
+      "plan0_time_s": 7.0664975410327315,
+      "obstacle": {
+        "cell": [
+          2,
+          6
+        ],
+        "rect": [
+          1.3,
+          2.3,
+          5.3,
+          6.3
+        ],
+        "kind": "full",
+        "t_appear": 60
+      },
+      "cell_at_appear": [
+        3,
+        3
+      ],
+      "base_cells": 9,
+      "detour_cells": 9
+    },
+    {
+      "seed": 7126,
+      "qpos": [
+        2.9889803542941022,
+        9.932109514204356
+      ],
+      "qvel": [
+        0.059578551409040094,
+        0.08589682334503623
+      ],
+      "start_cell": [
+        3,
+        10
+      ],
+      "goal_cell": [
+        7,
+        2
+      ],
+      "target": [
+        6.8,
+        1.8
+      ],
+      "t_appear": 100,
+      "plan0_time_s": 5.826981000020169,
+      "obstacle": {
+        "cell": [
+          4,
+          7
+        ],
+        "rect": [
+          3.3,
+          4.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 100
+      },
+      "cell_at_appear": [
+        5,
+        9
+      ],
+      "base_cells": 15,
+      "detour_cells": 15
+    },
+    {
+      "seed": 7127,
+      "qpos": [
+        2.0060673016652606,
+        9.902541851460613
+      ],
+      "qvel": [
+        -0.07478169077856903,
+        0.03596822865013995
+      ],
+      "start_cell": [
+        2,
+        10
+      ],
+      "goal_cell": [
+        3,
+        3
+      ],
+      "target": [
+        2.8,
+        2.8
+      ],
+      "t_appear": 140,
+      "plan0_time_s": 8.053851833101362,
+      "obstacle": {
+        "cell": [
+          1,
+          7
+        ],
+        "rect": [
+          0.30000000000000004,
+          1.3,
+          6.3,
+          7.3
+        ],
+        "kind": "full",
+        "t_appear": 140
+      },
+      "cell_at_appear": [
+        2,
+        8
+      ],
+      "base_cells": 8,
+      "detour_cells": 14
+    }
+  ],
+  "excluded": [
+    {
+      "seed": 7006,
+      "start_cell": [
+        3,
+        6
+      ],
+      "t_appear": 140,
+      "reason": "no_usable_cell_on_plan"
+    },
+    {
+      "seed": 7023,
+      "start_cell": [
+        5,
+        8
+      ],
+      "t_appear": 140,
+      "reason": "no_usable_cell_on_plan"
+    },
+    {
+      "seed": 7036,
+      "start_cell": [
+        1,
+        1
+      ],
+      "t_appear": 140,
+      "reason": "no_usable_cell_on_plan"
+    },
+    {
+      "seed": 7041,
+      "start_cell": [
+        1,
+        7
+      ],
+      "t_appear": 140,
+      "reason": "no_usable_cell_on_plan"
+    },
+    {
+      "seed": 7049,
+      "start_cell": [
+        5,
+        2
+      ],
+      "t_appear": 100,
+      "reason": "no_usable_cell_on_plan"
+    },
+    {
+      "seed": 7064,
+      "start_cell": [
+        2,
+        6
+      ],
+      "t_appear": 140,
+      "reason": "no_usable_cell_on_plan"
+    },
+    {
+      "seed": 7069,
+      "start_cell": [
+        1,
+        6
+      ],
+      "t_appear": 140,
+      "reason": "no_usable_cell_on_plan"
+    },
+    {
+      "seed": 7120,
+      "start_cell": [
+        2,
+        6
+      ],
+      "t_appear": 140,
+      "reason": "no_usable_cell_on_plan"
+    }
+  ],
+  "unfilled": {
+    "full": 0,
+    "partial": 0
+  }
+}

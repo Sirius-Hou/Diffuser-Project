@@ -1,0 +1,150 @@
+{
+ "n": 240,
+ "excluded": [],
+ "groups": {
+  "pooled, within budget (route left <= 15)": {
+   "n": 198,
+   "er": 153,
+   "b2": 133,
+   "only_er": 35,
+   "only_b2": 15,
+   "p": 0.006600447966810918,
+   "nfe_er": 8359.742424242424,
+   "nfe_b2": 13019.79797979798,
+   "hit_er": 29,
+   "hit_b2": 51,
+   "fail_er": {
+    "obstacle_collision": 29,
+    "stuck_on_wall": 15,
+    "timeout_still_moving": 1,
+    "stalled_off_goal": 0
+   },
+   "fail_b2": {
+    "obstacle_collision": 51,
+    "stuck_on_wall": 14,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   }
+  },
+  "pooled, beyond budget (route left >= 16)": {
+   "n": 41,
+   "er": 3,
+   "b2": 5,
+   "only_er": 1,
+   "only_b2": 3,
+   "p": 0.625,
+   "nfe_er": 26443.170731707316,
+   "nfe_b2": 30526.439024390245,
+   "hit_er": 28,
+   "hit_b2": 25,
+   "fail_er": {
+    "obstacle_collision": 28,
+    "stuck_on_wall": 10,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   },
+   "fail_b2": {
+    "obstacle_collision": 25,
+    "stuck_on_wall": 10,
+    "timeout_still_moving": 1,
+    "stalled_off_goal": 0
+   }
+  },
+  "confirm, within budget (route left <= 15)": {
+   "n": 95,
+   "er": 71,
+   "b2": 65,
+   "only_er": 13,
+   "only_b2": 7,
+   "p": 0.26317596435546875,
+   "nfe_er": 8784.494736842105,
+   "nfe_b2": 13276.968421052632,
+   "hit_er": 16,
+   "hit_b2": 21,
+   "fail_er": {
+    "obstacle_collision": 16,
+    "stuck_on_wall": 8,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   },
+   "fail_b2": {
+    "obstacle_collision": 21,
+    "stuck_on_wall": 9,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   }
+  },
+  "confirm, beyond budget (route left >= 16)": {
+   "n": 25,
+   "er": 3,
+   "b2": 4,
+   "only_er": 1,
+   "only_b2": 2,
+   "p": 1.0,
+   "nfe_er": 23399.92,
+   "nfe_b2": 29091.84,
+   "hit_er": 14,
+   "hit_b2": 11,
+   "fail_er": {
+    "obstacle_collision": 14,
+    "stuck_on_wall": 8,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   },
+   "fail_b2": {
+    "obstacle_collision": 11,
+    "stuck_on_wall": 9,
+    "timeout_still_moving": 1,
+    "stalled_off_goal": 0
+   }
+  },
+  "confirm2, within budget (route left <= 15)": {
+   "n": 103,
+   "er": 82,
+   "b2": 68,
+   "only_er": 22,
+   "only_b2": 8,
+   "p": 0.016124801710247993,
+   "nfe_er": 7967.980582524272,
+   "nfe_b2": 12782.601941747573,
+   "hit_er": 13,
+   "hit_b2": 30,
+   "fail_er": {
+    "obstacle_collision": 13,
+    "stuck_on_wall": 7,
+    "timeout_still_moving": 1,
+    "stalled_off_goal": 0
+   },
+   "fail_b2": {
+    "obstacle_collision": 30,
+    "stuck_on_wall": 5,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   }
+  },
+  "confirm2, beyond budget (route left >= 16)": {
+   "n": 16,
+   "er": 0,
+   "b2": 1,
+   "only_er": 0,
+   "only_b2": 1,
+   "p": 1.0,
+   "nfe_er": 31198.25,
+   "nfe_b2": 32768.0,
+   "hit_er": 14,
+   "hit_b2": 14,
+   "fail_er": {
+    "obstacle_collision": 14,
+    "stuck_on_wall": 2,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   },
+   "fail_b2": {
+    "obstacle_collision": 14,
+    "stuck_on_wall": 1,
+    "timeout_still_moving": 0,
+    "stalled_off_goal": 0
+   }
+  }
+ }
+}

@@ -405,7 +405,8 @@ not executable (e.g., AntMaze) are where learned legs could matter.
 secondary results have wide intervals; thresholds such as the 6/8-cell split and the lag threshold were chosen
 on probes; the limit experiments start from rest and score plans offline; we measure the speciation step but do
 not explain what sets each scenario's corridor probability; the guidance cost is hand-written rather than
-learned; ours\,+\,lag and the exploratory B2-ER run were not pre-registered; partial blockage remains unsolved at
+learned; ours\,+\,lag and the exploratory B2-ER run on the main set were not pre-registered (the confirmatory
+test was); partial blockage remains unsolved at
 the execution level.
 
 \section{Conclusion}
@@ -413,7 +414,8 @@ A frozen Diffuser cannot reroute around a mid-episode blockage by itself when th
 length one plan covers, a budget of about $vH$ cells set by its training data; within that budget its corridor is
 a coin flipped early in denoising. A training-free loop that triggers on predicted collisions and lets A* split
 the route into short legs lifts longer-detour success from 34\% to 79--86\%, and measuring when the corridor is
-decided yields early rejection, a map-free sampler that helps exactly where the soft limit applies. Future work:
+decided yields early rejection, a map-free sampler that helps exactly where the soft limit applies (confirmed in a
+pre-registered test, $p=\CFinP$). Future work:
 learned guidance costs, retraining with longer horizons to test the budget causally, and underactuated
 environments.
 
