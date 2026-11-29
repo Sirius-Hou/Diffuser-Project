@@ -1,5 +1,5 @@
 """
-Budget law across horizons (item 7, local branch report/ieee, 2026-11-28; rules in PREREGISTRATION_ext.md).
+Budget law across horizons (item 7, local branch alec/report/ieee, 2026-11-28; rules in PREREGISTRATION_ext.md).
 
 Hypothesis: a frozen Diffuser trained on H-step windows plans paths whose length is set by the data, about
 v * H cells (v = typical distance the ball moves per step in that dataset), so routes much longer than v * H

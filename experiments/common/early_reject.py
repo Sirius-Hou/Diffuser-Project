@@ -1,5 +1,5 @@
 """
-Early rejection for best-of-N with the frozen Diffuser (exploratory, local branch ext/early-reject, 2026-11-28).
+Early rejection for best-of-N with the frozen Diffuser (exploratory, local branch alec/ext/early-reject, 2026-11-28).
 
 The corridor a plan takes is fixed early in denoising (corridor F3). er_sample draws particles in chunks, runs each
 chunk to denoising step `check_step` (0-based, of T = 256), drops the particles whose clean-trajectory estimate x0-hat

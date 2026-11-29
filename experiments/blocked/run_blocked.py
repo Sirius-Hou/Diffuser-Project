@@ -13,7 +13,7 @@ The obstacle becomes known at t_appear; touching it ends the episode as a failur
   b2_er  : B2, but its replans after the obstacle appears use early rejection (experiments/common/early_reject.py,
            config key `er`): particles whose x0-hat hits the obstacle at denoising step er.check_step are dropped,
            chunks of er.chunk particles are drawn until a finished plan is clear or the NFE budget (best-of-N) is
-           used. No map, no A*. Exploratory (local branch ext/early-reject, 2026-11-28).
+           used. No map, no A*. Exploratory (local branch alec/ext/early-reject, 2026-11-28).
   ours   : B2, and when all N samples hit: A* around the blocked cell, then one short plan per waypoint.
            With gap_route, a partial obstacle that no route avoids is passed through its gap on waypoint legs.
            With lag_trigger, a ball that falls more than lag_trigger behind its plan to the goal (at a check

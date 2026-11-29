@@ -1,6 +1,6 @@
 # mac_check: Ken's blocked-corridor code on macOS (MuJoCo 3 shim), compared with the Lima VM
 
-Added 2026-11-28 on the local branch `ext/mac-runner`. Same `scenarios.json` and `plans0.npz` as `results/main`.
+Added 2026-11-28 on the local branch `alec/ext/mac-runner`. Same `scenarios.json` and `plans0.npz` as `results/main`.
 
 - Runtime: Apple M3 Pro, CPU, torch 2.5.1, mujoco 3.2.6, through `experiments/common/mj3` (no mujoco-py, d4rl or gym;
   `bash experiments/common/setup/run_mac.sh python experiments/blocked/run_blocked.py --config experiments/blocked/configs/mac_check.json --method B0`).

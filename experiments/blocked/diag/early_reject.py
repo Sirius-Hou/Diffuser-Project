@@ -1,5 +1,5 @@
 """
-Early rejection in best-of-N (exploratory, added 2026-11-28 on the local branch ext/early-reject; not pre-registered).
+Early rejection in best-of-N (exploratory, added 2026-11-28 on the local branch alec/ext/early-reject; not pre-registered).
 
 Motivation (corridor F3, experiment_progress/實驗進度_2026-11-28.md 0.0e): the frozen Diffuser fixes which corridor a
 plan takes within the first ~30 of its 256 denoising steps. If the model's clean-trajectory estimate x0-hat already

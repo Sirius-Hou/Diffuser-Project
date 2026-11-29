@@ -1,6 +1,6 @@
 # Pre-registration: budget law across horizons, and a confirmatory test of early rejection
 
-Written 2026-11-28 on the local branch `report/ieee`, after computing the training-data statistics below and
+Written 2026-11-28 on the local branch `alec/report/ieee`, after computing the training-data statistics below and
 **before** any model sample of either experiment. Committed before running. Anything not listed here is
 reported as exploratory.
 
