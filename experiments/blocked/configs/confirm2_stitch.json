@@ -1,0 +1,58 @@
+{
+  "name": "blocked_confirm2_stitch",
+  "description": "Closed-loop test of window-stitched fallback (PREREGISTRATION_ext.md section E): method b2_stitch on the stored confirm2 scenarios (scenarios.json, plans0.npz and the B2 / b2_er runs unchanged), Apple GPU. Identical to confirm2.json except this description, the name and the stitch key. Local branch alec/ext/map-free, 2026-11-29.",
+  "env": "maze2d-large-v1",
+  "diffusion_loadpath": "diffusion/H384_T256",
+  "diffusion_epoch": "latest",
+  "device": "mps",
+  "torch_threads": 2,
+  "success_radius": 0.5,
+  "scenarios": {
+    "seed_start": 7000,
+    "max_seeds": 900,
+    "n_full": 120,
+    "n_partial": 0,
+    "t_appear": [
+      60,
+      100,
+      140
+    ],
+    "min_ahead_cells": 2,
+    "partial_frac": 0.5,
+    "random_goal": true,
+    "min_goal_cells": 8
+  },
+  "n_samples": 16,
+  "k": 10,
+  "k_fixed": 100,
+  "max_triggers": 10,
+  "check_margin": 0.05,
+  "replan_horizon": "remaining",
+  "budget_slack_steps": 40,
+  "steps_per_cell": 32,
+  "min_horizon": 32,
+  "max_leg_cells": 4,
+  "waypoint_radius": 0.5,
+  "leg_grace_steps": 20,
+  "replan_seed_offset": 500000,
+  "oracle_kp": 5.0,
+  "oracle_vmax": 3.0,
+  "oracle_kv": 1.0,
+  "waypoint_mode": "corners",
+  "n_samples_leg": 8,
+  "leg_start_at_rest": true,
+  "save_png": true,
+  "out": "experiments/blocked/results/confirm2",
+  "er": {
+    "check_step": 32,
+    "chunk": 16
+  },
+  "stitch": {
+    "length": 576,
+    "stride": 192,
+    "boundary": "x0",
+    "n": 16,
+    "max_wall_points": 5,
+    "max_jump": 0.5
+  }
+}

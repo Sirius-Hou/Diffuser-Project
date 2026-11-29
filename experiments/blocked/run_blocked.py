@@ -14,6 +14,13 @@ The obstacle becomes known at t_appear; touching it ends the episode as a failur
            config key `er`): particles whose x0-hat hits the obstacle at denoising step er.check_step are dropped,
            chunks of er.chunk particles are drawn until a finished plan is clear or the NFE budget (best-of-N) is
            used. No map, no A*. Exploratory (local branch alec/ext/early-reject, 2026-11-28).
+  b2_stitch : b2_er, and when the plan b2_er adopts on a replan is not valid (it hits the obstacle, or it is torn:
+           more than stitch.max_wall_points points inside walls or a step longer than stitch.max_jump), and the
+           episode has stitch.length steps left (max_episode_steps - t - budget_slack_steps): stitch.n window-stitched
+           plans of stitch.length steps (experiments/common/stitch.py) are drawn and the first valid one is adopted;
+           if none is valid, b2_er's plan is kept. The random state is restored after the stitched draw, so an
+           episode whose stitched draws are never adopted repeats b2_er's. No map, no A*. Exploratory
+           (PREREGISTRATION_ext.md section E, local branch alec/ext/map-free, 2026-11-29).
   ours   : B2, and when all N samples hit: A* around the blocked cell, then one short plan per waypoint.
            With gap_route, a partial obstacle that no route avoids is passed through its gap on waypoint legs.
            With lag_trigger, a ball that falls more than lag_trigger behind its plan to the goal (at a check
@@ -39,6 +46,7 @@ import sys
 import time
 
 import numpy as np
+import torch
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, REPO)
@@ -47,10 +55,11 @@ from experiments.common import guidance as gd  # noqa: E402
 from experiments.common import maze_graph as mg  # noqa: E402
 from experiments.common import maze_utils as mu  # noqa: E402
 from experiments.common import obstacles as ob  # noqa: E402
+from experiments.common.stitch import stitch_sample  # noqa: E402
 from experiments.common.planner import FrozenDiffuserPlanner, load_env, set_all_seeds, waypoint_action  # noqa: E402
 from experiments.b0_baseline.run_b0 import git_commit  # noqa: E402
 
-METHODS = ('B0', 'B1', 'B2', 'b2_guided', 'b2_er', 'ours', 'astar_line', 'oracle')
+METHODS = ('B0', 'B1', 'B2', 'b2_guided', 'b2_er', 'b2_stitch', 'ours', 'astar_line', 'oracle')
 
 
 class PlanningLoop:
@@ -72,6 +81,7 @@ class PlanningLoop:
         self.planning_time = 0.0
         self.n_calls = self.n_samples = self.n_triggers = self.n_astar = self.n_lag = 0
         self.nfe = self.er_rejected = 0                # network evaluations spent on replans; b2_er rejections
+        self.n_stitch = self.n_stitch_adopted = 0      # b2_stitch: stitched draws, and how many gave the plan
 
     def log(self, t, event, **info):
         self.events.append(dict(t=int(t), event=event, **info))
@@ -107,7 +117,7 @@ class PlanningLoop:
                                            g.get('variant', 'x0'), horizon=horizon)
             dt = time.perf_counter() - t_start
             self.nfe += n * self.planner.n_diffusion_steps
-        elif self.method == 'b2_er' and use_obstacle:
+        elif self.method in ('b2_er', 'b2_stitch') and use_obstacle:
             e = self.cfg['er']
             plans, _, info = er.er_sample(self.planner, state, goal_xy, self.obstacle, self.cfg['check_margin'],
                                           horizon=horizon, check_step=e['check_step'], chunk=e.get('chunk', n),
@@ -240,7 +250,47 @@ class PlanningLoop:
         n = self.cfg['n_samples'] if use_obstacle else 1
         n_clear, _ = self.sample(t, state, self.target, n, self.goal_horizon(t), use_obstacle)
         self.log(t, 'replan', horizon=len(self.seq), n=n, n_clear=n_clear)
+        if self.method == 'b2_stitch' and use_obstacle and not self.valid_plan(self.seq):
+            self.stitch_fallback(t, state)
         return n_clear
+
+    # ---- b2_stitch: window-stitched fallback ---------------------------------------------------
+
+    def valid_plan(self, plan):
+        """Clear of the obstacle and intact (the offline score of diag/budget_sampling.py)."""
+        s, xy = self.cfg['stitch'], plan[:, :2]
+        if ob.first_collision(xy, self.obstacle, self.cfg['check_margin']) is not None:
+            return False
+        return (mu.count_points_in_wall(self.maze, xy) <= s['max_wall_points'] and
+                float(np.linalg.norm(np.diff(xy, axis=0), axis=1).max()) < s['max_jump'])
+
+    def stitch_fallback(self, t, state):
+        s = self.cfg['stitch']
+        L = int(s['length'])
+        left = self.env.max_episode_steps - t - self.cfg['budget_slack_steps']
+        if left < L:
+            self.log(t, 'stitch_skipped', left=int(left))
+            return
+        rng = torch.get_rng_state(), (torch.mps.get_rng_state() if str(self.planner.device).startswith('mps') else None)
+        t_start = time.perf_counter()
+        plans, _, info = stitch_sample(self.planner, state, self.target, s['n'], L, s['stride'], s['boundary'])
+        dt = time.perf_counter() - t_start
+        torch.set_rng_state(rng[0])
+        if rng[1] is not None:
+            torch.mps.set_rng_state(rng[1])
+        self.planning_time += dt
+        self.n_calls += 1
+        self.n_samples += s['n']
+        self.nfe += s['n'] * info['nfe_per_sample']
+        self.n_stitch += 1
+        ok = [i for i, p in enumerate(plans) if self.valid_plan(p)]
+        n_clear = sum(ob.first_collision(p[:, :2], self.obstacle, self.cfg['check_margin']) is None for p in plans)
+        self.log(t, 'stitch', n=s['n'], length=L, n_clear=int(n_clear), n_valid=len(ok), time_s=float(dt),
+                 adopted=bool(ok))
+        if ok:
+            self.seq, self.t0, self.prog = plans[ok[0]], t, 0
+            self.plans.append((t, plans[ok[0]]))
+            self.n_stitch_adopted += 1
 
     def before_step(self, t, state):
         cfg, method = self.cfg, self.method
@@ -420,6 +470,7 @@ def run_episode(sc, plan0, method, env, planner, cfg):
         n_samples=loop.n_samples + (0 if method == 'oracle' else 1),
         n_replans=len(replans), n_triggers=loop.n_triggers, n_astar_calls=loop.n_astar, n_lag_replans=loop.n_lag,
         nfe=int(loop.nfe + (0 if method == 'oracle' else planner.n_diffusion_steps)), er_rejected=loop.er_rejected,
+        stitch_draws=loop.n_stitch, stitch_adopted=loop.n_stitch_adopted,
         first_replan_n_clear=first['n_clear'] if first else None,
         used_astar=bool(loop.n_astar) and loop.reroutes,
         n_no_detour=sum(e['event'] == 'no_detour' for e in loop.events),

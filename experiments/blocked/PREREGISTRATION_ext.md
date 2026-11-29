@@ -149,3 +149,49 @@ as long, after commitment); `xt0_all_g30` (every step). Valid = intact and clear
 
 C1 and C2 pass → the timing account of the guidance failure is supported and speciation-window guidance is a
 map-free improvement within the budget. C3 is expected to pass whatever C1 and C2 do.
+
+## E. Window-stitched fallback in the closed loop (2026-11-29)
+
+Written on the local branch `alec/ext/map-free` after section D's offline test and a 3-episode smoke test, and
+**before** any episode of the test below. Committed before running the test. Code: method `b2_stitch` in
+`run_blocked.py`, `experiments/common/stitch.py`; configs `configs/confirm_stitch.json`, `configs/confirm2_stitch.json`
+(identical to `confirm.json` / `confirm2.json` except name, description and the `stitch` key).
+
+**Question.** Section D showed that stitched plans of 576 steps contain valid detours past the budget offline
+(56/1152 valid, 13/18 scenarios). Does this rescue closed-loop episodes beyond the budget, where b2_er (section B)
+succeeded in 3/41 and B2 in 5/41?
+
+**Method `b2_stitch`** (settings fixed from section D before the smoke test, not changed after it): b2_er, and when the
+plan b2_er adopts on a replan is not *valid* (it hits the obstacle with the check margin 0.05, or it has > 5 points in
+walls, or a step ≥ 0.5: the offline score of section D) and the episode still has ≥ 576 steps left
+(800 − t − budget_slack_steps 40, so t ≤ 184), 16 stitched plans of 576 steps (2 windows of 384 at stride 192, end
+mode `x0`, from the current state to the goal) are drawn and the first valid one is adopted; if none is valid,
+b2_er's plan is kept. The torch random state (CPU and MPS) is restored after each stitched draw, so an episode whose
+stitched draws are never adopted repeats b2_er's episode exactly. A stitched draw costs 16 × 2 × 256 = 8192 network
+evaluations (2× a best-of-16 replan) and is counted in the episode's NFE and planning time.
+
+**Smoke test (done, within-budget seeds, not in the population below).** Seeds 6004 and 6016 (no draw adopted):
+success, steps and NFE equal to the stored b2_er episodes. Seed 6010: b2_er's plan at t = 140 hit the obstacle,
+1 of 16 stitched plans was valid and adopted, success at step 692 (b2_er: stuck on a wall). A draw of 16 took 8 s
+on the Apple GPU. Output in `results/diag/stitch/closed_loop_smoke`.
+
+**Population.** The 41 beyond-budget scenarios of section B (route left ≥ 16 cells at t_appear, from the B2 rollout,
+BFS around the blocked cell; seed 7043 has no route left): confirm 6011 6018 6021 6022 6023 6030 6041 6043 6044 6056
+6062 6063 6069 6070 6076 6085 6088 6102 6114 6118 6119 6122 6123 6124 6125; confirm2 7000 7011 7018 7035 7038 7057
+7067 7073 7081 7089 7091 7099 7104 7106 7109 7113. Route left 16-22 cells (15 at 16, 8 at 17, 8 at 18, 5 at 19,
+1 at 20, 2 at 21, 2 at 22). Baselines: the stored b2_er and B2 episodes on the same scenarios (same t = 0 plans, same
+replan seeds, Apple GPU).
+
+**Checks.**
+- E1 (primary, *the fallback rescues episodes past the budget*): b2_stitch succeeds in more of the 41 than b2_er,
+  with an exact two-sided McNemar p < 0.05 on the discordant pairs.
+- E2 (secondary): fewer obstacle collisions than b2_er in the 41.
+- Descriptive: episodes with a stitched draw and with an adopted stitched plan, success given adoption, failure
+  reasons, NFE and planning time, by route left (16-17, 18-19, ≥ 20); the comparison with B2.
+
+A pass of E1 says that the hard limit is lifted map-free in the closed loop as well, at the cost of the extra draws.
+A fail with stitched plans adopted but not followed (stuck on walls, collisions after adoption) would put the limit
+in tracking long stitched plans; a fail with few adoptions would put it in the per-draw valid rate.
+
+**Not part of this test.** The 198 within-budget scenarios may be run afterwards as a no-harm check (E3: b2_stitch
+succeeds in at least as many of them as b2_er, discordant pairs reported). Its result does not change E1 or E2.
