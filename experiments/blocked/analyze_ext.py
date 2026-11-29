@@ -81,31 +81,40 @@ def confirm():
     from experiments.common import maze_utils as mu
     from experiments.common.mj3.maze_env import LARGE_MAZE, parse_maze
     maze = parse_maze(LARGE_MAZE)
-    run = os.path.join(RES, 'confirm')
-    b2, er = ({}, {})
-    for d, m in ((b2, 'B2'), (er, 'b2_er')):
-        for f in glob.glob(os.path.join(run, m, 'episodes', 'seed*.json')):
-            r = json.load(open(f))
-            d[r['seed']] = r
+    run = os.path.join(RES, 'confirm')                 # outputs go here (pooled over both batches)
+    batches = ('confirm', 'confirm2')                  # PREREGISTRATION_ext.md, Amendment 1
+    b2, er, src = {}, {}, {}
+    for batch in batches:
+        for d, m in ((b2, 'B2'), (er, 'b2_er')):
+            for f in glob.glob(os.path.join(RES, batch, m, 'episodes', 'seed*.json')):
+                r = json.load(open(f))
+                d[r['seed']] = r
+                src[r['seed']] = batch
     seeds = sorted(set(b2) & set(er))
     excluded = [s for s in seeds if b2[s]['excluded_reason'] or er[s]['excluded_reason']]
     seeds = [s for s in seeds if s not in excluded]
     left = {}
     for s in seeds:
-        xy = np.load(os.path.join(run, 'B2', 'episodes', f'seed{s:04d}.npz'))['rollout_xy']
+        xy = np.load(os.path.join(RES, src[s], 'B2', 'episodes', f'seed{s:04d}.npz'))['rollout_xy']
         t = b2[s]['t_appear']
         cell = mu.xy_to_cell(xy[min(t, len(xy) - 1)])
         goal = tuple(int(v) for v in b2[s]['goal_cell'].split(','))
         blocked = tuple(int(v) for v in b2[s]['blocked_cell'].split(','))
         path = mu.bfs_path(maze, cell, goal, [blocked])
         left[s] = None if path is None else len(path) - 1
-    lines = ['# Confirmatory test of early rejection (PREREGISTRATION_ext.md section B)', '',
-             f'Paired scenarios: {len(seeds)} (excluded: {len(excluded)} {excluded}; no route left: '
-             f'{[s for s in seeds if left[s] is None]}).', '']
+    lines = ['# Confirmatory test of early rejection (PREREGISTRATION_ext.md section B, Amendment 1)', '',
+             f'Paired scenarios: {len(seeds)} ' + ', '.join(f'{b} {sum(src[s] == b for s in seeds)}' for b in batches) +
+             f' (excluded: {len(excluded)} {excluded}; no route left: {[s for s in seeds if left[s] is None]}).',
+             'Primary test: within budget, pooled over both batches.', '']
     res = dict(n=len(seeds), excluded=excluded, groups={})
-    for name, cond in (('within budget (route left <= 15)', lambda v: v is not None and v <= 15),
-                       ('beyond budget (route left >= 16)', lambda v: v is not None and v >= 16)):
-        ss = [s for s in seeds if cond(left[s])]
+    cases = []
+    for scope in ('pooled',) + batches:
+        for name, cond in (('within budget (route left <= 15)', lambda v: v is not None and v <= 15),
+                           ('beyond budget (route left >= 16)', lambda v: v is not None and v >= 16)):
+            cases.append((scope, name, cond))
+    for scope, name, cond in cases:
+        ss = [s for s in seeds if cond(left[s]) and (scope == 'pooled' or src[s] == scope)]
+        name = f'{scope}, {name}'
         ke, kb = sum(er[s]['success'] for s in ss), sum(b2[s]['success'] for s in ss)
         oe = [s for s in ss if er[s]['success'] and not b2[s]['success']]
         ob = [s for s in ss if b2[s]['success'] and not er[s]['success']]

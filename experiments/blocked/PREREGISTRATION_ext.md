@@ -58,3 +58,21 @@ Prediction: B2-ER succeeds more often.
 difference). NFE per episode, obstacle collisions, failure reasons, in both groups.
 
 **Analysis code.** `analyze_ext.py confirm`, written before the run.
+
+## Amendment 1 (2026-11-28, before any analysis of section B)
+
+Written while the first confirm batch was still running and **before any of its outcomes were analysed or
+inspected** (only episode counts were checked). Reason: 120 scenarios leave about 85 within budget, which is
+likely too few to detect an effect of the size seen in the exploratory run.
+
+- **Second batch.** `configs/confirm2.json`: same generator and settings as `confirm.json`, seeds from 7000
+  (no overlap with any earlier set), 120 scenarios; B2 and b2_er on the Apple GPU, settings unchanged.
+- **Primary test (replaces the one above).** Within budget, pooled over both batches (about 240 scenarios):
+  B2-ER vs. B2, two-sided exact McNemar, α = 0.05. Each batch is also reported on its own (descriptive).
+- Everything else in section B is unchanged.
+
+## Exploratory follow-up to section A (labelled exploratory; does not change the checks above)
+
+After the section-A checks were judged, a higher-precision resampling near the break points: U-Maze all
+distances with 256 samples per pair, Large distances 14-19 with 128 samples per pair, other seeds
+(`budget_law.py --mode sample --tag hi`). Reported separately as exploratory.
