@@ -1,7 +1,8 @@
 """
 LaTeX number macros for the extension results (report/figures/numbers.tex), shared by the English and
 Chinese reports. Run make_tables.py first (it writes tables.json); the early-rejection offline numbers come
-from experiments/blocked/results/diag/early_reject/summary_mps_n256.json.
+from experiments/blocked/results/diag/early_reject/summary_mps_n256.json; window stitching from
+experiments/blocked/results/diag/stitch (offline, section D) and results/confirm/stitch.json (closed loop, E, F).
 
     python3 report/scripts/make_tables.py && python3 report/scripts/make_numbers.py
 """
@@ -16,6 +17,69 @@ J = '32'
 
 def p(x):
     return '<0.001' if x < 0.001 else f'{x:.3g}'
+
+
+def pe(x):
+    """p-value for math mode, scientific below 0.001."""
+    if x >= 0.001:
+        return f'{x:.2g}'
+    mant, ex = f'{x:.0e}'.split('e')
+    return f'{mant}\\times10^{{{int(ex)}}}'
+
+
+def stitching(m):
+    """Window stitching: offline test (PREREGISTRATION_ext.md D) and closed-loop tests (E, F)."""
+    import glob
+    from math import comb
+    d = os.path.join(REPO, 'experiments/blocked/results/diag/stitch')
+    if not os.path.exists(os.path.join(d, 'summary.json')):
+        return
+    T0 = json.load(open(os.path.join(d, 'summary.json')))['test_x0']
+    for arm, name in (('plain384', 'Plain'), ('plain768', 'One'), ('stitch576', 'Six'), ('stitch768', 'Seven')):
+        g = [T0[k][arm] for k in ('L-small', 'L-large')]
+        m[f'STo{name}'] = f"{sum(x['valid'] for x in g)}/{sum(x['n'] for x in g)}"
+        m[f'STo{name}Scen'] = f"{sum(x['with_valid'] for x in g)}/{sum(x['scen'] for x in g)}"
+        arcs = [f"{T0[k][arm]['arc']:.1f}" for k in ('L-small', 'L-large')]       # median plan length per group
+        m[f'STo{name}Arc'] = '--'.join(sorted(set(arcs), key=float))
+        for k, gname in (('S-small', 'SS'), ('S-large', 'SL')):
+            m[f'STo{name}{gname}'] = f"{100 * T0[k][arm]['valid'] / T0[k][arm]['n']:.0f}"
+    valid = {}
+    for f in glob.glob(os.path.join(d, 'test_x0', '*', '*.json')):
+        r = json.load(open(f))
+        if r['group'].startswith('L'):
+            valid[(r['arm'], r['id'])] = sum(x['valid'] for x in r['samples'])
+    ids = sorted({i for _, i in valid})
+    b = sum(valid[('stitch768', i)] > valid[('plain768', i)] for i in ids)
+    c = sum(valid[('stitch768', i)] < valid[('plain768', i)] for i in ids)
+    m['SToBetter'], m['SToWorse'] = str(b), str(c)
+    m['SToSignP'] = pe(min(1.0, 2 * sum(comb(b + c, k) for k in range(min(b, c) + 1)) / 2 ** (b + c)))
+    f = os.path.join(REPO, 'experiments/blocked/results/confirm/stitch.json')
+    if not os.path.exists(f):
+        return
+    G = json.load(open(f))['groups']
+    out, inn = G['beyond budget (route left >= 16), E1/E2'], G['within budget (route left <= 15), E3']
+    for key, name in (('b2_stitch', 'St'), ('b2_stitch_nowall', 'Nw'), ('b2_er', 'ER'), ('B2', 'BT')):
+        m[f'STc{name}'] = f"{out[key]['success']}/{out['n']}"
+        m[f'STc{name}Pct'] = f"{100 * out[key]['success'] / out['n']:.0f}"
+        m[f'STc{name}Hit'] = str(out[key]['hit'])
+        m[f'STc{name}Nfe'] = f"{out[key]['nfe'] / 1000:.1f}"
+    for key, name in (('b2_stitch_vs_b2_er', 'St'), ('b2_stitch_nowall_vs_b2_er', 'Nw'), ('b2_stitch_nowall_vs_b2_stitch', 'NwSt')):
+        m[f'STc{name}OA'], m[f'STc{name}OB'] = str(len(out[key]['only_a'])), str(len(out[key]['only_b']))
+        m[f'STc{name}P'] = pe(out[key]['p'])
+    m['STcN'] = str(out['n'])
+    m['STcDraws'], m['STcDrawsValid'] = str(out['draws']), str(out['draws_with_valid'])
+    m['STcAdopted'], m['STcAdoptedOK'] = str(out['adopted']), str(out['success_given_adopted'])
+    m['STcAdoptHit'] = str(out['adopted_fail']['obstacle_collision'])
+    m['STcAdoptTime'] = str(out['adopted_fail']['timeout_still_moving'])
+    m['STcRescued'] = str(len(out['b2_stitch_vs_b2_er']['only_a']))
+    m['STcErFail'] = str(out['n'] - out['b2_er']['success'])
+    m['STiN'] = str(inn['n'])
+    m['STiSt'], m['STiER'] = f"{inn['b2_stitch']['success']}/{inn['n']}", f"{inn['b2_er']['success']}/{inn['n']}"
+    m['STiOA'], m['STiOB'] = str(len(inn['b2_stitch_vs_b2_er']['only_a'])), str(len(inn['b2_stitch_vs_b2_er']['only_b']))
+    m['STiP'] = pe(inn['b2_stitch_vs_b2_er']['p'])
+    m['STiStuckSt'] = str(inn['b2_stitch']['fail']['stuck_on_wall'])
+    m['STiStuckER'] = str(inn['b2_er']['fail']['stuck_on_wall'])
+    m['STiNfeSt'], m['STiNfeER'] = f"{inn['b2_stitch']['nfe'] / 1000:.1f}", f"{inn['b2_er']['nfe'] / 1000:.1f}"
 
 
 def main():
@@ -86,6 +150,7 @@ def main():
             m[name + 'PctER'], m[name + 'PctBT'] = f"{100 * g['er'] / g['n']:.0f}", f"{100 * g['b2'] / g['n']:.0f}"
             m[name + 'HitER'], m[name + 'HitBT'] = str(g['hit_er']), str(g['hit_b2'])
             m[name + 'NfeCut'] = f"{(1 - g['nfe_er'] / g['nfe_b2']) * 100:.0f}"
+    stitching(m)
     out = os.path.join(REPO, 'report/figures/numbers.tex')
     with open(out, 'w') as f:
         f.write('% generated by report/scripts/make_numbers.py; do not edit\n')

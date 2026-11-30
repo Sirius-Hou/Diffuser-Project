@@ -18,16 +18,12 @@
 \graphicspath{{../figures/}{../../experiments/blocked/figures/}}
 \input{../figures/numbers.tex}
 \input{results_text.tex}
-\newcommand{\LagResults}{在 ours（轉角）加上落後觸發，消除了表~\ref{tab:main} 中的混淆，但改變很小：較長繞路
-\OLagLong{}、其餘 \OLagSame{}，只救回一個球卡在牆後的情境（不一致 \LagVsOursA{} 對 \LagVsOursB{}）。觸發條件和轉角 waypoint
-都相同時，直線分段仍然較好（不一致 \LineVsLagA{} 對 \LineVsLagB{}，$p=\LineVsLagP$）；Diffuser 分段剩下的 3 個失敗全是超時，
-因為它到達得較慢（中位數 \OLagSteps{} 對 475 步），規劃時間也約是三倍（虛擬機上 75 對 23 秒）。}
+\newcommand{\LagResults}{在 ours（轉角）加上落後觸發，消除了表~\ref{tab:main} 中的混淆，但改變很小（\OLagLong{}、
+\OLagSame；不一致 \LagVsOursA{} 對 \LagVsOursB）。觸發條件和轉角都相同時，直線分段仍然較好（\LineVsLagA{} 對 \LineVsLagB，
+$p=\LineVsLagP$）：Diffuser 分段剩下的 3 個失敗全是超時，因為它到達得較慢（中位數 \OLagSteps{} 對 475 步），規劃時間約是三倍。}
 \newcommand{\ERclosed}{在 29 個主要情境的閉環中（探索性，Apple GPU，並在同一張 GPU 上重跑 B2 作為成對對照），B2-ER
-成功 \ERcER{}，B2 成功 \ERcBT{}（不一致 \ERcOnlyER{} 對 \ERcOnlyBT{}，$p=\ERcP$）；撞到障礙物 \ERcHitER{} 對 \ERcHitBT{}
-次，網路評估少 \ERcNfeCut\%。事後分析中，效益出現在理論預測的地方：剩下不超過 15 格時 B2-ER 解出 \ERcInER/\ERcInN{}、
-B2 解出 \ERcInBT/\ERcInN{}；16 格以上兩者都是 \ERcOutER/\ERcOutN{}。B2-ER 的 \ERcFails{} 個失敗中有 \ERcStuck{} 個是球卡在
-牆後，屬於追蹤問題。B2 本身會隨抽樣而變（這裡 \ERcBT{}，虛擬機上 \BTvmLong{}）；在這張 GPU 上，小批次讓 B2-ER 的實際時間
-較長（每個 episode \ERcTimeER{} 對 \ERcTimeBT{} 秒）。}
+成功 \ERcER{}，B2 成功 \ERcBT{}（$p=\ERcP$），網路評估少 \ERcNfeCut\%；事後分析中，效益出現在預算內
+（\ERcInER/\ERcInN{} 對 \ERcInBT/\ERcInN），預算外則沒有（各 \ERcOutER/\ERcOutN{}）。}
 \newcommand{\Hcal}{\mathcal{H}}
 \newcommand{\xh}{\hat{x}_0}
 \algrenewcommand\algorithmicindent{0.8em}
@@ -50,13 +46,16 @@ B2 解出 \ERcInBT/\ERcInN{}；16 格以上兩者都是 \ERcOutER/\ERcOutN{}。B
 \begin{abstract}
 Diffuser 這類擴散規劃器一次生成整條軌跡，通常規劃一次就照著走。本文研究：在 D4RL Maze2D-Large 中，一條一格寬的走廊
 在執行途中被堵住時，凍結（權重不動）的預訓練 Diffuser 能做到什麼、做不到什麼，以及它需要哪些外部協助。我們在一個不需訓練、
-由事件觸發的規劃迴圈中一次加入一個元件，並在 50 個依事先登記規則分析的情境上比較，結果顯示關鍵是地圖：讓 A* 選走廊，
+由事件觸發的規劃迴圈中一次加入一個元件，並在 50 個依事先登記規則分析的情境上比較，結果顯示模型缺的是走廊的選擇：讓 A* 選走廊，
 較長繞路的成功率從 34\% 提高到 79--86\%（exact McNemar $p=0.0002$）。兩個機制解釋了模型為什麼不能自己改道。一條計畫
 大約只能覆蓋 $vH$ 格，也就是訓練資料在一個 horizon $H$ 內走的距離；這個\emph{硬限制}在抽樣模型之前就能從資料預測，
 而且\BLabstract。在預算之內，走哪條走廊在去噪的最初幾步就決定了，這是擴散理論所說的 speciation（\emph{軟限制}），也是
 測試時 guidance 和中間 inpainting 換不了走廊的原因。我們從軟限制推出\emph{早期拒絕}：一個不需訓練、不需地圖的取樣器，
 模型早期估計的乾淨軌跡已經撞到障礙物的樣本就提早停掉。它只用 \ERcurveFrac\% 的算力就達到 best-of-16 的成功率，
-並且\ERconfirmAbstract。最後，學出來的分段只有在路線以拓撲方式給出時才有用；給了度量的 waypoint 時，直線一樣好。
+並且\ERconfirmAbstract。硬限制屬於單一計畫，而不是模型本身：把較長的計畫拆成多個訓練長度、互相重疊的視窗一起去噪
+（\emph{視窗拼接}），就能畫出超過預算的繞路；把它當作後備時，預算外的閉環成功率從 \STcERPct\% 提高到 \STcStPct\%
+（事先登記，$p=\STcStP$），完全不知道牆的位置時也有 \STcNwPct\%。最後，學出來的分段只有在路線以拓撲方式給出時才有用；
+給了度量的 waypoint 時，直線一樣好。
 \end{abstract}
 
 \section{引言}
@@ -78,7 +77,8 @@ waypoint 分段），顯示模型缺的是走廊的選擇，而不是重新規�
 模型（$H=128$、256、384）上檢驗。
 （3）\emph{走廊的 speciation。}在預算內，走廊在去噪早期就決定，這是對稱破缺~\cite{raya2023spontaneous} 或
 speciation~\cite{biroli2024dynamical} 在規劃中的對應；它解釋了 guidance 和中間 inpainting 為什麼不能改道。
-（4）\emph{早期拒絕}：從（3）推出的取樣器，附上何時划算的條件（命題~\ref{prop:er}），並有離線量測與事先登記的閉環檢驗。
+（4）\emph{從兩個限制推出兩個不需地圖的取樣器}：從（3）推出早期拒絕，附上何時划算的條件（命題~\ref{prop:er}）；從（2）
+推出視窗拼接，解除硬限制；兩者都有離線量測與事先登記的閉環檢驗。
 （5）\emph{學出來的分段何時有用}：路線資訊是拓撲的時候，Diffuser 能補上走廊幾何；是度量的時候，直線一樣好。
 
 \section{相關研究}
@@ -97,7 +97,8 @@ A*~\cite{hart1968formal}，但驅動的是視覺語言導航策略，不是軌�
 對稱破缺~\cite{raya2023spontaneous} 或 speciation~\cite{biroli2024dynamical} 的轉變，之後樣本就固定在某一個 mode。序列蒙地卡羅
 取樣器~\cite{wu2023practical} 和以驗證器在雜訊上搜尋~\cite{ma2025inference} 都在取樣時多花算力；SDEdit~\cite{meng2022sdedit}
 從一個加了雜訊的草圖開始去噪。我們在軌跡規劃器裡量出 speciation 發生的步數，並用它做最精簡的搜尋：一個早期驗證器，丟掉已經
-固定在被堵走廊上的粒子。
+固定在被堵走廊上的粒子。MultiDiffusion~\cite{bartal2023multidiffusion} 把重疊的去噪視窗融合起來，生成比訓練尺寸更大的圖片；
+我們用同樣的融合畫出比訓練 horizon 更長的計畫。
 
 \section{問題與分析框架}
 \textbf{設定。}迷宮是由自由格子 $V$ 組成的四連通網格。代理是一個質點，狀態 $s=(x,y,\dot x,\dot y)$，輸入為力，
@@ -132,7 +133,7 @@ P(\text{best-of-}N\text{ 找到可用計畫}) = 1-(1-q)^N. \label{eq:bon}
 L^*(s,g;o) > \ell_{\max} \;\Rightarrow\; \text{對任何 } N,\ q \approx 0, \label{eq:budget}
 \end{equation}
 其中 $\ell_{\max}$ 略高於 $vH$（Large 約 16 格）。任何只保留一條 $H$ 步計畫的方法（重新抽樣、成本 guidance、中間 inpainting）
-都會受這個限制。式~\eqref{eq:law} 只用資料就能預測一個預訓練模型的限制；第~\ref{sec:law} 節在三個模型上檢驗。
+都會受這個限制；它限制的是一個視窗，而不是網路本身，第~\ref{sec:stitch} 節就利用這一點。式~\eqref{eq:law} 只用資料就能預測一個預訓練模型的限制；第~\ref{sec:law} 節在三個模型上檢驗。
 
 \textbf{軟限制：走廊的 speciation。}當 $L^*\le\ell_{\max}$ 時，$q$ 大於 0，但因情境而異。擴散理論描述反向過程早期的一個
 轉變，之後樣本就固定在資料分佈的某一個 mode~\cite{raya2023spontaneous,biroli2024dynamical}；在規劃器中，mode 就是走廊類別。
@@ -168,7 +169,7 @@ $L\le 4$ 格 $\ll\ell_{\max}$；放轉角 waypoint 時，每段的最短路就�
 \textbf{迴圈（演算法~\ref{alg:loop}）。}障礙物出現後，每 $k=10$ 步檢查一次：剩下的計畫是否進入 $o$ 的球半徑加 0.05 的範圍內
 （不檢查牆）。只有會撞時，才從目前狀態抽 $N=16$ 條計畫，採用第一條避開 $o$ 的（\emph{best-of-$N$}）；到這裡就是對照組 B2。
 如果全部都撞，就交給 A* 改道。每一段由凍結的 Diffuser 規劃，起點（靜止）和 waypoint 用 inpainting 固定，horizon 為每格
-32 步（最少 32；U-Net 是全卷積的，雖然只在 $H=384$ 訓練過）；從 8 條樣本中採用避開 $o$、偏離路線的格子較少、穿牆點較少的一條；
+32 步（最少 32；U-Net 是全卷積的）；從 8 條樣本中採用避開 $o$、偏離路線的格子較少、穿牆點較少的一條；
 某段的計畫用完或預測會撞時，重新規劃這一段。\emph{路口}模式使用有三個以上開口鄰居的格子（事先登記的方法）；\emph{轉角}模式
 再加上每個轉彎，並把超過 4 格的段切開。可選的\emph{落後觸發}在球落後計畫超過 $\delta=1$ 格時，把控制交給 A* 分段。
 
@@ -201,6 +202,12 @@ $c=(1-r)+r(j_c{+}1)/T$。每單位算力下，早期拒絕得到的可用計畫�
 $r$ 和 $\rho$ 都可以從決定步的量測得到，所以部署前就能檢查這個條件。超出預算時 $q=0$，任何取樣器都沒用，但此時 $r\approx 1$，
 所以只要 $c\approx (j_c{+}1)/T$ 的成本就能判斷沒有繞路。
 
+\textbf{視窗拼接。}一條 $L=H+(W{-}1)S$ 步的計畫當作一整條序列去噪：每個反向步，不改動的 U-Net 在 $W$ 個重疊、長度為
+訓練長度 $H$ 的視窗上（間隔 $S=H/2$）各自預測 $\xh$，重疊處取平均，和 MultiDiffusion~\cite{bartal2023multidiffusion} 相同，
+再對整條序列做函式庫原本的 posterior step，起點和終點照樣 inpainting。視窗內側的端點在訓練時是乾淨的，所以設成上一步平均出來的
+$\xh$。一條樣本花 $WT$ 次 NFE；$W=1$ 時就是函式庫原本的取樣器。\emph{B2-stitch} 是在 B2-ER 上加一個後備：B2-ER 採用的計畫
+不可用、且還剩至少 576 步時，抽 16 條 $L=576$（$W=2$）的拼接計畫，採用第一條可用的。
+
 \textbf{對照組。}B0 從不重新規劃。B1 每 100 步用 best-of-$N$ 重新規劃。B2 使用撞前預測觸發加 best-of-$N$，但沒有地圖。
 A*-line 是我們的迴圈，但每段改成經過路線轉角的等速直線，不用 Diffuser。Oracle 在已知地圖上跑 A*，加上限速的 PD 控制器；
 它擁有和我們的迴圈相同的資訊，只當作參考。
@@ -219,16 +226,15 @@ ours（路口），用雙尾 exact McNemar 檢定、$\alpha=0.05$，並報告 Wi
 從種子 6000 開始產生 120 個新的完全堵塞情境，比較 B2 與 B2-ER；主要檢定在預算內（$t_a$ 時剩下的路 $\le 15$ 格），用雙尾
 exact McNemar。
 
-主要實驗在 8 核心 CPU 虛擬機上執行。延伸實驗在 Apple M3 Pro 上，以環境的 MuJoCo~3 移植版執行。其 CPU 的結果和虛擬機一致
-（B0：50/50 的結果和步數都相同；落後觸發從未觸發的 36 個 episode 中，ours＋落後觸發和 ours 全部相同，步數差不超過 1）；
-其 GPU 抽到的亂數不同，所以 GPU 上的實驗都自帶成對對照。指標為成功率、障礙物碰撞、撞牆、步數、重新規劃次數、NFE 與規劃時間。
+主要實驗在 8 核心 CPU 虛擬機上執行，延伸實驗在 Apple M3 Pro 上以環境的 MuJoCo~3 移植版執行；其 CPU 的結果和虛擬機一致
+（B0：50/50 的結果和步數都相同），GPU 抽到的亂數不同，所以 GPU 上的實驗都自帶成對對照。指標為成功率、障礙物碰撞、撞牆、步數、重新規劃次數、NFE 與規劃時間。
 
 \section{結果}
 \subsection{規劃器需要什麼：元件階梯}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.78\textwidth]{fig_scenario.pdf}
+\includegraphics[width=0.7\textwidth]{fig_scenario.pdf}
 \caption{一個主要實驗的情境（seed 1042）。（a）$t=0$ 的 Diffuser 計畫經過一條在 $t=0.6$\,s 被堵住的走廊。（b）在刪掉被堵
 格子的迷宮圖上跑 A*，得到一條長 12 格的路線；它的路口（黑）或轉角加路口（橘）成為 waypoint，凍結的 Diffuser 逐段走過去。}
 \label{fig:scenario}
@@ -261,14 +267,14 @@ Oracle（A*＋PD） & 29/29 & 88--100 & 17/17 & \LadG & 0 & --\\
 表~\ref{tab:main} 可以當作階梯來讀。重新規劃是必要的（B0$\to$B1：\LadA）。撞前預測觸發並沒有提高較長繞路的成功率
 （B1$\to$B2：\LadB），但有一樣短的替代路線時，它又好（15/17 對 11/17）又便宜（32 對 83 秒）。關鍵是地圖：事先登記的 B2 對
 ours（路口）為 \LadC（$p=0.0002$；34\% 到 79\%），轉角達到 86\% 且沒有任何障礙物碰撞。之後的轉角、落後觸發和直線分段改變
-都很小。B1 在較長繞路上勝過 B2，原因是追蹤：B2 的 19 個失敗中有 6 個是計畫沒撞障礙物、球卻卡在牆的另一側，觸發條件看不到；
-在 30 個新情境中，B2 加上依落後重新規劃後，較長繞路的成功率從 7/23 提高到 11/23（不一致 4 對 0，$p=0.125$）。
+都很小。B1 勝過 B2 的原因是追蹤：B2 的 19 個失敗中有 6 個是計畫沒撞障礙物、球卻卡在牆的另一側，觸發條件看不到（在 30 個新情境中
+加上依落後重新規劃：7/23 提高到 11/23，$p=0.125$）。
 
 \subsection{凍結的 Diffuser 為什麼不能自己改道}\label{sec:limits}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_limits.pdf}
+\includegraphics[width=0.92\textwidth]{fig_limits.pdf}
 \caption{兩個限制與一個解法（Large）。（a）硬限制：堵住後剩下的路 $\le 13$ 或 $\ge 17$ 格、繞路多 2--4 或 $\ge 8$ 格時，
 可用繞路計畫的比例（球靜止；除最後一組外每組 12 個情境）。決定的是剩下的路長，不是多繞的格數。（b）軟限制：在每個反向步，
 走廊（是否經過被堵格）已經定案的樣本比例，24 個預算內情境 $\times$ 64 條樣本。（c）第 32 步早期拒絕對 best-of-$N$：在給定
@@ -276,17 +282,15 @@ ours（路口）為 \LadC（$p=0.0002$；34\% 到 79\%），轉角達到 86\% �
 \label{fig:limits}
 \end{figure*}
 
-\textbf{硬限制。}沒有障礙物時，到 16 格外終點的計畫有 94\% 保持完整，到 17、18 格時只剩 41\% 和 33\%。有障礙物時
-（圖~\ref{fig:limits}a），剩下的路 $\le 13$ 格時，可用的繞路出現在 233/768 條樣本中（多繞 2--4 格），多繞 8--10 格時仍有
+\textbf{硬限制。}有障礙物時（圖~\ref{fig:limits}a），剩下的路 $\le 13$ 格時，可用的繞路出現在 233/768 條樣本中（多繞 2--4 格），多繞 8--10 格時仍有
 140/768；剩下的路 $\ge 17$ 格時，即使只多繞 2--4 格也只有 1/768。訓練資料中有這些路線，但從未完整出現在一個 384 步的片段裡。
 閉環結果一致（事後分析）：B2 在剩下不超過 15 格的 34 個主要情境中成功 24 個，在 16 格以上的 12 個中只成功 1 個
 （Fisher $p<0.001$）。
 
 \textbf{軟限制。}在預算內，模型畫得出繞路：從一條加了雜訊的手繪繞路開始、剩 128 步去噪時，95\% 的樣本維持在繞路上、87\% 可用；
 一般取樣時只有 29\% 避開被堵格。但走廊很早就定了（圖~\ref{fig:limits}b；第 32 步時 82\% 已定案），而且是隨機的：起始雜訊
-相同的樣本，走同一條走廊的比例並不比無關的樣本高（0.70 對 0.70），所以走廊是由最初幾步加入的雜訊決定，就像一次 speciation；
-每個情境避開被堵格的比例，和它在訓練資料中出現的頻率無關（三種定義的 Spearman $\rho=-0.10$、$0.21$、$-0.04$）。24 個情境中
-有 3 個，64 條樣本裡沒有一條避開它。
+相同的樣本，走同一條走廊的比例並不比無關的樣本高（0.70 對 0.70），所以走廊是由最初幾步加入的雜訊決定，就像一次 speciation，
+而且和訓練資料多常經過被堵格無關（Spearman $|\rho|\le 0.21$）。24 個情境中有 3 個，64 條樣本裡沒有一條避開它。
 
 \textbf{三種不需訓練的管道在長繞路時都失敗。}表~\ref{tab:channels} 比較把障礙物資訊交給凍結模型的方式。重新抽樣、成本
 guidance（六種設定，包括原始程式碼的推法、加上牆與平滑成本）、以及在計畫中間 inpainting A* 的 waypoint（四種設定），都只保留
@@ -323,6 +327,42 @@ best-of-16 的成功率（\ERcurvePsixteen）；在相同算力下，得到可�
 提高到 \ERoSLER{}。超出預算時兩者都是 0，正如式~\eqref{eq:budget} 所要求，但 \ERoLSRej--\ERoLLRej\% 的樣本以完整成本的
 \ERoLLCost--\ERoLSCost{} 就被丟掉。檢查步在 24--96 之間效果都成立，在第 8 步時 $\xh$ 還太嘈雜，效果消失。\ERclosed{} \ERconfirm
 
+\subsection{不用地圖解除硬限制}\label{sec:stitch}
+\begin{table}[t]
+\centering
+\caption{超出預算時的視窗拼接。離線：剩下 17--27 格的 18 個情境，每個 64 條；計畫：長度中位數。閉環：確認實驗中超出預算的
+41 個情境（NFE 為每個 episode 的平均，單位千）。}
+\label{tab:stitch}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+離線取樣器 & 可用 & 情境 & 計畫（格）\\
+\midrule
+一條計畫，$H=384$ & \SToPlain & \SToPlainScen & \SToPlainArc\\
+一條計畫，768 步 & \SToOne & \SToOneScen & \SToOneArc\\
+拼接，576（$W=2$） & \SToSix & \SToSixScen & \SToSixArc\\
+拼接，768（$W=3$） & \SToSeven & \SToSevenScen & \SToSevenArc\\
+\midrule
+閉環方法 & 成功 & 撞 & NFE\\
+\midrule
+B2 & \STcBT & \STcBTHit & \STcBTNfe\\
+B2-ER & \STcER & \STcERHit & \STcERNfe\\
+B2-stitch & \STcSt & \STcStHit & \STcStNfe\\
+\quad 不檢查牆 & \STcNw & \STcNwHit & \STcNwNfe\\
+\bottomrule
+\end{tabular}
+\end{table}
+離線（表~\ref{tab:stitch}，事先登記），一條 384 步的計畫在預算外從來不可用，一條 768 步的序列則脫離訓練分佈；拼接的計畫在
+18 個情境中分別有 13 和 17 個出現可用繞路（比一條 768 步的計畫好的情境 \SToBetter{} 個、差的 \SToWorse{} 個，$p=\SToSignP$）。
+每種取樣器的計畫長度都約是 $1.1\,vL$：預算定律以視窗為單位成立。在預算內，多出來的長度變成繞圈（576 步可用 \SToSixSS\% 與
+\SToSixSL\%，原本 \SToPlainSS\% 與 \SToPlainSL\%），所以拼接只當後備。閉環中（在離線測試之後事先登記），B2-stitch 救回
+B2-ER 在預算外失敗的 \STcErFail{} 個 episode 中的 \STcRescued{} 個，沒有一個變差（$p=\STcStP$）；\STcDraws{} 次拼接抽樣中
+只有 \STcDrawsValid{} 次有可用計畫，所以重複觸發很重要。不檢查牆（只用 B2 知道的資訊）時仍救回 \STcNwOA{} 個
+（$p=\STcNwP$）。在預算內沒有變差（\STiSt{} 對 \STiER，不一致 \STiOA{} 對 \STiOB，$p=\STiP$；卡牆 \STiStuckSt{} 對
+\STiStuckER{} 次），但 NFE 約兩倍。剩下的失敗是追蹤問題；800 步的 episode 把 $L$ 限制在 576，離線時 24 格以上的路線沒有
+可用計畫。
+
 \subsection{學出來的分段何時有用？}
 只給路口時，Diffuser 從靜止出發能走完迷宮中全部 24 段有方向的走廊，而路口到路口的直線只走完 18 段（加上轉角的直線是 24 段）；
 在 28 個只給路口資訊的探測情境中，Diffuser 贏了全部 13 個不一致的配對。當路線來源是拓撲的（如 G2SD~\cite{yang2026g2sd} 或
@@ -330,25 +370,26 @@ HaltNav~\cite{yu2026haltnav}），Diffuser 能補上走廊幾何；當路線是�
 軟限制：兩個相鄰路口之間有兩條走廊、而較短的那條被堵時，Diffuser 仍然走它（表~\ref{tab:main} 中 ours（路口）的 4 次撞障礙物
 全是這種）。
 
-\subsection{部分堵塞}
-障礙物留下 0.5 格的空隙、又沒有其他路時，guidance 讓離線計畫通過空隙的比例從 1\% 提高到 32\%，但閉環成功率仍是 5/15（B2）
-對 6/15（guidance；$p=1.0$；oracle 8/15）：碰撞從計畫層（B2 的 9 次全部）移到執行層（7 次中的 5 次），因為通過空隙需要約
-$\pm0.12$ 的追蹤精度。
+\textbf{部分堵塞。}障礙物在唯一的路上留下 0.5 格的空隙時，guidance 讓離線計畫通過空隙的比例從 1\% 提高到 32\%，但閉環
+成功率仍是 5/15（B2）對 6/15（guidance；oracle 8/15）：碰撞從計畫層移到執行層，因為通過空隙需要約 $\pm0.12$ 的追蹤精度。
 
 \section{討論與限制}
-\textbf{設計原則。}式~\eqref{eq:law} 給任何固定 horizon 的軌跡擴散規劃器一個實用原則：比 $vH$ 長的路需要更長 horizon 的
-模型或分段，而且部署前就能從資料讀出這個限制。在預算內，抽樣是一場很早就開獎的樂透，所以早點檢查比多抽樣便宜。在 Maze2D
+\textbf{設計原則。}式~\eqref{eq:law} 給任何固定 horizon 的軌跡擴散規劃器一個實用原則：比 $vH$ 長的路需要更長的計畫：
+更長 horizon 的模型、有地圖時的分段，或同一個模型的視窗拼接；而且部署前就能從資料讀出這個限制。在預算內，抽樣是一場很早就開獎的樂透，所以早點檢查比多抽樣便宜。在 Maze2D
 的全驅動質點中，任何幾何上可行的路線 PD 都追得上，所以給了轉角之後，學到的動力學先驗沒有用武之地；直線路線無法執行的環境
 （例如 AntMaze）才是學習式分段可能有用的地方。
 
 \textbf{限制。}改道實驗只用一個迷宮和一個模型（路長預算定律用了三個）；次要結果的信賴區間很寬；6/8 格的分組和落後門檻等
 是在探測情境上選的；限制實驗都從靜止出發、離線評分計畫；我們量到了 speciation 的步數，但沒有解釋每個情境的走廊機率由什麼
-決定；guidance 的成本是手寫的，不是學出來的；ours＋落後觸發與 main 上探索性的 B2-ER 閉環沒有事先登記（確認實驗有）；部分堵塞在執行層仍未解決。
+決定；guidance 的成本是手寫的，不是學出來的；ours＋落後觸發與 main 上探索性的 B2-ER 閉環沒有事先登記（確認實驗有）；B2-stitch 沒有和 A* 在同樣的情境上比較，不檢查牆的
+版本是在看到檢查牆的結果之後才登記的；部分堵塞在執行層仍未解決。
 
 \section{結論}
 當剩下的路超過一條計畫能覆蓋的路長（由訓練資料決定、約 $vH$ 格）時，凍結的 Diffuser 無法自己繞過途中出現的堵塞；在這個
 預算之內，它走哪條走廊則是在去噪早期擲出的一枚硬幣。一個由撞前預測觸發、並讓 A* 把路線切成短段的不需訓練迴圈，把較長繞路的
-成功率從 34\% 提高到 79--86\%；量測走廊在何時決定，也帶出了早期拒絕：一個不需地圖的取樣器，正好在軟限制適用的地方有幫助（事先登記的檢驗確認，$p=\CFinP$）。
+成功率從 34\% 提高到 79--86\%。兩個限制也各自帶出一個不需地圖的取樣器：量測走廊在何時決定帶出早期拒絕，正好在軟限制適用的
+地方有幫助（$p=\CFinP$）；把預算看成視窗的性質帶出視窗拼接，在預算外救回 \STcErFail{} 個失敗 episode 中的 \STcRescued{} 個
+（$p=\STcStP$）；兩者都經事先登記的檢驗確認。
 未來工作：學出來的 guidance 成本、以更長的 horizon 重新訓練以驗證路長預算的因果、以及欠驅動的環境。
 
 \section*{致謝}
@@ -391,6 +432,8 @@ denoising steps,'' arXiv:2501.09732, 2025.
 differential equations,'' in \emph{Proc. ICLR}, 2022.
 \bibitem{choi2022perception} J.~Choi, J.~Lee, C.~Shin, S.~Kim, H.~Kim, and S.~Yoon, ``Perception prioritized
 training of diffusion models,'' in \emph{Proc. IEEE/CVF CVPR}, 2022, pp.~11472--11481.
+\bibitem{bartal2023multidiffusion} O.~Bar-Tal, L.~Yariv, Y.~Lipman, and T.~Dekel, ``MultiDiffusion: Fusing
+diffusion paths for controlled image generation,'' in \emph{Proc. ICML}, PMLR vol.~202, 2023.
 \bibitem{todorov2012mujoco} E.~Todorov, T.~Erez, and Y.~Tassa, ``MuJoCo: A physics engine for model-based
 control,'' in \emph{Proc. IEEE/RSJ IROS}, 2012, pp.~5026--5033.
 \end{thebibliography}

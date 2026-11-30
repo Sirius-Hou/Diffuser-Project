@@ -3,7 +3,7 @@
 it, with one of the pre-registered checks failing at the boundary of the smallest maze}
 \newcommand{\BLresults}{\begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_budget_law.pdf}
+\includegraphics[width=0.9\columnwidth]{fig_budget_law.pdf}
 \caption{Budget law on three pretrained models, no obstacle (ball at rest, up to 8 start--goal pairs per BFS
 distance, 32 samples each). Route and plan length are divided by each model's data-only budget $vH$ (4.1, 8.2
 and 13.7 cells). (a) Plans fill the budget whatever route they are asked for. (b) They break once the route
@@ -19,12 +19,10 @@ goals cut walls more often. Once the route exceeds the budget, intact plans drop
 Medium and at 18 for Large. Of the pre-registered checks, length scaling (within 25\% of Large) and no break
 inside the budget hold for both new models, and the break point, calibrated on Large, transfers to Medium (10
 observed, 10.8 predicted). It fails formally for U-Maze, whose longest route (6 cells, $1.45\,vH$) still keeps
-exactly half of its plans intact after 0.77 at 5 cells. An exploratory resampling with 8 times more samples shows
-why the share is exactly one half: the two 6-cell routes behave oppositely, 256/256 intact toward the cell where
-the Diffuser pipeline ends every training segment and 0/256 away from it, although training windows travel
-equally far in both directions (median 4.27 cells). The budget law therefore describes typical routes; near the
-region the data are organized around, the model can exceed it (untested explanation). Large's break point is
-unchanged at 18 cells (0.48, 95\% CI 0.45--0.51, 1024 samples). The hard limit of a pretrained diffusion planner
+half of its plans intact. Exploratory resampling (8 times more samples) shows why: the two 6-cell routes are
+256/256 intact toward the cell where every training segment ends and 0/256 away from it, so near the region the
+data are organized around the model can exceed the budget (untested explanation); Large's break point stays at
+18 cells (0.48, 1024 samples). The hard limit of a pretrained diffusion planner
 can thus be read from its training data before it is deployed.}
 \newcommand{\ERconfirm}{\textbf{Pre-registered confirmation.} On 240 new scenarios (two batches of 120; the second
 batch and the pooled test were registered before any outcome of the first was inspected), the primary test
