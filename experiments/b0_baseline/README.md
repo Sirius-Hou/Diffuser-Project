@@ -7,6 +7,20 @@
 | **Result** | **28/30 success (93.3%, 95% CI 78.7–98.2%)**, 2.0 s per plan on CPU, bit-reproducible |
 | **Run everything** | `bash experiments/b0_baseline/run_all.sh` (≈ 3 min on CPU) |
 
+> **Corrected 2026-11-29.** The runs and success counts are unchanged; several interpretations were wrong.
+> If you cited F2 (for example "plan exhausted, end-of-plan problem"), please update it. Check with `audit_b0.py`.
+>
+> | Originally written | Correct |
+> |---|---|
+> | F2: plan runs out at t = 383, then the controller drives into the wall | Wall contact starts at **t = 304 (seed 1) and 295 (seed 5)**, 80-90 steps *before* the plan ends. The ball missed the turn at (5,8) and was already pinned while the plan went on below the wall |
+> | 19 of 28 successes touched a wall | **18 of 28** |
+> | "Fastest episode needed 26 steps per cell", so physical speed is not the limit | Not a speed measurement: it is ~360 steps divided by the longest route. Withdrawn |
+> | Any replan after t = 440 cannot finish | Only for H = 384. Shorter horizons were not tested here (they are in `r3_horizon/` on `ken/rerouting`) |
+> | Plans are 36% longer because of jitter | Cause never tested. Withdrawn |
+> | "Expected before running"; 80% threshold | **Both were written after a 30-episode prototype had already given 28/30.** They are not predictions, and the acceptance check is not an independent test. The paper reports scores, not a "near-perfect" success rate |
+> | 2.00 +- 0.02 s per plan | Prototype value. Committed run: 2.02 +- 0.03 s |
+> | Any teammate can reproduce it | The fresh-clone check used the same machine, environment and weights |
+
 ---
 
 ## 1. Background and motivation
@@ -30,8 +44,8 @@ Before measuring what happens when a corridor gets blocked, we need to know what
 | Q4 | Why do failures happen? | rule-based failure label + per-episode plots |
 | Q5 | What does B0 imply for scenario design in Step 2 (obstacle timing, detour budget)? | plan/agent timing analysis (F1, F2 below) |
 
-**Expected before running:**
-- High success: the paper reports a 123 normalized score on Large, with near-perfect success.
+**Expectations (written after the prototype run, so not predictions):**
+- High success: the paper reports a 123 normalized score on Large.
 - About 1–2 s per plan.
 - Wall contacts that are common but mostly harmless (the proposal already plans to report them separately).
 
@@ -60,7 +74,7 @@ New files:
 | `experiments/b0_baseline/configs/{smoke,main}.json` | Run configurations (seeds, device, threads, output dir) |
 | `experiments/b0_baseline/run_all.sh` | The whole pipeline, in order |
 
-**Coordinate convention (verified).** d4rl places wall cell (i, j) at world (i+1, j+1), and the ball body at world (1.2, 1.2) + qpos. So in observation coordinates, cell (i, j) covers [i−0.7, i+0.3] × [j−0.7, j+0.3]. Diffuser's own renderer assumes ±0.5, which is off by 0.2; this matters for collision checks, not for B0. `check_geometry.py` confirms it to within 0.035 (the residual is MuJoCo contact margin).
+**Coordinate convention (verified).** d4rl places wall cell (i, j) at world (i+1, j+1), and the ball body at world (1.2, 1.2) + qpos. So in observation coordinates, cell (i, j) covers [i−0.7, i+0.3] × [j−0.7, j+0.3]. Diffuser's own renderer assumes ±0.5, which is off by 0.2; this matters for collision checks, not for B0. `check_geometry.py` confirms it to within 0.035 (contacts are read once per step, so the ball may be slightly short of or inside the surface).
 
 ## 4. Procedure, metrics and acceptance criteria
 
@@ -105,7 +119,7 @@ The controller tracks plan point t+1. After the plan is used up (t ≥ 383), it 
 |---|---|
 | all 30 episodes complete | ✅ |
 | every key metric recorded for every episode | ✅ |
-| success rate ≥ 80% (a meaningful reference ceiling) | ✅ 93.3% |
+| success rate ≥ 80% (threshold chosen after seeing 28/30) | ✅ 93.3% |
 | every failure has a named cause | ✅ |
 | same seed → bit-identical plan and rollout | ✅ |
 
@@ -185,7 +199,7 @@ results/
 | Still at goal at t = 800 | 93.3% (no episode reached the goal and then left) |
 | Final distance to goal | median 0.003, mean 0.128; the two failures both end at **1.80** |
 | Steps to reach goal (successes) | median 362, mean 396, range 355–534 |
-| Planning time | **2.00 ± 0.02 s** per plan (CPU, 8 threads); model load ≈ 12.5 s; full 30-episode run 79 s |
+| Planning time | **2.02 ± 0.03 s** per plan (CPU, 8 threads); model load ≈ 12.5 s; full 30-episode run 79 s |
 | Executed path length | mean 12.4 (to success 11.8); plan path length 16.0 |
 | Wall contacts | 20/30 episodes; mean 2.5 events/episode (max 10); successes 2.6, failures 1.5 |
 | Obstacle collisions | 0 (no obstacle) |
@@ -198,16 +212,16 @@ results/
 
 ### Analysis
 
-**F1 — Plans always arrive at about step 360, whatever the distance.** Every plan first enters the goal radius at plan index 353–361. Its correlation with the BFS start–goal distance is 0.02. A start 1 cell away and one 15 cells away both arrive at about step 360. Diffuser stretches every route over its fixed 384-step horizon. The ball could physically move faster: the fastest episode needed 26 steps per cell.
-→ *Arrival time is set by the horizon, not by the route.* A replan with H = 384 at step t arrives at about t + 360, so any replan after t ≈ 440 cannot finish within 800 steps.
+**F1 — Plans always arrive at about step 360, whatever the distance.** Every plan first enters the goal radius at plan index 353–361. Its correlation with the BFS start–goal distance is 0.02. A start 1 cell away and one 15 cells away both arrive at about step 360. Plan arc length is 13.8–20.6 even for BFS distances of 1–15 cells: for near goals the plan wanders rather than slowing down.
+→ *Arrival time is set by the horizon, not by the route.* A replan with H = 384 at step t arrives at about t + 360, so an H = 384 replan after t ≈ 440 is expected to miss the 800-step limit (shorter H: not tested here).
 
-**F2 — The only failure mode: the plan runs out, then the ball gets pinned on a wall.** In 9/30 episodes the ball lagged its plan (tracking error at corners) and was still > 0.5 from the goal when the plan ended at t = 383. From then on the controller drives straight at the goal; 7 of those 9 still made it. The two failures came along row 5. From there the straight line passes through wall cell (6, 9), and the ball stops on top of that wall, directly above the goal. That is why both final distances are 1.80. Both plans were valid.
+**F2 — Both failures: the ball misses a turn and is pinned on a wall while the plan is still running.** (Corrected.) In 9/30 episodes the ball was > 0.5 from the goal at t = 383; all 9 had wall contact and > 0.5 tracking lag before that, and 7 recovered. In seeds 1 and 5 the ball overshot the turn from (5,8) into (6,8) and landed on top of wall (6,9) at t = 304 and 295. Its largest distance to *any* plan point was 1.08 and 1.17, against ≤ 0.57 for the 7 that recovered, so these two left the route rather than only being late. The time-indexed controller kept pulling towards plan points below the wall, then towards the goal; the ball rests at (5.20, 9.01), hence 1.80. No plan point was inside a wall. Why the turn was missed (controller gain, speed, plan shape) was not isolated.
 
 ![failures](results/main/b0_failures.png)
 
-**F3 — Wall contact is routine and does not predict failure.** 19 of the 28 successes touched a wall. Contacts correlate with tracking error (r = 0.70) rather than with outcome.
+**F3 — Wall contact is routine and does not predict failure.** 18 of the 28 successes touched a wall. Contacts correlate with tracking error (r = 0.70) rather than with outcome.
 
-**F4 — Plans are noisy.** Plans are 36% longer than the executed paths because of sampling jitter, and some graze or cut wall corners. The controller smooths this out.
+**F4 — Plans are noisy.** Plans are 36% longer than the executed paths; some graze or cut wall corners. The cause of the difference was not tested.
 
 **F5 — Planning cost is low and very stable** (σ = 0.02 s).
 
@@ -216,16 +230,16 @@ results/
 | Expectation | Outcome |
 |---|---|
 | Pipeline runs and is reproducible | ✅ met: bit-identical across processes |
-| High obstacle-free success | ✅ met: 93.3%, slightly below "near-perfect" |
+| High obstacle-free success | ✅ met: 93.3% |
 | ~1–2 s per plan | ✅ met: 2.0 s on CPU |
 | Wall contacts frequent but harmless | ✅ met (F3) |
-| Failures, if any, come from Diffuser's plan | ❌ **unexpected:** both failures come from open-loop tracking plus the end-of-plan fallback, not from bad plans (F2) |
+| Failures, if any, come from Diffuser's plan | ❌ **unexpected:** both failures come from missed-turn tracking, not from plans through walls (F2, corrected) |
 | Travel time scales with distance | ❌ **unexpected:** fixed at ~360 steps (F1) |
 
 **Limitations**
 - No obstacle in this step.
 - 30 episodes give a wide CI.
-- Only 21 of ~47 free start cells were sampled, so per-cell numbers are anecdotal.
+- Only 21 of 46 free start cells were sampled, so per-cell numbers are anecdotal.
 - CPU only. GPU determinism and speed were not measured; the cu111 torch build very likely does not support the RTX 5080 (untested).
 - Failure labels are heuristic rules.
 - Batched best-of-N timing (N > 1) has not been measured.
@@ -233,7 +247,7 @@ results/
 ## 8. Consequences for the next steps
 
 1. **Step 2 (B0 with a mid-episode blockage).** Use `maze_utils.bfs_path(..., blocked=...)` for the detour/scenario filter. Pick appearance times while the ball is still travelling (roughly t ∈ [50, 300]). Use the ~360-steps-per-plan pacing (F1), not physical speed, when deciding whether a detour can be completed (risk R3).
-2. **Fair comparison.** Report each method's obstacle-free success next to its blocked-corridor success, and attribute failures to the obstacle vs. tracking/walls. Any replanning (B1/B2) also removes F2, which is not an obstacle-handling gain.
+2. **Fair comparison.** Report each method's obstacle-free success next to its blocked-corridor success, and attribute failures to the obstacle vs. tracking/walls. Replanning may also help with F2 (not tested here); such a gain would not be obstacle handling.
 3. **Collision checker.** Inflate plan points by the ball radius (0.1); expect some false alarms from jittery plans (F4).
 4. **Before B1/B2:** measure `plan(..., n=4/16)` time.
 5. **Subgoal chaining** probably needs a horizon scaled to the leg length (F1), not two full 384-step legs.
