@@ -7780,5 +7780,440 @@
     "leg_shortest_blocked": true
    }
   ]
+ },
+ "b2_failures": {
+  "main": [
+   {
+    "seed": 1000,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 13,
+    "extra": 6,
+    "lag_replan": null
+   },
+   {
+    "seed": 1017,
+    "failure": "stuck_on_wall",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "t_fail": 800,
+    "plan_clear": true,
+    "in_wall": 0,
+    "max_jump": 0.16737577319145203,
+    "lag": 3.6015803293016337,
+    "cause": "ball_off_plan",
+    "total": 15,
+    "extra": 4,
+    "lag_replan": null
+   },
+   {
+    "seed": 1021,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 14,
+    "extra": 2,
+    "lag_replan": null
+   },
+   {
+    "seed": 1025,
+    "failure": "obstacle_collision",
+    "replans": 4,
+    "samples": 64,
+    "n_clear": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "t_fail": 365,
+    "plan_clear": true,
+    "in_wall": 0,
+    "max_jump": 0.20949847996234894,
+    "lag": 1.3824637705314078,
+    "cause": "ball_off_plan",
+    "total": 13,
+    "extra": 6,
+    "lag_replan": null
+   },
+   {
+    "seed": 1026,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 12,
+    "extra": 4,
+    "lag_replan": null
+   },
+   {
+    "seed": 1027,
+    "failure": "stuck_on_wall",
+    "replans": 2,
+    "samples": 32,
+    "n_clear": [
+     0,
+     1
+    ],
+    "t_fail": 800,
+    "plan_clear": true,
+    "in_wall": 27,
+    "max_jump": 0.21075133979320526,
+    "lag": 1.6015451811385293,
+    "cause": "clear_invalid",
+    "total": 15,
+    "extra": 4,
+    "lag_replan": null
+   },
+   {
+    "seed": 1034,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 15,
+    "extra": 6,
+    "lag_replan": null
+   },
+   {
+    "seed": 1050,
+    "failure": "stuck_on_wall",
+    "replans": 7,
+    "samples": 112,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4
+    ],
+    "t_fail": 800,
+    "plan_clear": true,
+    "in_wall": 0,
+    "max_jump": 0.16274505853652954,
+    "lag": 1.601549268670188,
+    "cause": "ball_off_plan",
+    "total": 11,
+    "extra": 4,
+    "lag_replan": null
+   },
+   {
+    "seed": 1051,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 10,
+    "extra": 4,
+    "lag_replan": null
+   }
+  ],
+  "full_fresh": [
+   {
+    "seed": 4002,
+    "failure": "stuck_on_wall",
+    "replans": 7,
+    "samples": 112,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "t_fail": 800,
+    "plan_clear": true,
+    "in_wall": 0,
+    "max_jump": 0.21868479251861572,
+    "lag": 1.6015697082512315,
+    "cause": "ball_off_plan",
+    "total": 11,
+    "extra": 6,
+    "lag_replan": "timeout_still_moving"
+   },
+   {
+    "seed": 4005,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 13,
+    "extra": 10,
+    "lag_replan": "obstacle_collision"
+   },
+   {
+    "seed": 4006,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 11,
+    "extra": 2,
+    "lag_replan": "obstacle_collision"
+   },
+   {
+    "seed": 4010,
+    "failure": "obstacle_collision",
+    "replans": 1,
+    "samples": 16,
+    "n_clear": [
+     6
+    ],
+    "t_fail": 195,
+    "plan_clear": true,
+    "in_wall": 16,
+    "max_jump": 0.21256624162197113,
+    "lag": 0.8488471951421229,
+    "cause": "clear_invalid",
+    "total": 13,
+    "extra": 4,
+    "lag_replan": "obstacle_collision"
+   },
+   {
+    "seed": 4011,
+    "failure": "stuck_on_wall",
+    "replans": 1,
+    "samples": 16,
+    "n_clear": [
+     5
+    ],
+    "t_fail": 800,
+    "plan_clear": true,
+    "in_wall": 41,
+    "max_jump": 0.23342330753803253,
+    "lag": 1.6015656959511366,
+    "cause": "clear_invalid",
+    "total": 15,
+    "extra": 10,
+    "lag_replan": "success"
+   },
+   {
+    "seed": 4014,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 15,
+    "extra": 4,
+    "lag_replan": "obstacle_collision"
+   },
+   {
+    "seed": 4017,
+    "failure": "obstacle_collision",
+    "replans": 3,
+    "samples": 48,
+    "n_clear": [
+     0,
+     0,
+     2
+    ],
+    "t_fail": 430,
+    "plan_clear": true,
+    "in_wall": 0,
+    "max_jump": 0.1693607121706009,
+    "lag": 2.1177842997577225,
+    "cause": "ball_off_plan",
+    "total": 15,
+    "extra": 4,
+    "lag_replan": "success"
+   },
+   {
+    "seed": 4020,
+    "failure": "obstacle_collision",
+    "replans": 3,
+    "samples": 48,
+    "n_clear": [
+     0,
+     0,
+     1
+    ],
+    "t_fail": 427,
+    "plan_clear": true,
+    "in_wall": 0,
+    "max_jump": 0.2352125346660614,
+    "lag": 1.5880692556684255,
+    "cause": "ball_off_plan",
+    "total": 14,
+    "extra": 4,
+    "lag_replan": "success"
+   },
+   {
+    "seed": 4024,
+    "failure": "obstacle_collision",
+    "replans": 1,
+    "samples": 16,
+    "n_clear": [
+     1
+    ],
+    "t_fail": 424,
+    "plan_clear": true,
+    "in_wall": 0,
+    "max_jump": 0.19732144474983215,
+    "lag": 1.8782105099561124,
+    "cause": "ball_off_plan",
+    "total": 10,
+    "extra": 4,
+    "lag_replan": "success"
+   },
+   {
+    "seed": 4027,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 14,
+    "extra": 6,
+    "lag_replan": "obstacle_collision"
+   },
+   {
+    "seed": 4030,
+    "failure": "obstacle_collision",
+    "replans": 10,
+    "samples": 160,
+    "n_clear": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cause": "never_clear",
+    "total": 9,
+    "extra": 2,
+    "lag_replan": "obstacle_collision"
+   }
+  ]
  }
 }

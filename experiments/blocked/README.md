@@ -223,7 +223,7 @@ Results are in the plan's last section; figures `fig_budget_loop`, `fig_budget_t
 
 | Script | What | Output |
 |---|---|---|
-| `analyze_budget_closed_loop.py` | main / full_fresh success by the route left at t_appear (ball's cell); ours' legs | `results/diag/budget/closed_loop.md` |
+| `analyze_budget_closed_loop.py` | main / full_fresh success by the route left at t_appear (ball's cell); ours' legs; why B2 fails on longer detours with <= 15 cells left | `results/diag/budget/closed_loop.md` |
 | `diag/budget_sampling.py` | E0 (no obstacle, far starts), E1 and E1r (total length x extra cells, ball at rest, H 384, 64 samples) | `results/diag/budget/{e0,e1,e1r}/` |
 | `diag/budget_dataset.py` | E2: A -> G segments in the training set, avoiding b, within 384 steps | `results/diag/budget/e2/summary.md` |
 | `diag/summarize_budget.py` | applies the plan's decision rules | `results/diag/budget/summary.md` |

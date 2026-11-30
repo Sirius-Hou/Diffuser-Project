@@ -74,3 +74,49 @@ Route left = BFS cells from the ball's cell at t_appear (B0 rollout) to the goal
 | shortest route to the waypoint open | 144 | 26 | 1111/1152 = 96.4% |
 | shortest route to the waypoint blocked | 61 | 6 | 8/488 = 1.6% |
 
+## B2 failures on longer detours with <= 15 cells left (added 2026-11-30)
+
+Cause from the episode record: replans with N > 1 and how many samples cleared the obstacle; the plan in effect when the episode failed (obstacle collision, or step 800); lag = ball to that plan's point.
+
+### main: 9 of 17 failed
+
+| cause | n | seeds |
+|---|---|---|
+| never sampled a plan that clears the obstacle | 5 | 1000, 1021, 1026, 1034, 1051 |
+| plan in effect clears the obstacle but is invalid | 1 | 1027 |
+| plan in effect is valid, ball off it | 3 | 1017, 1025, 1050 |
+
+| seed | total | extra | B2 failure | replans | samples | n_clear | cause | plan in wall | lag (cells) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1000 | 13 | 6 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - |
+| 1017 | 15 | 4 | stuck_on_wall | 10 | 160 | 0,0,0,0,0,0,0,0,0,1 | ball_off_plan | 0 | 3.60 |
+| 1021 | 14 | 2 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - |
+| 1025 | 13 | 6 | obstacle_collision | 4 | 64 | 0,0,0,1 | ball_off_plan | 0 | 1.38 |
+| 1026 | 12 | 4 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - |
+| 1027 | 15 | 4 | stuck_on_wall | 2 | 32 | 0,1 | clear_invalid | 27 | 1.60 |
+| 1034 | 15 | 6 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - |
+| 1050 | 11 | 4 | stuck_on_wall | 7 | 112 | 0,0,0,0,0,0,4 | ball_off_plan | 0 | 1.60 |
+| 1051 | 10 | 4 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - |
+
+### full_fresh: 11 of 17 failed
+
+| cause | n | seeds |
+|---|---|---|
+| never sampled a plan that clears the obstacle | 5 | 4005, 4006, 4014, 4027, 4030 |
+| plan in effect clears the obstacle but is invalid | 2 | 4010, 4011 |
+| plan in effect is valid, ball off it | 4 | 4002, 4017, 4020, 4024 |
+
+| seed | total | extra | B2 failure | replans | samples | n_clear | cause | plan in wall | lag (cells) | B2 + lag replan |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4002 | 11 | 6 | stuck_on_wall | 7 | 112 | 0,0,0,0,0,0,2 | ball_off_plan | 0 | 1.60 | timeout_still_moving |
+| 4005 | 13 | 10 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - | obstacle_collision |
+| 4006 | 11 | 2 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - | obstacle_collision |
+| 4010 | 13 | 4 | obstacle_collision | 1 | 16 | 6 | clear_invalid | 16 | 0.85 | obstacle_collision |
+| 4011 | 15 | 10 | stuck_on_wall | 1 | 16 | 5 | clear_invalid | 41 | 1.60 | success |
+| 4014 | 15 | 4 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - | obstacle_collision |
+| 4017 | 15 | 4 | obstacle_collision | 3 | 48 | 0,0,2 | ball_off_plan | 0 | 2.12 | success |
+| 4020 | 14 | 4 | obstacle_collision | 3 | 48 | 0,0,1 | ball_off_plan | 0 | 1.59 | success |
+| 4024 | 10 | 4 | obstacle_collision | 1 | 16 | 1 | ball_off_plan | 0 | 1.88 | success |
+| 4027 | 14 | 6 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - | obstacle_collision |
+| 4030 | 9 | 2 | obstacle_collision | 10 | 160 | 0,0,0,0,0,0,0,0,0,0 | never_clear | - | - | obstacle_collision |
+

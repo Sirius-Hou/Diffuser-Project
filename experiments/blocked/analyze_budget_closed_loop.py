@@ -6,6 +6,10 @@ Closed-loop evidence for experiment_progress/時間預算實驗計畫_2026-11-25
      which is where the t=0 plan is at t_appear (the ball lags behind it).
   2. ours' legs: length, speed, and how often a leg's samples clear the obstacle, split by whether the shortest
      route from the leg's start to its waypoint is blocked (the leg itself needs a detour).
+  3. (added 2026-11-30) Why B2 fails on longer detours with <= 15 cells left: it never sampled a plan that clears
+     the obstacle; or the plan in effect when it failed clears the obstacle but is invalid (as diag/trigger_sampling.py:
+     > 5 points in a wall or a step >= 0.5); or that plan is valid and the ball is off it (lag = distance from the
+     ball to the plan point for that step). Also lists the same seeds with B2 + lag replan.
 
     python experiments/blocked/analyze_budget_closed_loop.py          (plain Python + numpy)
 Writes results/diag/budget/closed_loop.{md,json}.
@@ -23,6 +27,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..')))
 from analyze_main import RES, wilson  # noqa: E402
 from experiments.common import maze_utils as mu  # noqa: E402
+from experiments.common import obstacles as ob  # noqa: E402
 
 LARGE_MAZE = ['############', '#OOOO#OOOOO#', '#O##O#O#O#O#', '#OOOOOO#OOO#', '#O####O###O#', '#OO#O#OOOOO#',
               '##O#O#O#O###', '#OO#OOO#OGO#', '############']          # d4rl pointmaze LARGE_MAZE
@@ -34,6 +39,10 @@ SETS = {'main': [('B0', 'main/B0'), ('B1', 'main/B1'), ('B2', 'main/B2'), ('ours
                        ('B2 + lag replan', 'full_fresh_lag/B2'), ('oracle', 'full_fresh/oracle')]}
 BINS = ((0, 12), (13, 15), (16, 18), (19, 99))
 LEGS = [('ours (corners)', 'main/ours'), ('ours (junctions)', 'main_junctions/ours')]
+FAILS = [('main', 'main/B2', None), ('full_fresh', 'full_fresh/B2', 'full_fresh_lag/B2')]
+CAUSES = (('never_clear', 'never sampled a plan that clears the obstacle'),
+          ('clear_invalid', 'plan in effect clears the obstacle but is invalid'),
+          ('ball_off_plan', 'plan in effect is valid, ball off it'))
 
 
 def cells(a, g, blocked=()):
@@ -94,6 +103,27 @@ def legs(d, scen):
     return out
 
 
+def b2_failure(d, sc, margin):
+    """Cause of one B2 failure (see 3. in the module docstring)."""
+    r = json.load(open(os.path.join(RES, d, 'episodes', f'seed{sc["seed"]}.json')))
+    z = np.load(os.path.join(RES, d, 'episodes', f'seed{sc["seed"]}.npz'))
+    reps = [e for e in r['events'] if e['event'] == 'replan' and e['n'] > 1]
+    row = dict(seed=sc['seed'], failure=r['failure_reason'], replans=len(reps), samples=sum(e['n'] for e in reps),
+               n_clear=[e['n_clear'] for e in reps])
+    if not any(row['n_clear']):
+        return dict(row, cause='never_clear')
+    xy, starts = z['rollout_xy'], z['plan_starts']
+    t = min(r['obstacle_collision_step'] or len(xy) - 1, len(xy) - 1)
+    i = int(np.searchsorted(starts, t, side='right')) - 1
+    plan = z[f'plan{i}'][:, :2]
+    k = min(t - int(starts[i]), len(plan) - 1)
+    in_wall = mu.count_points_in_wall(MAZE, plan)
+    jump = float(np.linalg.norm(np.diff(plan, axis=0), axis=1).max())
+    row.update(t_fail=int(t), plan_clear=ob.first_collision(plan, ob.Obstacle.from_dict(sc['obstacle']), margin) is None,
+               in_wall=in_wall, max_jump=jump, lag=float(np.linalg.norm(xy[t] - plan[k])))
+    return dict(row, cause='clear_invalid' if in_wall > 5 or jump >= 0.5 else 'ball_off_plan')
+
+
 def rate(k, n):
     lo, hi = wilson(k, n)
     return f'{k}/{n}' if n else '-'
@@ -146,6 +176,29 @@ def main():
             if xs:
                 k, n = sum(x['n_clear'] for x in xs), sum(x['n'] for x in xs)
                 lines.append(f'| {lab} | {len(xs)} | {len({x["seed"] for x in xs})} | {k}/{n} = {100 * k / n:.1f}% |')
+        lines.append('')
+    out['b2_failures'] = {}
+    lines += ['## B2 failures on longer detours with <= 15 cells left (added 2026-11-30)', '',
+              'Cause from the episode record: replans with N > 1 and how many samples cleared the obstacle; the plan in '
+              'effect when the episode failed (obstacle collision, or step 800); lag = ball to that plan\'s point.', '']
+    for name, d, lag_d in FAILS:
+        scen = {s['seed']: s for s in json.load(open(os.path.join(RES, name, 'scenarios.json')))['scenarios']}
+        margin = json.load(open(os.path.join(RES, d, 'run_meta.json')))['config']['check_margin']
+        lag_eps = load(lag_d) if lag_d else {}
+        rs = [r for r in out['remaining'][name]['rows'] if r['extra'] > 0 and r['total'] <= 15]
+        F = [dict(b2_failure(d, scen[r['seed']], margin), total=r['total'], extra=r['extra'],
+                  lag_replan=lag_eps[r['seed']]['failure_reason'] or 'success' if lag_d else None)
+             for r in rs if not r['success']['B2']]
+        out['b2_failures'][name] = F
+        lines += [f'### {name}: {len(F)} of {len(rs)} failed', '', '| cause | n | seeds |', '|---|---|---|']
+        lines += [f'| {lab} | {sum(f["cause"] == c for f in F)} | {", ".join(str(f["seed"]) for f in F if f["cause"] == c)} |'
+                  for c, lab in CAUSES]
+        lines += ['', '| seed | total | extra | B2 failure | replans | samples | n_clear | cause | plan in wall | lag (cells) |'
+                  + (' B2 + lag replan |' if lag_d else ''), '|---|' + '---|' * (9 + bool(lag_d))]
+        for f in F:
+            lines.append(f'| {f["seed"]} | {f["total"]} | {f["extra"]} | {f["failure"]} | {f["replans"]} | {f["samples"]} | '
+                         f'{",".join(map(str, f["n_clear"]))} | {f["cause"]} | {f.get("in_wall", "-")} | '
+                         + (f'{f["lag"]:.2f}' if 'lag' in f else '-') + ' |' + (f' {f["lag_replan"]} |' if lag_d else ''))
         lines.append('')
     base = os.path.join(RES, 'diag', 'budget')
     os.makedirs(base, exist_ok=True)
