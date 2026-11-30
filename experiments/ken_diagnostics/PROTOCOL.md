@@ -39,3 +39,9 @@ warm start. Primary k = 128. Plans are scored as above and *executed* with the o
 - It uses the map (BFS route). It is not map-free.
 
 Nothing is tuned after seeing the results.
+
+## Amendment (2026-11-29, before any sample of P1 or P2): device
+
+E1 was rerun on the CPU. E0, E1r, F3-F5 and P1 run through `gpu_run.py` (U-Net forward on an RTX 5080, sampler and random
+numbers on the CPU; 4608/4608 E1 flags equal to the published CPU ones). P2 runs on the CPU because it steps the simulator.
+Design, seeds and decision rules are unchanged.
