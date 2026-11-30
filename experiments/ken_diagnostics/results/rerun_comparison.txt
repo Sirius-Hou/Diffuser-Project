@@ -1,0 +1,46 @@
+e0: 9/9 scenarios, definition identical 9; flags equal 1728/1728; samples equal in every field 1/576
+   control  valid 173 -> 173 | intact 173 -> 173 | via_b 0 -> 0 (of 192)
+   far      valid 107 -> 107 | intact 107 -> 107 | via_b 0 -> 0 (of 192)
+   mid      valid 154 -> 154 | intact 154 -> 154 | via_b 0 -> 0 (of 192)
+e1: 24/24 scenarios, definition identical 24; flags equal 4608/4608; samples equal in every field 3/1536
+   L-large  valid 0 -> 0 | intact 353 -> 353 | via_b 384 -> 384 (of 384)
+   L-small  valid 1 -> 1 | intact 334 -> 334 | via_b 353 -> 353 (of 384)
+   S-large  valid 66 -> 66 | intact 320 -> 320 | via_b 308 -> 308 (of 384)
+   S-small  valid 107 -> 107 | intact 324 -> 324 | via_b 233 -> 233 (of 384)
+e1r: 18/18 scenarios, definition identical 18; flags equal 3456/3456; samples equal in every field 5/1152
+   L-small  valid 0 -> 0 | intact 368 -> 368 | via_b 384 -> 384 (of 384)
+   S-large  valid 74 -> 74 | intact 307 -> 307 | via_b 297 -> 297 (of 384)
+   S-small  valid 126 -> 126 | intact 343 -> 343 | via_b 245 -> 245 (of 384)
+trace: 24/24 scenarios; final_via_b identical in 24
+noise: 10/10 scenarios; via_b identical in 10
+init: 24/24 scenarios; init identical in 24
+budget/summary.md text identical
+   same | **E0 decision: uncertain.** (far intact 55.7% vs control 90.1%)
+   same | **E1 decision: supports the time budget.**
+   same | **E1r alone decision: supports the time budget.**
+   same | **E1 + E1r decision: supports the time budget.**
+budget/e2/summary.md text identical
+corridor/summary.md text identical
+   same | Spearman rho(delta, y) = -0.40, permutation p = 0.059; |delta| >= 0.2: sign agrees in 18/24.
+   same | **F1 decision: uncertain.**
+   same | Spearman rho(x, y) = -0.10, permutation p = 0.645 (24 scenarios); E1r alone (not seen before): rho = 0.06, p = 0.840.
+   same | **F2 decision: does not support data frequency.**
+   same | Lock step over 1536 samples: median 0, p10 / p50 / p90 = 0 / 0 / 47 (of 256).
+   same | Agreement of via_b at step j with the final plan: j=0: 0.73, j=16: 0.82, j=32: 0.89, j=64: 0.97, j=128: 0.99.
+   same | **F3 decision: decided early.**
+   same | | detour R_d | 64 | 0.99 | 0.93 | 0.90 | 768 |
+   same | | detour R_d | 128 | 0.95 | 0.94 | 0.87 | 768 |
+   same | | detour R_d | 192 | 0.79 | 0.84 | 0.70 | 768 |
+   same | | through b R_b | 64 | 0.23 | 0.38 | 0.02 | 768 |
+   same | | through b R_b | 128 | 0.06 | 0.72 | 0.03 | 768 |
+   same | | through b R_b | 192 | 0.08 | 0.69 | 0.05 | 768 |
+   same | **F4 decision: supports: the early coarse shape sets the corridor.**
+   same | W = 0.70, Q = 0.70, W - Q = -0.00.
+   same | **F5 decision: does not support: later noise matters as much as x_T.**
+   same | Spearman rho(x6, y) = 0.21, permutation p = 0.335 (22 scenarios); mean |x6 - y| = 0.45.
+   same | **F6 decision: does not support time-matched data frequency.**
+   same | Spearman rho(x7, y) = -0.04, permutation p = 0.860 (24 scenarios); mean |x7 - y| = 0.35; mean x7 0.34 vs mean y 0.29.
+   same | By cluster (descriptive): rho = 0.01, p = 0.961.
+   same | **F7 decision: does not support the training distribution under the planning endpoints.**
+   same | | id | through b | with a turn-back | depth >= 2 | median depth | start along the detour | not through b |
+budget/closed_loop.md text identical
