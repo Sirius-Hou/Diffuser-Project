@@ -44,7 +44,7 @@ that the corridor choice is what the model lacks: letting A* choose it raises su
 about $vH$ cells, the distance the training data travel in one horizon $H$; this \emph{hard limit} can be
 predicted from the data before the model is sampled, and \BLabstract. Within the budget, the corridor is
 decided in the first few denoising steps, a speciation event in the sense of diffusion theory (\emph{soft
-limit}), which is why test-time guidance and interior inpainting cannot switch corridors. From the soft limit we
+limit}), so test-time guidance switches corridors mainly when it shifts the noisy sample early. From it we
 derive \emph{early rejection}, a training- and map-free sampler that stops denoising samples whose early
 clean-trajectory estimate already hits the obstacle; it reaches the success of best-of-16 with \ERcurveFrac\% of
 the compute, and \ERconfirmAbstract. The hard limit belongs to one plan, not to the model: denoising a longer plan
@@ -77,8 +77,8 @@ the replanning rule, is what the model lacks.
 (2)~\emph{A budget law.} A plan covers about $vH$ cells, with $v$ the speed in the training data; this hard
 limit is predicted from data alone and tested on three pretrained models ($H=128$, 256, 384).
 (3)~\emph{Corridor speciation.} Within the budget, the corridor is fixed early in denoising, the planning
-counterpart of symmetry breaking~\cite{raya2023spontaneous} or speciation~\cite{biroli2024dynamical}; it
-explains why guidance and interior inpainting cannot reroute.
+counterpart of symmetry breaking~\cite{raya2023spontaneous} or speciation~\cite{biroli2024dynamical}; guidance
+reroutes mainly when it shifts the noisy sample before this step.
 (4)~\emph{Two map-free samplers derived from the limits}: early rejection from (3), with a condition for when it
 pays off (Proposition~\ref{prop:er}), and window stitching from (2), which lifts the hard limit; each is
 measured offline and in a pre-registered closed-loop test.
@@ -141,8 +141,7 @@ travel. With $v$ the median step length of its training data, a plan covers abou
 \begin{equation}
 \ell_H \approx vH \text{ cells.} \label{eq:law}
 \end{equation}
-For Large, $v=0.0356$ cells per step gives $vH=13.7$, close to the median training window (13.2 cells; 99th
-percentile 14.5), and sampled plans have a median arc length of 14.6--17.7 cells in all 42 scenarios of
+For Large, $v=0.0356$ cells per step gives $vH=13.7$, close to the median training window (13.2 cells), and sampled plans have a median arc length of 14.6--17.7 cells in all 42 scenarios of
 Sec.~\ref{sec:limits}, whether or not a detour is needed. A route longer than the budget cannot be drawn in one
 plan: with $L^*(s,g;o)$ the shortest route that avoids $o$,
 \begin{equation}
@@ -158,7 +157,7 @@ Diffusion theory describes an early transition of the reverse process after whic
 one mode of the data distribution~\cite{raya2023spontaneous,biroli2024dynamical}; in a planner the modes are the
 corridor classes. Let the commitment step $j^*(\tau)$ be the first reverse step after which the class of
 $\xh^{(j)}$ no longer changes. If $j^*$ is small, (i) cost gradients applied after it can only move a sample
-within its class, so guidance cannot switch corridors, and (ii) the final class can be read cheaply from
+within its class, so guidance must act before it, and (ii) the final class can be read cheaply from
 $\xh^{(j)}$ at a small $j$, which early rejection exploits.
 
 \textbf{Segmentation.} A* on $V\setminus\{o\}$ returns a route whose junction (or corner) cells become
@@ -274,7 +273,7 @@ contacts, steps, replans, NFE and planning time.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.7\textwidth]{fig_scenario.pdf}
+\includegraphics[width=0.64\textwidth]{fig_scenario.pdf}
 \caption{A main scenario (seed 1042). (a) The $t=0$ Diffuser plan runs through a corridor that is blocked at
 $t=0.6$\,s. (b) A* on the maze graph without the blocked cell gives a route 12 cells longer; its junctions
 (black) or corners and junctions (orange) become waypoints that the frozen Diffuser follows leg by leg.}
@@ -283,10 +282,9 @@ $t=0.6$\,s. (b) A* on the maze graph without the blocked cell gives a route 12 c
 
 \begin{table}[t]
 \centering
-\caption{Main set as a component ladder (46 paired scenarios: 29 need a longer detour, 17 have an equally short
-alternative). Hit: obstacle collisions on the 29. Time: mean planning seconds per episode on the 29. Step:
-longer-detour scenarios that only this row ($+$) or only the row above ($-$) solves.
-$^\dagger$Exploratory; run on another CPU, so its time is not comparable.}
+\caption{Main set as a component ladder (46 paired scenarios: 29 longer detour, 17 equally short alternative).
+Hit, Time: obstacle collisions and mean planning seconds on the 29. Step: longer-detour scenarios only this row
+($+$) or only the row above ($-$) solves. $^\dagger$Exploratory, other CPU.}
 \label{tab:main}
 \setlength{\tabcolsep}{2pt}
 \footnotesize
@@ -343,12 +341,17 @@ unrelated samples (0.70 vs.\ 0.70), so the corridor is set by the noise injected
 speciation event, unrelated to how often the training data use the blocked cell (Spearman $|\rho|\le 0.21$). In 3
 of 24 scenarios no sample out of 64 avoids it.
 
+\textbf{Guidance helps mainly before commitment.} A pre-registered test (24 within-budget scenarios $\times$ 64 samples) bears this out. Pushing only $\xh$ along the obstacle-cost gradient in the first 32 steps
+changes no final plan, since at high noise the reverse step weights $\xh$ by about 0.004. Also shifting the noisy sample in steps 0--63 raises valid plans from \GDNone{} to \GDFirst{} of
+\GDn{} (\GDbetter{} vs.\ \GDworse{} scenarios better, $p=\GDp$), in steps 64--127 only to \GDMid; at every step it
+gives \GDAll{} but tears most plans (\GDAllInt{} intact vs.\ \GDNoneInt), so the registered check that the early
+window beats every-step guidance failed. Beyond the budget all variants stay at $\le\GDbeyond\%$.
+
 \textbf{Three training-free channels fail on long detours.} Table~\ref{tab:channels} compares ways of passing the
 obstacle to the frozen model. Resampling, cost guidance (six settings, including the original code's push and
 added wall and smoothness costs) and interior inpainting of A* waypoints (four settings) all keep a single plan
-under the length budget and yield 0/832 valid plans when the detour adds $\ge 8$ cells. Guidance jumps over,
-hugs or pushes plans into walls; interior inpainting makes the plan jump to the pinned point and back
-(median jump 4.3 cells). Only segmentation, which shortens each plan, works.
+under the length budget and yield 0/832 valid plans when the detour adds $\ge 8$ cells: guidance pushes plans
+into walls, interior pins make them jump (median 4.3 cells). Only segmentation, which shortens each plan, works.
 
 \begin{table}[t]
 \centering
@@ -381,8 +384,7 @@ $c=\ERoSSCost$ and $\ERoSLCost$ (detours adding 2--4 and 8--10 cells). Propositi
 scenarios, early rejection reaches the success of best-of-16 (\ERcurvePsixteen) with \ERcurveFrac\% of its
 compute; at equal compute it raises the chance of a valid plan from \ERoSSBase{} to \ERoSSER{} and from
 \ERoSLBase{} to \ERoSLER{}. Beyond the budget both stay at zero, as Eq.~\eqref{eq:budget} requires, while
-\ERoLSRej--\ERoLLRej\% of the samples are rejected at \ERoLLCost--\ERoLSCost{} of the full cost. The gain holds for
-check steps 24--96 and vanishes at step 8, where $\xh$ is still too noisy. \ERclosed{} \ERconfirm
+\ERoLSRej--\ERoLLRej\% of the samples are rejected at \ERoLLCost--\ERoLSCost{} of the full cost. The gain holds for check steps 24--96, not at step 8 ($\xh$ too noisy). \ERclosed{} \ERconfirm
 
 \subsection{Lifting the hard limit without a map}\label{sec:stitch}
 \begin{table}[t]
@@ -420,49 +422,45 @@ is a fallback. In closed loop (pre-registered after the offline test), B2-stitch
 \STcDraws{} draws hold a valid plan, so repeated triggers matter. Without the wall check (only what B2 knows) it
 rescues \STcNwOA{} ($p=\STcNwP$). Within the budget it does not hurt (\STiSt{} vs.\ \STiER, \STiOA{}
 vs.\ \STiOB{} discordant, $p=\STiP$; \STiStuckSt{} vs.\ \STiStuckER{} balls stuck on walls) at about twice the
-NFE. The remaining failures are tracking, and the 800-step episode limits $L$ to 576, which offline has no valid
-plan for routes of 24 cells or more.
+NFE. The 800-step episode limits $L$ to 576, which offline has no valid plan for routes of 24 cells or more.
 
 \subsection{When do the learned legs matter?}
 Given only junctions, the Diffuser completes all 24 directed corridors of the maze from rest, while a
 junction-to-junction line completes 18 (a line with corners, 24), and across 28 probe scenarios with
 junction-only information the Diffuser wins all 13 discordant pairs. When the route source is topological, as
 in G2SD~\cite{yang2026g2sd} or HaltNav~\cite{yu2026haltnav}, the Diffuser supplies the corridor geometry. When the
-route is metric, it adds nothing. \LagResults{} Junction mode also shows the soft limit: when two corridors
-connect consecutive junctions and the shorter is blocked, the Diffuser takes it anyway (all 4 obstacle hits of
-ours (junctions) in Table~\ref{tab:main}).
+route is metric, it adds nothing. \LagResults{} Junction mode also shows the soft limit: when the shorter of two
+corridors between junctions is blocked, the Diffuser takes it anyway (all 4 hits of ours (junctions)).
 
-\textbf{Partial blockage.} When an obstacle leaves a 0.5-cell gap on the only route, guidance raises the share
-of plans through the gap from 1\% to 32\% offline, but closed-loop success stays at 5/15 (B2) vs.\ 6/15 (guided;
-oracle 8/15): collisions move from planning to execution, since the gap needs tracking within about $\pm0.12$.
+\textbf{Partial blockage.} With a 0.5-cell gap on the only route, guidance raises plans through the gap from 1\%
+to 32\% offline, but closed-loop success stays at 5/15 (B2) vs.\ 6/15 (guided; oracle 8/15): the gap needs
+tracking within about $\pm0.12$.
 
 \section{Discussion and Limitations}
 \textbf{Design rules.} Eq.~\eqref{eq:law} gives a practical rule for any trajectory diffusion planner with a fixed
 horizon: a route longer than $vH$ needs a longer plan, from a longer-horizon model, segmentation with a map, or
 window stitching of the same model, and the limit can be read from the data before deployment. Within the budget, sampling is a lottery decided early, so checking early is cheaper
-than sampling more. In Maze2D's fully actuated point mass any geometrically valid route can be tracked by PD, so
-once corners are given the learned dynamics prior has nothing to add; environments where a straight route is
-not executable (e.g., AntMaze) are where learned legs could matter.
+than sampling more, and steering has to
+reach the noisy sample early. In Maze2D's fully actuated point mass PD tracks any
+geometrically valid route, so given corners the learned prior adds nothing; learned legs could matter where
+straight routes are not executable (e.g., AntMaze).
 
 \textbf{Limitations.} The rerouting experiments use one maze and one model (the budget law uses three);
-secondary results have wide intervals; thresholds such as the 6/8-cell split and the lag threshold were chosen
-on probes; the limit experiments start from rest and score plans offline; we measure the speciation step but do
+secondary results have wide intervals; thresholds were chosen on probes; the limit experiments start from rest and score plans offline; we measure the speciation step but do
 not explain what sets each scenario's corridor probability; the guidance cost is hand-written rather than
 learned; ours\,+\,lag and the exploratory B2-ER run on the main set were not pre-registered (the confirmatory
 tests were); B2-stitch was not run against A* on the same scenarios, and its check without walls was registered
 after the result with walls; partial blockage remains unsolved at the execution level.
 
 \section{Conclusion}
-A frozen Diffuser cannot reroute around a mid-episode blockage by itself when the remaining route exceeds the
-length one plan covers, a budget of about $vH$ cells set by its training data; within that budget its corridor is
-a coin flipped early in denoising. A training-free loop that triggers on predicted collisions and lets A* split
+One plan of a frozen Diffuser cannot reroute around a mid-episode blockage when the remaining route exceeds the
+length it covers, about $vH$ cells set by the training data; within that budget its corridor is a coin flipped
+early in denoising. A training-free loop that triggers on predicted collisions and lets A* split
 the route into short legs lifts longer-detour success from 34\% to 79--86\%. Each limit also yields a map-free
 sampler: measuring when the corridor is decided gives early rejection, which helps exactly where the soft limit
 applies ($p=\CFinP$), and reading the budget as a property of the window gives window stitching, which rescues
-\STcRescued{} of \STcErFail{} failing episodes beyond it ($p=\STcStP$); both were confirmed in pre-registered
-tests. Future work:
-learned guidance costs, retraining with longer horizons to test the budget causally, and underactuated
-environments.
+\STcRescued{} of \STcErFail{} failing episodes beyond it ($p=\STcStP$), both in pre-registered tests. Future
+work: learned guidance costs, retraining with longer horizons, and underactuated environments.
 
 \section*{Acknowledgment}
 Experiments and drafting were assisted by Claude (Anthropic) under the team's direction; all numbers come
