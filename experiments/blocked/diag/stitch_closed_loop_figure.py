@@ -36,8 +36,12 @@ def main():
     from experiments.common import obstacles as ob
     from experiments.common.mj3.maze_env import LARGE_MAZE, parse_maze
     maze = parse_maze(LARGE_MAZE)
-    seeds = [int(s) for s in sys.argv[1:]] or SEEDS
-    fig, axes = plt.subplots(len(seeds), 2, figsize=(7.2, 3.0 * len(seeds)), squeeze=False)
+    wide = '--wide' in sys.argv[1:]                 # rows = methods, columns = seeds (for slides)
+    seeds = [int(s) for s in sys.argv[1:] if s != '--wide'] or SEEDS
+    if wide:
+        fig, axes = plt.subplots(2, len(seeds), figsize=(3.6 * len(seeds), 6.9), squeeze=False)
+    else:
+        fig, axes = plt.subplots(len(seeds), 2, figsize=(7.2, 3.0 * len(seeds)), squeeze=False)
     for row, s in enumerate(seeds):
         batch = 'confirm' if s < 7000 else 'confirm2'
         sc = next(x for x in json.load(open(os.path.join(RES, batch, 'scenarios.json')))['scenarios'] if x['seed'] == s)
@@ -46,7 +50,7 @@ def main():
         for col, (method, name, color) in enumerate((('b2_er', 'B2-ER', INK), ('b2_stitch', 'B2-stitch', BLUE))):
             stem = os.path.join(RES, batch, method, 'episodes', f'seed{s}')
             rec, d = json.load(open(stem + '.json')), np.load(stem + '.npz')
-            ax = axes[row, col]
+            ax = axes[col, row] if wide else axes[row, col]
             mu.draw_maze(ax, maze, color='#d9d8d4')
             ob.draw_obstacle(ax, obstacle, color=ORANGE)
             starts = d['plan_starts']
@@ -67,7 +71,8 @@ def main():
             ax.set_title(f"seed {s}: {name}\n{outcome(rec)}", fontsize=8.5, color=INK)
             print(s, name, outcome(rec), 'stitched draws', rec.get('stitch_draws', 0), flush=True)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, 'fig_closed_loop.png'), dpi=150, bbox_inches='tight')
+    name = 'fig_closed_loop_wide.png' if wide else 'fig_closed_loop.png'
+    fig.savefig(os.path.join(OUT, name), dpi=200 if wide else 150, bbox_inches='tight')
 
 
 if __name__ == '__main__':
