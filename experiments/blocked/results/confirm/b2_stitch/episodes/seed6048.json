@@ -1,0 +1,223 @@
+{
+  "method": "b2_stitch",
+  "env": "maze2d-large-v1",
+  "seed": 6048,
+  "obstacle": "full",
+  "blocked_cell": "3,2",
+  "t_appear": 100,
+  "start_cell": "7,2",
+  "goal_cell": "4,6",
+  "base_cells": 8,
+  "detour_cells": 12,
+  "success": true,
+  "first_success_step": 448,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 0.4770497802382849,
+  "min_dist_to_goal": 0.4770497802382849,
+  "steps": 448,
+  "planning_time_s": 226.5424916248303,
+  "n_plans": 12,
+  "n_samples": 721,
+  "n_replans": 6,
+  "n_triggers": 6,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 63674,
+  "er_rejected": 638,
+  "stitch_draws": 5,
+  "stitch_adopted": 0,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 222.14694616699126,
+  "path_length": 14.628451643199295,
+  "exec_cells_visited": 16,
+  "wall_contact_steps": 25,
+  "wall_contact_events": 2,
+  "adopted_plans_with_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "events": [
+    {
+      "t": 100,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 100,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 111,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": false
+    },
+    {
+      "t": 100,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 100,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 7.771785250050016,
+      "adopted": false
+    },
+    {
+      "t": 110,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 110,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 110,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 110,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 12.224753874936141,
+      "adopted": false
+    },
+    {
+      "t": 120,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 120,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 120,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 120,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 9.969572375062853,
+      "adopted": false
+    },
+    {
+      "t": 130,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 130,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 130,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 130,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 19.173881082911976,
+      "adopted": false
+    },
+    {
+      "t": 140,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 140,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 140,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 140,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 26.209834499983117,
+      "adopted": false
+    },
+    {
+      "t": 150,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 150,
+      "event": "er_sample",
+      "particles": 80,
+      "rejected": 79,
+      "nfe": 2863,
+      "chunks": 5,
+      "fallback": false
+    },
+    {
+      "t": 150,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 1
+    }
+  ]
+}

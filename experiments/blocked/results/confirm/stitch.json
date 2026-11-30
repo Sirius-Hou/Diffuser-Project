@@ -14,6 +14,18 @@
      "stalled_off_goal": 0
     }
    },
+   "b2_stitch_nowall": {
+    "success": 25,
+    "hit": 9,
+    "nfe": 23935.60975609756,
+    "time": 37.532954362885484,
+    "fail": {
+     "obstacle_collision": 9,
+     "stuck_on_wall": 3,
+     "timeout_still_moving": 4,
+     "stalled_off_goal": 0
+    }
+   },
    "b2_er": {
     "success": 3,
     "hit": 28,
@@ -38,8 +50,13 @@
      "stalled_off_goal": 0
     }
    },
-   "vs_b2_er": {
-    "only_stitch": [
+   "nowall": {
+    "drew": 35,
+    "adopted": 33,
+    "success_given_adopted": 25
+   },
+   "b2_stitch_vs_b2_er": {
+    "only_a": [
      6011,
      6021,
      6023,
@@ -67,11 +84,11 @@
      7109,
      7113
     ],
-    "only_other": [],
+    "only_b": [],
     "p": 2.9802322387695312e-08
    },
-   "vs_B2": {
-    "only_stitch": [
+   "b2_stitch_vs_B2": {
+    "only_a": [
      6011,
      6021,
      6023,
@@ -99,11 +116,49 @@
      7109,
      7113
     ],
-    "only_other": [
+    "only_b": [
      6018,
      6125
     ],
     "p": 3.032386302947998e-06
+   },
+   "b2_stitch_nowall_vs_b2_er": {
+    "only_a": [
+     6011,
+     6023,
+     6041,
+     6043,
+     6044,
+     6062,
+     6070,
+     6102,
+     6118,
+     6123,
+     7000,
+     7011,
+     7018,
+     7035,
+     7038,
+     7057,
+     7081,
+     7089,
+     7091,
+     7106,
+     7109,
+     7113
+    ],
+    "only_b": [],
+    "p": 4.76837158203125e-07
+   },
+   "b2_stitch_nowall_vs_b2_stitch": {
+    "only_a": [],
+    "only_b": [
+     6021,
+     6088,
+     7073,
+     7104
+    ],
+    "p": 0.125
    },
    "drew": 40,
    "adopted": 36,
@@ -135,6 +190,18 @@
      "stalled_off_goal": 0
     }
    },
+   "b2_stitch_nowall": {
+    "success": 12,
+    "hit": 7,
+    "nfe": 17632.652173913044,
+    "time": 30.442245741126776,
+    "fail": {
+     "obstacle_collision": 7,
+     "stuck_on_wall": 3,
+     "timeout_still_moving": 1,
+     "stalled_off_goal": 0
+    }
+   },
    "b2_er": {
     "success": 3,
     "hit": 14,
@@ -159,8 +226,13 @@
      "stalled_off_goal": 0
     }
    },
-   "vs_b2_er": {
-    "only_stitch": [
+   "nowall": {
+    "drew": 18,
+    "adopted": 17,
+    "success_given_adopted": 12
+   },
+   "b2_stitch_vs_b2_er": {
+    "only_a": [
      6021,
      6023,
      6043,
@@ -175,11 +247,11 @@
      7091,
      7104
     ],
-    "only_other": [],
+    "only_b": [],
     "p": 0.000244140625
    },
-   "vs_B2": {
-    "only_stitch": [
+   "b2_stitch_vs_B2": {
+    "only_a": [
      6021,
      6023,
      6043,
@@ -194,11 +266,36 @@
      7091,
      7104
     ],
-    "only_other": [
+    "only_b": [
      6018,
      6125
     ],
     "p": 0.00738525390625
+   },
+   "b2_stitch_nowall_vs_b2_er": {
+    "only_a": [
+     6023,
+     6043,
+     6070,
+     7000,
+     7018,
+     7035,
+     7057,
+     7081,
+     7091
+    ],
+    "only_b": [],
+    "p": 0.00390625
+   },
+   "b2_stitch_nowall_vs_b2_stitch": {
+    "only_a": [],
+    "only_b": [
+     6021,
+     6088,
+     7073,
+     7104
+    ],
+    "p": 0.125
    },
    "drew": 22,
    "adopted": 20,
@@ -230,6 +327,18 @@
      "stalled_off_goal": 0
     }
    },
+   "b2_stitch_nowall": {
+    "success": 9,
+    "hit": 2,
+    "nfe": 22790.846153846152,
+    "time": 36.5640033041933,
+    "fail": {
+     "obstacle_collision": 2,
+     "stuck_on_wall": 0,
+     "timeout_still_moving": 2,
+     "stalled_off_goal": 0
+    }
+   },
    "b2_er": {
     "success": 0,
     "hit": 9,
@@ -254,8 +363,13 @@
      "stalled_off_goal": 0
     }
    },
-   "vs_b2_er": {
-    "only_stitch": [
+   "nowall": {
+    "drew": 12,
+    "adopted": 11,
+    "success_given_adopted": 9
+   },
+   "b2_stitch_vs_b2_er": {
+    "only_a": [
      6011,
      6041,
      6118,
@@ -266,11 +380,11 @@
      7106,
      7109
     ],
-    "only_other": [],
+    "only_b": [],
     "p": 0.00390625
    },
-   "vs_B2": {
-    "only_stitch": [
+   "b2_stitch_vs_B2": {
+    "only_a": [
      6011,
      6041,
      6118,
@@ -281,8 +395,28 @@
      7106,
      7109
     ],
-    "only_other": [],
+    "only_b": [],
     "p": 0.00390625
+   },
+   "b2_stitch_nowall_vs_b2_er": {
+    "only_a": [
+     6011,
+     6041,
+     6118,
+     6123,
+     7011,
+     7038,
+     7089,
+     7106,
+     7109
+    ],
+    "only_b": [],
+    "p": 0.00390625
+   },
+   "b2_stitch_nowall_vs_b2_stitch": {
+    "only_a": [],
+    "only_b": [],
+    "p": 1.0
    },
    "drew": 13,
    "adopted": 11,
@@ -314,6 +448,18 @@
      "stalled_off_goal": 0
     }
    },
+   "b2_stitch_nowall": {
+    "success": 4,
+    "hit": 0,
+    "nfe": 55905.6,
+    "time": 72.66948677557521,
+    "fail": {
+     "obstacle_collision": 0,
+     "stuck_on_wall": 0,
+     "timeout_still_moving": 1,
+     "stalled_off_goal": 0
+    }
+   },
    "b2_er": {
     "success": 0,
     "hit": 5,
@@ -338,25 +484,45 @@
      "stalled_off_goal": 0
     }
    },
-   "vs_b2_er": {
-    "only_stitch": [
+   "nowall": {
+    "drew": 5,
+    "adopted": 5,
+    "success_given_adopted": 4
+   },
+   "b2_stitch_vs_b2_er": {
+    "only_a": [
      6044,
      6062,
      6102,
      7113
     ],
-    "only_other": [],
+    "only_b": [],
     "p": 0.125
    },
-   "vs_B2": {
-    "only_stitch": [
+   "b2_stitch_vs_B2": {
+    "only_a": [
      6044,
      6062,
      6102,
      7113
     ],
-    "only_other": [],
+    "only_b": [],
     "p": 0.125
+   },
+   "b2_stitch_nowall_vs_b2_er": {
+    "only_a": [
+     6044,
+     6062,
+     6102,
+     7113
+    ],
+    "only_b": [],
+    "p": 0.125
+   },
+   "b2_stitch_nowall_vs_b2_stitch": {
+    "only_a": [],
+    "only_b": [],
+    "p": 1.0
    },
    "drew": 5,
    "adopted": 5,
@@ -370,6 +536,144 @@
    "adopted_fail": {
     "obstacle_collision": 0,
     "stuck_on_wall": 0,
+    "timeout_still_moving": 1,
+    "stalled_off_goal": 0
+   }
+  },
+  "within budget (route left <= 15), E3": {
+   "n": 198,
+   "b2_stitch": {
+    "success": 163,
+    "hit": 28,
+    "nfe": 15877.666666666666,
+    "time": 31.19119412410414,
+    "fail": {
+     "obstacle_collision": 28,
+     "stuck_on_wall": 6,
+     "timeout_still_moving": 1,
+     "stalled_off_goal": 0
+    }
+   },
+   "b2_er": {
+    "success": 153,
+    "hit": 29,
+    "nfe": 8359.742424242424,
+    "time": 31.324292041244917,
+    "fail": {
+     "obstacle_collision": 29,
+     "stuck_on_wall": 15,
+     "timeout_still_moving": 1,
+     "stalled_off_goal": 0
+    }
+   },
+   "B2": {
+    "success": 133,
+    "hit": 51,
+    "nfe": 13019.79797979798,
+    "time": 28.877963388192285,
+    "fail": {
+     "obstacle_collision": 51,
+     "stuck_on_wall": 14,
+     "timeout_still_moving": 0,
+     "stalled_off_goal": 0
+    }
+   },
+   "b2_stitch_vs_b2_er": {
+    "only_a": [
+     6006,
+     6010,
+     6017,
+     6080,
+     6086,
+     6087,
+     6110,
+     7022,
+     7030,
+     7033,
+     7063,
+     7075,
+     7095
+    ],
+    "only_b": [
+     6031,
+     6109,
+     7127
+    ],
+    "p": 0.021270751953125
+   },
+   "b2_stitch_vs_B2": {
+    "only_a": [
+     6006,
+     6010,
+     6017,
+     6026,
+     6034,
+     6035,
+     6037,
+     6049,
+     6050,
+     6059,
+     6080,
+     6081,
+     6086,
+     6087,
+     6090,
+     6098,
+     6120,
+     6128,
+     7001,
+     7003,
+     7024,
+     7029,
+     7030,
+     7032,
+     7033,
+     7044,
+     7048,
+     7061,
+     7068,
+     7071,
+     7086,
+     7087,
+     7088,
+     7093,
+     7098,
+     7101,
+     7103,
+     7105,
+     7107,
+     7110,
+     7119,
+     7121
+    ],
+    "only_b": [
+     6016,
+     6051,
+     6055,
+     6084,
+     6095,
+     6100,
+     6109,
+     7056,
+     7083,
+     7115,
+     7118,
+     7127
+    ],
+    "p": 5.2094472007935266e-05
+   },
+   "drew": 86,
+   "adopted": 50,
+   "success_given_adopted": 43,
+   "draws": 226,
+   "draws_with_valid": 50,
+   "valid_share": 0.03622787610619469,
+   "skipped": 26,
+   "no_adoption": 148,
+   "no_adoption_identical": 148,
+   "adopted_fail": {
+    "obstacle_collision": 5,
+    "stuck_on_wall": 1,
     "timeout_still_moving": 1,
     "stalled_off_goal": 0
    }

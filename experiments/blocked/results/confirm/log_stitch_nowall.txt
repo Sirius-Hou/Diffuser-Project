@@ -1,0 +1,31 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[ diffuser/environments/registration ] WARNING: not registering diffuser environments
+[ utils/colab ] Warning: not importing colab dependencies
+[b2_stitch] model epoch 1960000 on mps | 25 scenarios
+[b2_stitch] seed 6011 | full    at   4,6 | success=True  | steps=649 | replans= 1 | samples= 97 | plan 36.9s | 
+[b2_stitch] seed 6018 | full    at   3,2 | success=False | steps=527 | replans= 3 | samples=385 | plan 89.8s | obstacle_collision
+[b2_stitch] seed 6021 | full    at   5,6 | success=False | steps=800 | replans= 1 | samples= 97 | plan 19.1s | stuck_on_wall
+[b2_stitch] seed 6022 | full    at   4,6 | success=False | steps=162 | replans= 7 | samples=897 | plan 100.3s | obstacle_collision
+[b2_stitch] seed 6023 | full    at   4,6 | success=True  | steps=616 | replans= 1 | samples=113 | plan 20.7s | 
+[b2_stitch] seed 6030 | full    at   6,1 | success=False | steps=800 | replans= 1 | samples= 17 | plan 10.7s | stuck_on_wall
+[b2_stitch] seed 6041 | full    at   5,6 | success=True  | steps=626 | replans= 1 | samples=129 | plan 19.3s | 
+[b2_stitch] seed 6043 | full    at   3,2 | success=True  | steps=653 | replans= 1 | samples=129 | plan 17.7s | 
+[b2_stitch] seed 6044 | full    at   4,6 | success=True  | steps=690 | replans= 1 | samples=113 | plan 21.1s | 
+[b2_stitch] seed 6056 | full    at   5,7 | success=False | steps=800 | replans= 1 | samples=129 | plan 19.6s | timeout_still_moving
+[b2_stitch] seed 6062 | full    at   3,2 | success=True  | steps=694 | replans= 5 | samples=641 | plan 78.2s | 
+[b2_stitch] seed 6063 | full    at   3,2 | success=True  | steps=606 | replans= 1 | samples=129 | plan 18.3s | 
+[b2_stitch] seed 6069 | full    at   3,2 | success=False | steps=565 | replans= 1 | samples=129 | plan 17.8s | obstacle_collision
+[b2_stitch] seed 6070 | full    at   5,6 | success=True  | steps=671 | replans= 6 | samples=769 | plan 88.8s | 
+[b2_stitch] seed 6076 | full    at   3,2 | success=True  | steps=474 | replans= 1 | samples=129 | plan 17.4s | 
+[b2_stitch] seed 6085 | full    at   5,7 | success=False | steps=800 | replans= 1 | samples=129 | plan 19.0s | timeout_still_moving
+[b2_stitch] seed 6088 | full    at   5,7 | success=False | steps=800 | replans= 1 | samples= 17 | plan 8.4s | stuck_on_wall
+[b2_stitch] seed 6102 | full    at   4,6 | success=True  | steps=728 | replans= 9 | samples=1153 | plan 131.2s | 
+[b2_stitch] seed 6114 | full    at   2,6 | success=False | steps=398 | replans= 1 | samples= 49 | plan 20.4s | obstacle_collision
+[b2_stitch] seed 6118 | full    at   5,8 | success=True  | steps=656 | replans= 1 | samples=129 | plan 20.0s | 
+[b2_stitch] seed 6119 | full    at   3,2 | success=True  | steps=739 | replans= 1 | samples=129 | plan 20.4s | 
+[b2_stitch] seed 6122 | full    at   5,7 | success=False | steps=351 | replans= 1 | samples= 17 | plan 11.7s | obstacle_collision
+[b2_stitch] seed 6123 | full    at   5,6 | success=True  | steps=793 | replans= 1 | samples= 81 | plan 32.0s | 
+[b2_stitch] seed 6124 | full    at   3,3 | success=False | steps=426 | replans= 1 | samples=129 | plan 20.2s | obstacle_collision
+[b2_stitch] seed 6125 | full    at   3,3 | success=False | steps=620 | replans= 1 | samples=129 | plan 21.3s | obstacle_collision
+[b2_stitch] done: 25 episodes in 788.2s -> experiments/blocked/results/confirm/b2_stitch_nowall

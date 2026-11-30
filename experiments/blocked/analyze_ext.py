@@ -15,8 +15,9 @@ Exact two-sided McNemar on the discordant pairs; Wilson 95% CIs.
 
   confirm : the pre-registered test of PREREGISTRATION_ext.md section B (results/confirm): b2_er vs B2 within
             budget (route left <= 15 cells at t_appear) and beyond (>= 16); route left from the B2 rollout.
-  stitch  : the pre-registered test of section E: b2_stitch vs b2_er (and B2) on the same scenarios, beyond budget
-            (E1, E2) and, where it was run, within budget (E3). Writes results/confirm/stitch.{json,md}.
+  stitch  : the pre-registered tests of sections E and F: b2_stitch vs b2_er (and B2) on the same scenarios, beyond
+            budget (E1, E2) and within budget (E3); b2_stitch_nowall (no wall layout, F1) where it was run.
+            Writes results/confirm/stitch.{json,md}.
 """
 import glob
 import json
@@ -110,8 +111,8 @@ def load_batches(methods, batches=('confirm', 'confirm2')):
 def stitch():
     """PREREGISTRATION_ext.md section E."""
     import numpy as np
-    runs, src = load_batches(('B2', 'b2_er', 'b2_stitch'))
-    b2, er, st = runs['B2'], runs['b2_er'], runs['b2_stitch']
+    runs, src = load_batches(('B2', 'b2_er', 'b2_stitch', 'b2_stitch_nowall'))
+    b2, er, st, nw = runs['B2'], runs['b2_er'], runs['b2_stitch'], runs['b2_stitch_nowall']
     seeds = sorted(set(b2) & set(er) & set(st))
     seeds = [s for s in seeds if not (b2[s]['excluded_reason'] or er[s]['excluded_reason'] or st[s]['excluded_reason'])]
     left = route_left(seeds, b2, src)
@@ -136,10 +137,12 @@ def stitch():
         if not ss:
             continue
         g = dict(n=len(ss))
+        rows = [('b2_stitch', st)] + ([('b2_stitch_nowall', nw)] if all(s in nw for s in ss) else []) + \
+               [('b2_er', er), ('B2', b2)]
         lines += [f'## {name}: {len(ss)} scenarios', '',
                   '| method | success | Wilson 95% CI | obstacle hit | mean NFE | mean planning time (s) | failures |',
                   '|---|---|---|---|---|---|---|']
-        for nm, d in (('b2_stitch', st), ('b2_er', er), ('B2', b2)):
+        for nm, d in rows:
             k = sum(d[s]['success'] for s in ss)
             lo, hi = wilson(k, len(ss))
             fr = {f: sum(d[s]['failure_reason'] == f for s in ss) for f in fails}
@@ -148,11 +151,20 @@ def stitch():
                          time=float(np.mean([d[s]['planning_time_s'] for s in ss])), fail=fr)
             lines.append(f"| {nm} | {k}/{len(ss)} | {lo:.0%}-{hi:.0%} | {g[nm]['hit']} | {g[nm]['nfe']:.0f} | "
                          f"{g[nm]['time']:.0f} | {', '.join(f'{f} {v}' for f, v in fr.items() if v)} |")
-        for other, d in (('b2_er', er), ('B2', b2)):
-            oa, ob_, p = pair('b2_stitch', st, other, d, ss)
-            g[f'vs_{other}'] = dict(only_stitch=oa, only_other=ob_, p=p)
-            lines.append(f'\nb2_stitch vs {other}: only b2_stitch {len(oa)} {oa}, only {other} {len(ob_)} {ob_}; '
+        comps = [('b2_stitch', st, 'b2_er', er), ('b2_stitch', st, 'B2', b2)]
+        if any(nm == 'b2_stitch_nowall' for nm, _ in rows):
+            comps += [('b2_stitch_nowall', nw, 'b2_er', er), ('b2_stitch_nowall', nw, 'b2_stitch', st)]
+            ad = [s for s in ss if nw[s].get('stitch_adopted', 0)]
+            g['nowall'] = dict(drew=sum(nw[s].get('stitch_draws', 0) > 0 for s in ss), adopted=len(ad),
+                               success_given_adopted=sum(nw[s]['success'] for s in ad))
+        for na, a, other, d in comps:
+            oa, ob_, p = pair(na, a, other, d, ss)
+            g[f'{na}_vs_{other}'] = dict(only_a=oa, only_b=ob_, p=p)
+            lines.append(f'\n{na} vs {other}: only {na} {len(oa)} {oa}, only {other} {len(ob_)} {ob_}; '
                          f'exact McNemar p = {p:.3g}.')
+        if 'nowall' in g:
+            lines.append(f"\n- b2_stitch_nowall: stitched draws in {g['nowall']['drew']} episodes, adopted in "
+                         f"{g['nowall']['adopted']}, {g['nowall']['success_given_adopted']} of them succeed")
         drew = [s for s in ss if st[s].get('stitch_draws', 0) > 0]
         adopted = [s for s in ss if st[s].get('stitch_adopted', 0) > 0]
         same = [s for s in ss if not st[s].get('stitch_adopted', 0)]

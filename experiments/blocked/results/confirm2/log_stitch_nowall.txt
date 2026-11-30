@@ -1,0 +1,22 @@
+/Users/alecwu/Desktop/ECE780-Robot-Learning/780_Final_Project/Diffuser-Project/diffuser/utils/training.py:160: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(loadpath, map_location=device)
+[ diffuser/environments/registration ] WARNING: not registering diffuser environments
+[ utils/colab ] Warning: not importing colab dependencies
+[b2_stitch] model epoch 1960000 on mps | 16 scenarios
+[b2_stitch] seed 7000 | full    at   3,2 | success=True  | steps=614 | replans= 1 | samples=129 | plan 30.4s | 
+[b2_stitch] seed 7011 | full    at   2,6 | success=True  | steps=723 | replans= 3 | samples=385 | plan 49.1s | 
+[b2_stitch] seed 7018 | full    at   3,2 | success=True  | steps=597 | replans= 1 | samples=129 | plan 21.3s | 
+[b2_stitch] seed 7035 | full    at   4,6 | success=True  | steps=687 | replans= 8 | samples=1025 | plan 138.5s | 
+[b2_stitch] seed 7038 | full    at   5,7 | success=True  | steps=655 | replans= 1 | samples=129 | plan 30.2s | 
+[b2_stitch] seed 7057 | full    at   3,3 | success=True  | steps=644 | replans= 1 | samples=129 | plan 26.8s | 
+[b2_stitch] seed 7067 | full    at   5,6 | success=False | steps=800 | replans= 1 | samples=129 | plan 24.8s | timeout_still_moving
+[b2_stitch] seed 7073 | full    at   5,6 | success=False | steps=800 | replans= 1 | samples=129 | plan 22.2s | timeout_still_moving
+[b2_stitch] seed 7081 | full    at   1,7 | success=True  | steps=615 | replans= 1 | samples=129 | plan 22.6s | 
+[b2_stitch] seed 7089 | full    at   3,2 | success=True  | steps=627 | replans= 2 | samples=257 | plan 36.0s | 
+[b2_stitch] seed 7091 | full    at   3,3 | success=True  | steps=614 | replans= 1 | samples=129 | plan 22.2s | 
+[b2_stitch] seed 7099 | full    at  5,10 | success=False | steps=103 | replans= 1 | samples=129 | plan 21.1s | obstacle_collision
+[b2_stitch] seed 7104 | full    at   1,6 | success=False | steps=417 | replans= 1 | samples= 17 | plan 12.7s | obstacle_collision
+[b2_stitch] seed 7106 | full    at   4,6 | success=True  | steps=730 | replans= 4 | samples=513 | plan 63.9s | 
+[b2_stitch] seed 7109 | full    at   3,3 | success=True  | steps=613 | replans= 1 | samples=129 | plan 22.8s | 
+[b2_stitch] seed 7113 | full    at   4,6 | success=True  | steps=678 | replans= 7 | samples=897 | plan 113.8s | 
+[b2_stitch] done: 16 episodes in 569.3s -> experiments/blocked/results/confirm2/b2_stitch_nowall
