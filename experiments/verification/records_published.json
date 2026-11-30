@@ -1,0 +1,77 @@
+{
+ "per_run": {
+  "B0": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.055652443901193255
+  },
+  "B1": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.05341254957275089
+  },
+  "B2": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.05513009397902213
+  },
+  "ours_junctions": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.05513009397902213
+  },
+  "ours_corners": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.05513009397902213
+  },
+  "ours_corners_lag": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.053881579719381484
+  },
+  "astar_line_lag": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.05251830419436448
+  },
+  "oracle": {
+   "n": 50,
+   "success_mismatch": [],
+   "collision_mismatch": [],
+   "plan0_mismatch": [],
+   "centre_in_wall": 0,
+   "max_step": 0.029702707499169725
+  }
+ },
+ "max_deviation_before_obstacle": {
+  "B0": 0,
+  "B1": 0,
+  "B2": 0,
+  "ours_junctions": 0,
+  "ours_corners": 0,
+  "ours_corners_lag": 0.002731068124274927,
+  "astar_line_lag": 0
+ }
+}
