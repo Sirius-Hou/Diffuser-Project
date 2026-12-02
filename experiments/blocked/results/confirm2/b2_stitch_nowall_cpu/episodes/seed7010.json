@@ -1,0 +1,171 @@
+{
+  "method": "b2_stitch",
+  "env": "maze2d-large-v1",
+  "seed": 7010,
+  "obstacle": "full",
+  "blocked_cell": "2,4",
+  "t_appear": 140,
+  "start_cell": "7,9",
+  "goal_cell": "1,4",
+  "base_cells": 6,
+  "detour_cells": 12,
+  "success": false,
+  "first_success_step": null,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 1.6245280509981948,
+  "min_dist_to_goal": 1.6245280509981948,
+  "steps": 800,
+  "planning_time_s": 468.7781858799499,
+  "n_plans": 9,
+  "n_samples": 513,
+  "n_replans": 4,
+  "n_triggers": 4,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 48700,
+  "er_rejected": 448,
+  "stitch_draws": 4,
+  "stitch_adopted": 1,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 464.5905243489997,
+  "path_length": 22.001507501535855,
+  "exec_cells_visited": 20,
+  "wall_contact_steps": 186,
+  "wall_contact_events": 4,
+  "adopted_plans_with_wall_points": 1,
+  "stalled_last100": false,
+  "failure_reason": "timeout_still_moving",
+  "events": [
+    {
+      "t": 140,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 140,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 140,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 140,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 66.83576837300097,
+      "adopted": false
+    },
+    {
+      "t": 150,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 150,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 150,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 150,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 81.83528638000098,
+      "adopted": false
+    },
+    {
+      "t": 160,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 160,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 160,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 160,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 1,
+      "n_valid": 0,
+      "time_s": 80.46825583999998,
+      "adopted": false
+    },
+    {
+      "t": 170,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 170,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 170,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 170,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 1,
+      "n_valid": 1,
+      "time_s": 78.43262751200018,
+      "adopted": true
+    }
+  ]
+}

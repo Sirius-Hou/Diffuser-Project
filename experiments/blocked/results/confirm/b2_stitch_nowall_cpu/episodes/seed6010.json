@@ -1,0 +1,99 @@
+{
+  "method": "b2_stitch",
+  "env": "maze2d-large-v1",
+  "seed": 6010,
+  "obstacle": "full",
+  "blocked_cell": "5,6",
+  "t_appear": 140,
+  "start_cell": "1,10",
+  "goal_cell": "3,3",
+  "base_cells": 9,
+  "detour_cells": 13,
+  "success": false,
+  "first_success_step": null,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 4.601511515679821,
+  "min_dist_to_goal": 4.601471745779261,
+  "steps": 800,
+  "planning_time_s": 171.40379842096627,
+  "n_plans": 4,
+  "n_samples": 225,
+  "n_replans": 2,
+  "n_triggers": 2,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 16427,
+  "er_rejected": 204,
+  "stitch_draws": 1,
+  "stitch_adopted": 0,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 165.93609261299935,
+  "path_length": 11.20905859708539,
+  "exec_cells_visited": 11,
+  "wall_contact_steps": 538,
+  "wall_contact_events": 7,
+  "adopted_plans_with_wall_points": 0,
+  "stalled_last100": true,
+  "failure_reason": "stuck_on_wall",
+  "events": [
+    {
+      "t": 140,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 140,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 112,
+      "nfe": 3919,
+      "chunks": 7,
+      "fallback": true
+    },
+    {
+      "t": 140,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 140,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 78.40339487300116,
+      "adopted": false
+    },
+    {
+      "t": 150,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 150,
+      "event": "er_sample",
+      "particles": 96,
+      "rejected": 92,
+      "nfe": 4060,
+      "chunks": 6,
+      "fallback": false
+    },
+    {
+      "t": 150,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 1
+    }
+  ]
+}

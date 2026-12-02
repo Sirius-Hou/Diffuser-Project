@@ -2,7 +2,8 @@
 Map-based methods on the confirm scenarios (exploratory, added after the results freeze, 2026-12-02).
 
 astar_line + lag and ours (corners) + lag (configs/confirm{,2}_lag.json, VM CPU) against the stored map-free runs
-(B2, b2_er, b2_stitch, b2_stitch_nowall; Apple GPU) on the same scenarios and t=0 plans. The ball path before the
+(B2, b2_er, b2_stitch, b2_stitch_nowall; Apple GPU), plus b2_stitch_nowall_cpu (VM CPU; within budget, longer
+detour, and beyond budget as a device check against the stored b2_stitch_nowall) on the same scenarios and t=0 plans. The ball path before the
 obstacle appears is identical across devices; after it, the CPU runs draw their own samples, so the pairing is by
 scenario, not seed by seed.
 
@@ -34,7 +35,8 @@ MAP = ('astar_line_lag', 'ours_lag')
 FAILS = ('obstacle_collision', 'stuck_on_wall', 'timeout_still_moving', 'stalled_off_goal')
 PAIRS = [('ours_lag', 'b2_stitch'), ('astar_line_lag', 'b2_stitch'), ('ours_lag', 'b2_stitch_nowall'),
          ('astar_line_lag', 'ours_lag'), ('ours_lag', 'B2'), ('ours_lag', 'b2_er'),
-         ('b2_stitch_nowall_cpu', 'b2_er'), ('b2_stitch_nowall_cpu', 'b2_stitch'), ('ours_lag', 'b2_stitch_nowall_cpu')]
+         ('b2_stitch_nowall_cpu', 'b2_er'), ('b2_stitch_nowall_cpu', 'b2_stitch'), ('ours_lag', 'b2_stitch_nowall_cpu'),
+         ('b2_stitch_nowall_cpu', 'b2_stitch_nowall')]  # last one: same method, CPU vs Apple GPU (device check)
 
 
 def load():

@@ -1,0 +1,83 @@
+{
+  "config": {
+    "name": "blocked_confirm2_stitch_nowall_cpu",
+    "description": "Exploratory, added after the results freeze (2026-12-02, branch ken/confirm-astar): b2_stitch_nowall on the stored confirm2 scenarios within budget with a longer detour (route left <= 15), where it was not run. Tests whether the within-budget gain of b2_stitch (E3) needs the wall layout. VM CPU, so it pairs with the Apple GPU runs by scenario, not seed by seed.",
+    "env": "maze2d-large-v1",
+    "diffusion_loadpath": "diffusion/H384_T256",
+    "diffusion_epoch": "latest",
+    "device": "cpu",
+    "torch_threads": 2,
+    "success_radius": 0.5,
+    "scenarios": {
+      "seed_start": 7000,
+      "max_seeds": 900,
+      "n_full": 120,
+      "n_partial": 0,
+      "t_appear": [
+        60,
+        100,
+        140
+      ],
+      "min_ahead_cells": 2,
+      "partial_frac": 0.5,
+      "random_goal": true,
+      "min_goal_cells": 8
+    },
+    "n_samples": 16,
+    "k": 10,
+    "k_fixed": 100,
+    "max_triggers": 10,
+    "check_margin": 0.05,
+    "replan_horizon": "remaining",
+    "budget_slack_steps": 40,
+    "steps_per_cell": 32,
+    "min_horizon": 32,
+    "max_leg_cells": 4,
+    "waypoint_radius": 0.5,
+    "leg_grace_steps": 20,
+    "replan_seed_offset": 500000,
+    "oracle_kp": 5.0,
+    "oracle_vmax": 3.0,
+    "oracle_kv": 1.0,
+    "waypoint_mode": "corners",
+    "n_samples_leg": 8,
+    "leg_start_at_rest": true,
+    "save_png": true,
+    "out": "experiments/blocked/results/confirm2",
+    "er": {
+      "check_step": 32,
+      "chunk": 16
+    },
+    "stitch": {
+      "length": 576,
+      "stride": 192,
+      "boundary": "x0",
+      "n": 16,
+      "max_wall_points": null,
+      "max_jump": 0.5
+    },
+    "run_suffix": "_nowall_cpu"
+  },
+  "config_path": "experiments/blocked/configs/confirm2_stitch_nowall_cpu.json",
+  "method": "b2_stitch",
+  "seeds": [
+    7106,
+    7109,
+    7113
+  ],
+  "git_commit": "unknown",
+  "started": "2026-12-02 08:41:42",
+  "python": "3.8.20",
+  "max_episode_steps": 800,
+  "target": [
+    7.0,
+    9.0
+  ],
+  "diffusion_epoch": 1960000,
+  "horizon": 384,
+  "n_diffusion_steps": 256,
+  "device": "cpu",
+  "torch_threads": 2,
+  "torch_version": "1.9.1+cpu",
+  "load_time_s": 55.021934986001725
+}

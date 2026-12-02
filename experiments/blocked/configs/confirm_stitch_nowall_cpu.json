@@ -1,6 +1,6 @@
 {
   "name": "blocked_confirm_stitch_nowall_cpu",
-  "description": "Exploratory, added after the results freeze (2026-12-02, branch ken/confirm-astar): b2_stitch_nowall on the stored confirm scenarios within budget with a longer detour (route left <= 15), where it was not run. Tests whether the within-budget gain of b2_stitch (E3) needs the wall layout. VM CPU, so it pairs with the Apple GPU runs by scenario, not seed by seed.",
+  "description": "Exploratory, added after the results freeze (2026-12-02, branch ken/confirm-astar): b2_stitch_nowall on the stored confirm scenarios within budget with a longer detour (route left <= 15), where it was not run. Tests whether the within-budget gain of b2_stitch (E3) needs the wall layout. Also run on the beyond-budget scenarios (route left >= 16) as a device check against the stored Apple GPU b2_stitch_nowall. VM CPU, so it pairs with the Apple GPU runs by scenario, not seed by seed.",
   "env": "maze2d-large-v1",
   "diffusion_loadpath": "diffusion/H384_T256",
   "diffusion_epoch": "latest",
