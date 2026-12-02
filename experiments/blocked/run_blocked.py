@@ -553,6 +553,8 @@ def main():
     planner = FrozenDiffuserPlanner(cfg['env'], cfg['diffusion_loadpath'], cfg['diffusion_epoch'],
                                     cfg['device'], threads=cfg.get('torch_threads', 0))
     env = load_env(cfg['env'])
+    if cfg.get('max_episode_steps'):        # diagnostic only: a longer step limit than the env's (800)
+        env.max_episode_steps = int(cfg['max_episode_steps'])
     meta = dict(config=cfg, config_path=os.path.relpath(os.path.abspath(args.config), REPO), method=args.method,
                 seeds=[s['seed'] for s in scen], git_commit=git_commit(), started=time.strftime('%Y-%m-%d %H:%M:%S'),
                 python=sys.version.split()[0], max_episode_steps=env.max_episode_steps,

@@ -1,0 +1,299 @@
+{
+  "method": "ours",
+  "env": "maze2d-large-v1",
+  "seed": 7088,
+  "obstacle": "full",
+  "blocked_cell": "2,6",
+  "t_appear": 60,
+  "start_cell": "2,8",
+  "goal_cell": "7,4",
+  "base_cells": 10,
+  "detour_cells": 14,
+  "success": true,
+  "first_success_step": 625,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 0.47778473892429457,
+  "min_dist_to_goal": 0.47778473892429457,
+  "steps": 625,
+  "planning_time_s": 122.11851140393901,
+  "n_plans": 12,
+  "n_samples": 97,
+  "n_replans": 11,
+  "n_triggers": 1,
+  "n_astar_calls": 1,
+  "n_lag_replans": 0,
+  "nfe": 24832,
+  "er_rejected": 0,
+  "stitch_draws": 0,
+  "stitch_adopted": 0,
+  "first_replan_n_clear": 0,
+  "used_astar": true,
+  "n_no_detour": 0,
+  "legs": 7,
+  "waypoints_reached": 6,
+  "episode_time_s": 118.20929290100048,
+  "path_length": 14.95088854367119,
+  "exec_cells_visited": 16,
+  "wall_contact_steps": 0,
+  "wall_contact_events": 0,
+  "adopted_plans_with_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "events": [
+    {
+      "t": 60,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 60,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 60,
+      "event": "astar",
+      "route_cells": 14,
+      "through_gap": false,
+      "waypoints": [
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    },
+    {
+      "t": 60,
+      "event": "leg_plan",
+      "why": "first_leg",
+      "leg": 0,
+      "waypoint": [
+        3,
+        8
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 0
+    },
+    {
+      "t": 112,
+      "event": "waypoint_reached",
+      "leg": 0,
+      "waypoint": [
+        3,
+        8
+      ]
+    },
+    {
+      "t": 112,
+      "event": "leg_plan",
+      "why": "next_leg",
+      "leg": 1,
+      "waypoint": [
+        3,
+        10
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 7
+    },
+    {
+      "t": 160,
+      "event": "waypoint_reached",
+      "leg": 1,
+      "waypoint": [
+        3,
+        10
+      ]
+    },
+    {
+      "t": 160,
+      "event": "leg_plan",
+      "why": "next_leg",
+      "leg": 2,
+      "waypoint": [
+        5,
+        10
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 8
+    },
+    {
+      "t": 215,
+      "event": "waypoint_reached",
+      "leg": 2,
+      "waypoint": [
+        5,
+        10
+      ]
+    },
+    {
+      "t": 215,
+      "event": "leg_plan",
+      "why": "next_leg",
+      "leg": 3,
+      "waypoint": [
+        5,
+        8
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 8
+    },
+    {
+      "t": 296,
+      "event": "waypoint_reached",
+      "leg": 3,
+      "waypoint": [
+        5,
+        8
+      ]
+    },
+    {
+      "t": 296,
+      "event": "leg_plan",
+      "why": "next_leg",
+      "leg": 4,
+      "waypoint": [
+        5,
+        6
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 0
+    },
+    {
+      "t": 379,
+      "event": "leg_plan",
+      "why": "leg_ran_out",
+      "leg": 4,
+      "waypoint": [
+        5,
+        6
+      ],
+      "cells": 1,
+      "horizon": 32,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 2
+    },
+    {
+      "t": 430,
+      "event": "leg_plan",
+      "why": "leg_ran_out",
+      "leg": 4,
+      "waypoint": [
+        5,
+        6
+      ],
+      "cells": 1,
+      "horizon": 32,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 7
+    },
+    {
+      "t": 481,
+      "event": "leg_plan",
+      "why": "leg_ran_out",
+      "leg": 4,
+      "waypoint": [
+        5,
+        6
+      ],
+      "cells": 1,
+      "horizon": 32,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 6
+    },
+    {
+      "t": 523,
+      "event": "waypoint_reached",
+      "leg": 4,
+      "waypoint": [
+        5,
+        6
+      ]
+    },
+    {
+      "t": 523,
+      "event": "leg_plan",
+      "why": "next_leg",
+      "leg": 5,
+      "waypoint": [
+        7,
+        6
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 0
+    },
+    {
+      "t": 576,
+      "event": "waypoint_reached",
+      "leg": 5,
+      "waypoint": [
+        7,
+        6
+      ]
+    },
+    {
+      "t": 576,
+      "event": "leg_plan",
+      "why": "next_leg",
+      "leg": 6,
+      "waypoint": [
+        7,
+        4
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 8
+    }
+  ]
+}

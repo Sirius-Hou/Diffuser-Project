@@ -1,0 +1,134 @@
+{
+  "method": "ours",
+  "env": "maze2d-large-v1",
+  "seed": 6094,
+  "obstacle": "full",
+  "blocked_cell": "5,8",
+  "t_appear": 60,
+  "start_cell": "7,4",
+  "goal_cell": "3,10",
+  "base_cells": 8,
+  "detour_cells": 12,
+  "success": true,
+  "first_success_step": 474,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 0.4664179979602077,
+  "min_dist_to_goal": 0.4664179979602077,
+  "steps": 474,
+  "planning_time_s": 72.29006138303612,
+  "n_plans": 5,
+  "n_samples": 41,
+  "n_replans": 4,
+  "n_triggers": 1,
+  "n_astar_calls": 1,
+  "n_lag_replans": 0,
+  "nfe": 10496,
+  "er_rejected": 0,
+  "stitch_draws": 0,
+  "stitch_adopted": 0,
+  "first_replan_n_clear": 2,
+  "used_astar": true,
+  "n_no_detour": 0,
+  "legs": 2,
+  "waypoints_reached": 1,
+  "episode_time_s": 66.40030435300014,
+  "path_length": 14.856991304439914,
+  "exec_cells_visited": 15,
+  "wall_contact_steps": 30,
+  "wall_contact_events": 2,
+  "adopted_plans_with_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "events": [
+    {
+      "t": 60,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 60,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 2
+    },
+    {
+      "t": 360,
+      "event": "lag_trigger",
+      "lag": 1.0663154912179265
+    },
+    {
+      "t": 360,
+      "event": "astar",
+      "route_cells": 3,
+      "through_gap": false,
+      "waypoints": [
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          10
+        ]
+      ]
+    },
+    {
+      "t": 360,
+      "event": "leg_plan",
+      "why": "first_leg",
+      "leg": 0,
+      "waypoint": [
+        1,
+        10
+      ],
+      "cells": 1,
+      "horizon": 32,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 8
+    },
+    {
+      "t": 411,
+      "event": "leg_plan",
+      "why": "leg_ran_out",
+      "leg": 0,
+      "waypoint": [
+        1,
+        10
+      ],
+      "cells": 1,
+      "horizon": 32,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 8
+    },
+    {
+      "t": 421,
+      "event": "waypoint_reached",
+      "leg": 0,
+      "waypoint": [
+        1,
+        10
+      ]
+    },
+    {
+      "t": 421,
+      "event": "leg_plan",
+      "why": "next_leg",
+      "leg": 1,
+      "waypoint": [
+        3,
+        10
+      ],
+      "cells": 2,
+      "horizon": 64,
+      "n": 8,
+      "n_clear": 8,
+      "n_on_route": 8
+    }
+  ]
+}

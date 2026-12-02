@@ -1,0 +1,81 @@
+{
+  "config": {
+    "name": "blocked_confirm_lag_t1200",
+    "description": "Diagnostic, added after the results freeze (2026-12-02, branch ken/confirm-astar): confirm_lag.json with the step limit raised from 800 to 1200, ours only, on the beyond-budget seeds where ours+lag timed out still moving. Same CPU draws, so the first 800 steps should equal the ours_lag episode; asks whether ours fails on speed rather than on the route. Not a success criterion.",
+    "env": "maze2d-large-v1",
+    "diffusion_loadpath": "diffusion/H384_T256",
+    "diffusion_epoch": "latest",
+    "device": "cpu",
+    "torch_threads": 2,
+    "success_radius": 0.5,
+    "scenarios": {
+      "seed_start": 6000,
+      "max_seeds": 900,
+      "n_full": 120,
+      "n_partial": 0,
+      "t_appear": [
+        60,
+        100,
+        140
+      ],
+      "min_ahead_cells": 2,
+      "partial_frac": 0.5,
+      "random_goal": true,
+      "min_goal_cells": 8
+    },
+    "n_samples": 16,
+    "k": 10,
+    "k_fixed": 100,
+    "max_triggers": 10,
+    "check_margin": 0.05,
+    "replan_horizon": "remaining",
+    "budget_slack_steps": 40,
+    "steps_per_cell": 32,
+    "min_horizon": 32,
+    "max_leg_cells": 4,
+    "waypoint_radius": 0.5,
+    "leg_grace_steps": 20,
+    "replan_seed_offset": 500000,
+    "oracle_kp": 5.0,
+    "oracle_vmax": 3.0,
+    "oracle_kv": 1.0,
+    "waypoint_mode": "corners",
+    "n_samples_leg": 8,
+    "leg_start_at_rest": true,
+    "save_png": true,
+    "out": "experiments/blocked/results/confirm",
+    "er": {
+      "check_step": 32,
+      "chunk": 16
+    },
+    "lag_trigger": 1.0,
+    "run_suffix": "_lag_t1200",
+    "max_episode_steps": 1200
+  },
+  "config_path": "experiments/blocked/configs/confirm_lag_t1200.json",
+  "method": "ours",
+  "seeds": [
+    6041,
+    6056,
+    6085,
+    6102,
+    6118,
+    6122,
+    6124
+  ],
+  "git_commit": "unknown",
+  "started": "2026-12-02 05:25:18",
+  "python": "3.8.20",
+  "max_episode_steps": 1200,
+  "target": [
+    7.0,
+    9.0
+  ],
+  "diffusion_epoch": 1960000,
+  "horizon": 384,
+  "n_diffusion_steps": 256,
+  "device": "cpu",
+  "torch_threads": 2,
+  "torch_version": "1.9.1+cpu",
+  "load_time_s": 60.93200413100021
+}

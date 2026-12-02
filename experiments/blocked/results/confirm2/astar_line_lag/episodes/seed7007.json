@@ -1,0 +1,91 @@
+{
+  "method": "astar_line",
+  "env": "maze2d-large-v1",
+  "seed": 7007,
+  "obstacle": "full",
+  "blocked_cell": "6,7",
+  "t_appear": 100,
+  "start_cell": "7,5",
+  "goal_cell": "7,10",
+  "base_cells": 5,
+  "detour_cells": 5,
+  "success": false,
+  "first_success_step": null,
+  "obstacle_collision": true,
+  "obstacle_collision_step": 108,
+  "obstacle_collisions": 1,
+  "excluded_reason": "",
+  "final_dist_to_goal": 3.675080099191349,
+  "min_dist_to_goal": 3.675080099191349,
+  "steps": 108,
+  "planning_time_s": 6.906323124887422,
+  "n_plans": 1,
+  "n_samples": 1,
+  "n_replans": 1,
+  "n_triggers": 0,
+  "n_astar_calls": 1,
+  "n_lag_replans": 0,
+  "nfe": 256,
+  "er_rejected": 0,
+  "stitch_draws": 0,
+  "stitch_adopted": 0,
+  "first_replan_n_clear": null,
+  "used_astar": true,
+  "n_no_detour": 0,
+  "legs": 4,
+  "waypoints_reached": 0,
+  "episode_time_s": 0.020854166999924928,
+  "path_length": 3.3449134696294127,
+  "exec_cells_visited": 5,
+  "wall_contact_steps": 0,
+  "wall_contact_events": 0,
+  "adopted_plans_with_wall_points": 1,
+  "stalled_last100": false,
+  "failure_reason": "obstacle_collision",
+  "events": [
+    {
+      "t": 100,
+      "event": "lag_trigger",
+      "lag": 1.540556377179751
+    },
+    {
+      "t": 100,
+      "event": "astar",
+      "route_cells": 7,
+      "through_gap": false,
+      "waypoints": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "t": 100,
+      "event": "leg_plan",
+      "why": "first_leg",
+      "leg": 0,
+      "waypoint": [
+        5,
+        6
+      ],
+      "cells": 1,
+      "horizon": 32,
+      "n": 0,
+      "n_clear": 1,
+      "n_on_route": null
+    }
+  ]
+}
