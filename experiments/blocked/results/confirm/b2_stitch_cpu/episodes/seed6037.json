@@ -1,0 +1,130 @@
+{
+  "method": "b2_stitch",
+  "env": "maze2d-large-v1",
+  "seed": 6037,
+  "obstacle": "full",
+  "blocked_cell": "1,4",
+  "t_appear": 60,
+  "start_cell": "5,6",
+  "goal_cell": "1,2",
+  "base_cells": 6,
+  "detour_cells": 8,
+  "success": true,
+  "first_success_step": 488,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 0.4959067555171981,
+  "min_dist_to_goal": 0.4959067555171981,
+  "steps": 488,
+  "planning_time_s": 304.9901583280662,
+  "n_plans": 6,
+  "n_samples": 321,
+  "n_replans": 3,
+  "n_triggers": 3,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 28374,
+  "er_rejected": 278,
+  "stitch_draws": 2,
+  "stitch_adopted": 0,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 300.6890213299994,
+  "path_length": 16.02708551201793,
+  "exec_cells_visited": 17,
+  "wall_contact_steps": 15,
+  "wall_contact_events": 3,
+  "adopted_plans_with_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "events": [
+    {
+      "t": 60,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 60,
+      "event": "er_sample",
+      "particles": 112,
+      "rejected": 110,
+      "nfe": 4142,
+      "chunks": 7,
+      "fallback": false
+    },
+    {
+      "t": 60,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 60,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 85.64712389600027,
+      "adopted": false
+    },
+    {
+      "t": 70,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 70,
+      "event": "er_sample",
+      "particles": 96,
+      "rejected": 92,
+      "nfe": 4060,
+      "chunks": 6,
+      "fallback": false
+    },
+    {
+      "t": 70,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 70,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 77.35971305500061,
+      "adopted": false
+    },
+    {
+      "t": 80,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 80,
+      "event": "er_sample",
+      "particles": 80,
+      "rejected": 76,
+      "nfe": 3532,
+      "chunks": 5,
+      "fallback": false
+    },
+    {
+      "t": 80,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 1
+    }
+  ]
+}

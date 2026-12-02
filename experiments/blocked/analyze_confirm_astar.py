@@ -2,10 +2,11 @@
 Map-based methods on the confirm scenarios (exploratory, added after the results freeze, 2026-12-02).
 
 astar_line + lag and ours (corners) + lag (configs/confirm{,2}_lag.json, VM CPU) against the stored map-free runs
-(B2, b2_er, b2_stitch, b2_stitch_nowall; Apple GPU), plus b2_stitch_nowall_cpu (VM CPU; within budget, longer
-detour, and beyond budget as a device check against the stored b2_stitch_nowall) on the same scenarios and t=0 plans. The ball path before the
-obstacle appears is identical across devices; after it, the CPU runs draw their own samples, so the pairing is by
-scenario, not seed by seed.
+(B2, b2_er, b2_stitch, b2_stitch_nowall; Apple GPU), plus b2_stitch_cpu and b2_stitch_nowall_cpu (VM CPU; within
+budget with a longer detour, and beyond budget), which give same-device comparisons and split the wall effect from
+the device effect. Same scenarios and t=0 plans throughout. The ball path before the obstacle appears is identical
+across devices; after it, the CPU runs draw their own samples, so CPU vs Apple GPU pairs by scenario, not seed by
+seed.
 
 Groups as in analyze_ext.py stitch: route left (shortest route around the blocked cell from the B2 ball at
 t_appear) >= 16 is beyond budget, <= 15 within; within budget is split further into longer detour (the blocked
@@ -30,13 +31,16 @@ from experiments.common import maze_utils as mu  # noqa: E402
 
 RES = os.path.join(REPO, 'experiments/blocked/results')
 BATCHES = ('confirm', 'confirm2')
-FREE = ('B2', 'b2_er', 'b2_stitch', 'b2_stitch_nowall', 'b2_stitch_nowall_cpu')
+FREE = ('B2', 'b2_er', 'b2_stitch', 'b2_stitch_cpu', 'b2_stitch_nowall', 'b2_stitch_nowall_cpu')
 MAP = ('astar_line_lag', 'ours_lag')
 FAILS = ('obstacle_collision', 'stuck_on_wall', 'timeout_still_moving', 'stalled_off_goal')
 PAIRS = [('ours_lag', 'b2_stitch'), ('astar_line_lag', 'b2_stitch'), ('ours_lag', 'b2_stitch_nowall'),
          ('astar_line_lag', 'ours_lag'), ('ours_lag', 'B2'), ('ours_lag', 'b2_er'),
          ('b2_stitch_nowall_cpu', 'b2_er'), ('b2_stitch_nowall_cpu', 'b2_stitch'), ('ours_lag', 'b2_stitch_nowall_cpu'),
-         ('b2_stitch_nowall_cpu', 'b2_stitch_nowall')]  # last one: same method, CPU vs Apple GPU (device check)
+         ('b2_stitch_nowall_cpu', 'b2_stitch_nowall'),  # same method, CPU vs Apple GPU (device check)
+         ('ours_lag', 'b2_stitch_cpu'), ('astar_line_lag', 'b2_stitch_cpu'),  # same device (VM CPU)
+         ('b2_stitch_cpu', 'b2_stitch'),  # device effect, with walls
+         ('b2_stitch_cpu', 'b2_stitch_nowall_cpu')]  # wall effect, same device
 
 
 def load():

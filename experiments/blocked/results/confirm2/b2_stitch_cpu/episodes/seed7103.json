@@ -1,0 +1,99 @@
+{
+  "method": "b2_stitch",
+  "env": "maze2d-large-v1",
+  "seed": 7103,
+  "obstacle": "full",
+  "blocked_cell": "4,6",
+  "t_appear": 140,
+  "start_cell": "4,10",
+  "goal_cell": "2,6",
+  "base_cells": 6,
+  "detour_cells": 12,
+  "success": true,
+  "first_success_step": 505,
+  "obstacle_collision": false,
+  "obstacle_collision_step": null,
+  "obstacle_collisions": 0,
+  "excluded_reason": "",
+  "final_dist_to_goal": 0.4850520531776351,
+  "min_dist_to_goal": 0.4850520531776351,
+  "steps": 505,
+  "planning_time_s": 176.95483426609644,
+  "n_plans": 4,
+  "n_samples": 145,
+  "n_replans": 2,
+  "n_triggers": 2,
+  "n_astar_calls": 0,
+  "n_lag_replans": 0,
+  "nfe": 13564,
+  "er_rejected": 124,
+  "stitch_draws": 1,
+  "stitch_adopted": 0,
+  "first_replan_n_clear": 0,
+  "used_astar": false,
+  "n_no_detour": 0,
+  "legs": 0,
+  "waypoints_reached": 0,
+  "episode_time_s": 170.21490376400106,
+  "path_length": 18.274285944604884,
+  "exec_cells_visited": 19,
+  "wall_contact_steps": 6,
+  "wall_contact_events": 2,
+  "adopted_plans_with_wall_points": 0,
+  "stalled_last100": false,
+  "failure_reason": "",
+  "events": [
+    {
+      "t": 140,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 140,
+      "event": "er_sample",
+      "particles": 96,
+      "rejected": 93,
+      "nfe": 3837,
+      "chunks": 6,
+      "fallback": false
+    },
+    {
+      "t": 140,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 0
+    },
+    {
+      "t": 140,
+      "event": "stitch",
+      "n": 16,
+      "length": 576,
+      "n_clear": 0,
+      "n_valid": 0,
+      "time_s": 97.02915132999988,
+      "adopted": false
+    },
+    {
+      "t": 150,
+      "event": "trigger",
+      "leg": null
+    },
+    {
+      "t": 150,
+      "event": "er_sample",
+      "particles": 32,
+      "rejected": 31,
+      "nfe": 1279,
+      "chunks": 2,
+      "fallback": false
+    },
+    {
+      "t": 150,
+      "event": "replan",
+      "horizon": 384,
+      "n": 16,
+      "n_clear": 1
+    }
+  ]
+}
