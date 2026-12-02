@@ -113,10 +113,11 @@ class PlanningLoop:
             g = self.cfg['guide']
             cost = gd.Cost(self.obstacle, g['margin'], self.maze if g.get('walls') else None,
                            wall_margin=g.get('wall_margin', 0.0), wall_weight=g.get('walls', 0.0),
-                           smooth_weight=g.get('smooth', 0.0))
+                           smooth_weight=g.get('smooth', 0.0), device=self.planner.device)
             t_start = time.perf_counter()
+            # xt_gain: the 'xt0' shift of x_t (PREREGISTRATION_ext.md section C); default 1.0 = the old behaviour
             plans, _, _ = gd.guided_sample(self.planner, state, goal_xy, n, cost, g['scale'], g.get('window', 'all'),
-                                           g.get('variant', 'x0'), horizon=horizon)
+                                           g.get('variant', 'x0'), horizon=horizon, xt_gain=g.get('xt_gain', 1.0))
             dt = time.perf_counter() - t_start
             self.nfe += n * self.planner.n_diffusion_steps
         elif self.method in ('b2_er', 'b2_stitch') and use_obstacle:
