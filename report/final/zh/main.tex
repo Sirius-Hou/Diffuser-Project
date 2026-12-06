@@ -1,4 +1,5 @@
-% 编译：tectonic main.tex（或 xelatex main.tex）。这是 ../en/main.tex 的简体中文对照译稿，内容与英文版逐段对应，供审阅用。
+% 编译：xelatex main.tex（两次）。这是 ../en/main.tex 的简体中文对照译稿，内容与英文版逐段对应，供审阅用。
+% 题目、故事线与主要数字依照简报 report/Diffuser_Rerouting_Waterloo_EN.pdf（12 月 4 日）。
 % 带宏的数字来自 report/figures/numbers.tex；其余数字的出处见 report/final/SOURCES.md。
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
@@ -18,9 +19,8 @@
 \usepackage[noend]{algpseudocode}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{../../figures/}{../../../experiments/blocked/figures/}}
+\graphicspath{{../../figures/}{../../../experiments/blocked/figures/}{../../../experiments/blocked/results/diag/stitch/}}
 \input{../../figures/numbers.tex}
-\newcommand{\Hcal}{\mathcal{H}}
 \newcommand{\xh}{\hat{x}_0}
 \algrenewcommand\algorithmicindent{0.8em}
 \newtheorem{proposition}{命题}
@@ -32,395 +32,225 @@
 
 \begin{document}
 
-\title{不重新训练，让预训练的 Diffuser 在被堵住的迷宫中改道\\
-\large 冻结扩散规划器的更早发现、可行走廊与更省算力的采样}
+\title{不重新训练，让预训练的 Diffuser 在被堵住的迷宫中改道}
 
 \author{\IEEEauthorblockN{Ke-Ting Wu, Xin-Yi Lin, Ken Chiang, Sirius Hou}
-\IEEEauthorblockA{ECE 780 T13 Robot Learning, University of Waterloo}}
+\IEEEauthorblockA{ECE 780 Robot Learning, University of Waterloo}}
 
 \maketitle
 
 \begin{abstract}
-Diffuser 这类扩散规划器一次生成整条轨迹，然后照着执行。我们研究在不重新训练的前提下，规划完成后环境发生微小变化时还能做什么：在
-D4RL Maze2D-Large 中，一个新障碍物在执行途中占据单格宽走廊的一格，正在执行的计划因此无法到达终点。模型权重和地图都不变，只改变模型外面的规划循环。预测碰撞触发器在碰撞之前、并且只在必要时重新规划；best-of-$N$
-采样保留一条避开障碍物的计划；若全都避不开，就由 A* 选一条新走廊，让冻结的 Diffuser 分段沿它前进。在 46
-个成对情境上（事先登记），需要更长绕路时的成功率从 34\% 提高到 79--86\%（精确 McNemar 检验 $p=0.0002$），规划时间少
-37\%；换用新的采样噪声重跑时，转角路标版本仍然显著（$p\le0.0005$），事先登记的路口版本则不显著（$p=0.065$）。冻结模型无法自行改道有两个原因：一条计划只能覆盖约
-$vH$ 格，这个长度由训练数据决定；在这个长度以内，走哪条走廊在 256 个去噪步的前约 32
-步就随机决定了。每个限制各导出一个不需要地图的采样器。\emph{早期拒绝}在样本的早期估计已经撞上障碍物时就停止去噪；在 240
-个新情境上（事先登记），它把绕路在预算内时的成功率从 67\% 提高到 77\%（$p=0.0066$），同时少用 36\%
-的网络评估次数。\emph{窗口拼接}用训练长度的重叠窗口一起去噪，把预算外的成功率从 7\% 提高到 71\%（$p=3\times10^{-8}$）。
+Diffuser 这类扩散规划器先采样一整条轨迹，再照着执行。计划采样完之后，如果出现模型从没见过的东西，计划就不再可行，而每次变化都重新训练并不现实。我们的问题是：只改变冻结的预训练 Diffuser 的\emph{使用方式}，能走多远？在 D4RL Maze2D-Large 上使用原作者发布的模型，一个障碍物在执行途中占据单格宽走廊的一格。只靠重新规划，大部分绕路都失败：预测碰撞触发加 best-of-16 重新采样，29 个需要更长绕路的情境只完成 10 个。我们把原因追溯到冻结模型的两个限制：一条 384 步的计划只能覆盖约 14 格，所以更长的绕路几乎画不出来；在这个预算以内，走哪条走廊在 256 个去噪步的前约 32 步就随机决定了。由这两个限制导出三个不需要地图的修法：把两个去噪窗口拼成一条更长的计划（长绕路：41 个中从 3 个到 29 个）、在第 32 个去噪步丢掉已撞上的样本（短绕路：54\% 到 71\%），以及在早期推动含噪声的样本（可用计划：1536 条中从 365 到 480，离线）。它们都有帮助，但没有一个能选走廊。让 A* 选走廊、冻结的 Diffuser 一段一段画出来，需要更长绕路时的成功率从 34\% 提高到 79--86\%（事先登记，精确 McNemar 检验 $p=0.0002$），规划时间少 37\%；在预算内必须换走廊的情境中成功率达到 92\%。学出来的动作仍然可用；路线需要一个规划器。
 \end{abstract}
 
-\section{引言}
-Diffuser~\cite{janner2022diffuser} 通过对整条状态--动作轨迹去噪来规划，起点和终点用 inpainting 固定。在 D4RL
-Maze2D~\cite{fu2020d4rl} 上，它的训练数据中唯一的障碍物是迷宫墙壁；测试时它采样一条计划并照着执行。实际部署的机器人很少遇到与训练时完全相同的地图：一扇门被关上，一辆推车停在走廊里。这种变化相对整张地图很小，但在走廊只有一格宽的迷宫里，堵住一格就会让当前计划、以及所有经过这条走廊的计划都无法执行（图~\ref{fig:scenario}）。每次变化都重新训练模型并不现实。因此我们的问题是：\emph{模型和地图除新障碍物外都固定不变时，一个不需训练的规划循环能否更早发现计划将会失败、找到仍能到达终点的路线，并且用更少的算力做到？}
+\section{引言与相关工作}
+为一个场景采样的计划，在场景于采样后改变时可能变得不可行：自动驾驶汽车前方的道路突然被堵住，或者抓着的物体滑掉了。盲目照着旧计划走会撞上。规划器应该发现变化并重新规划，而且不重新训练、可靠、额外算力少。
 
-扩散模型的重新规划已有研究，但都不针对这种情况。每一步都重新规划代价很高~\cite{punyamoorty2025dynamic}，甚至会降低回报~\cite{zhou2023adaptive}；自适应方法根据模型的似然~\cite{zhou2023adaptive}、集成模型的不确定性~\cite{punyamoorty2025dynamic}或跟踪误差~\cite{liu2026dagstl}触发重新规划，但都不检查计划剩下的部分会不会撞上新障碍物。局部排斥~\cite{teshome2025realtime}能把计划推离障碍物，却无法换走廊。
+Diffuser~\cite{janner2022diffuser} 通过对整条状态--动作轨迹去噪来规划，起点和终点用 inpainting 固定。在 D4RL Maze2D~\cite{fu2020d4rl} 上，它的训练数据中唯一的障碍物是墙；测试时它采样一条计划并照着执行。在走廊只有一格宽的迷宫里，堵住一格就会让当前计划、以及所有经过这条走廊的计划都不可行（图~\ref{fig:scenario}）。我们的问题是：\emph{训练之后出现了预训练 Diffuser 从没见过的东西时，只改变冻结模型的使用方式，能走多远？}我们的目标是找出冻结规划器的限制、更早发现计划已坏，并以更少的算力达到更高的成功率；只改规划与采样，从不改模型。
 
-\textbf{贡献。}每一步我们都同时衡量成功率和算力。
-(1)~一个不需训练、由事件触发的冻结 Diffuser 改道循环（预测碰撞触发、best-of-$N$、A*
-选走廊、Diffuser 分段），以一次加一个元件的阶梯形式，在事先登记的协议下用成对精确检验评估，并换用新的采样噪声重跑。
-(2)~对冻结规划器的诊断：一个可由训练数据预测的长度预算 $\ell\approx vH$（在三个预训练模型上检验，并控制了障碍物位置），以及走廊的早期锁定（speciation）；一个热启动测试表明，长绕路是难以采样到，而不是无法表示。
-(3)~由这两个限制导出的两个不需要地图的采样器：早期拒绝（附带何时能省算力的条件，命题~\ref{prop:er}）和解除长度预算的窗口拼接；两者都通过了事先登记的闭环测试。
-(4)~何时该重新规划、何时需要地图、学出来的分段何时有用的设计规则。
+\textbf{贡献。}
+(1)~一个受控的测试平台，以及一组围绕原作者发布的 Maze2D-Large Diffuser、不需训练的规划循环阶梯，在事先登记的成对协议下评估：只靠重新规划，需要更长绕路时只完成 34\%。
+(2)~解释其原因的冻结模型的两个限制：约 14 格的计划长度预算，以及去噪过程中早期、随机的走廊锁定。
+(3)~由这两个限制导出的三个不需要地图的修法（窗口拼接、早期拒绝、早期推动），每个都经过测试；它们提高成功率，但没有一个会选走廊。
+(4)~路线与动作的分工：A* 选走廊，冻结的 Diffuser 一段一段画出来，把更长绕路的成功率提高到 79--86\%；我们认为在训练后世界发生变化时，这种分工是一般性的经验。
 
-\section{相关工作}
-\textbf{带路标的扩散规划。}Diffuser 支持在任意时间步做 inpainting；Hierarchical
-Diffuser~\cite{chen2024simple} 和 DAG-STL~\cite{liu2026dagstl} 经由子目标串接各段，G2SD~\cite{yang2026g2sd}
-在学出的潜在图上搜索，引导预训练的 Diffuser 依次经过图中节点（同样在
-Maze2D-Large）。这些方法中不安全区域都在规划前已知，模型只规划一次；我们处理的是执行途中才出现的障碍物。HaltNav~\cite{yu2026haltnav}
-从拓扑图删除被堵的边并重跑 A*~\cite{hart1968formal}，但驱动的是视觉语言策略，而不是轨迹扩散模型；扩散策略~\cite{chi2023diffusion}
-则每一步都闭环行动。
+\textbf{带路标的扩散规划。}Diffuser 支持在任意时间步做 inpainting；Hierarchical Diffuser~\cite{chen2024simple} 和 DAG-STL~\cite{liu2026dagstl} 经由子目标串接各段，G2SD~\cite{yang2026g2sd} 在学出的潜在图上搜索，引导预训练的 Diffuser 依次经过图中节点（同样在 Maze2D-Large）。这些方法中不安全区域都在规划前已知，模型只规划一次；我们处理的是执行途中才出现的障碍物。
 
-\textbf{重新规划与 guidance。}自适应重新规划~\cite{zhou2023adaptive,punyamoorty2025dynamic}根据模型内部信号决定\emph{何时}重新规划；我们用的是预测碰撞。代价梯度
-guidance~\cite{janner2022diffuser,teshome2025realtime} 是不用图、也不需训练的自然替代方案；我们把它当作基线通道来测试。
+\textbf{重新规划。}每一步都重新规划代价很高~\cite{punyamoorty2025dynamic}，甚至会降低回报~\cite{zhou2023adaptive}；自适应方法根据模型的似然~\cite{zhou2023adaptive}、集成模型的不确定性~\cite{punyamoorty2025dynamic}或跟踪误差~\cite{liu2026dagstl}触发重新规划，但都不检查计划剩下的部分会不会撞上新障碍物。局部排斥~\cite{teshome2025realtime}能把计划推离障碍物，却无法换走廊。我们在预测到碰撞时触发。
 
-\textbf{采样动态与测试时搜索。}扩散采样器在高噪声时确定粗略结构、低噪声时确定细节~\cite{choi2022perception}；理论描述了一个对称性破缺~\cite{raya2023spontaneous}或
-speciation~\cite{biroli2024dynamical} 转变，之后样本就锁定在某一个模态。序贯蒙特卡洛~\cite{wu2023practical}和由验证器引导的噪声搜索~\cite{ma2025inference}在采样时投入额外算力，SDEdit~\cite{meng2022sdedit}
-则从加噪的草图开始去噪。我们测量轨迹规划器的 speciation 步，并用它做一个最小的搜索：丢掉已经锁定在被堵走廊上的粒子。MultiDiffusion~\cite{bartal2023multidiffusion}
-融合重叠的去噪窗口来生成比训练尺寸更大的图像；我们用同样的融合来生成比训练 horizon 更长的计划。
+\textbf{拆开路线与动作。}也有其他工作把问题拆开：NoMaD~\cite{sridhar2023nomad} 从拓扑图取子目标、用扩散生成导航动作，HDP~\cite{ma2024hdp} 预测下一个手臂姿态、用扩散生成关节轨迹，HaltNav~\cite{yu2026haltnav} 在拓扑图上为视觉语言策略重跑 A*~\cite{hart1968formal}。前两者都重新训练了扩散模型；我们用 A* 选路线，预训练的 Diffuser 保持冻结。
 
-\section{问题设定与分析}
-\textbf{设定。}迷宫是由空格子 $V$ 组成的 4 连通网格；地图和模型都固定。智能体是一个质点，状态为
-$s=(x,y,\dot x,\dot y)$，输入为力，在 MuJoCo~\cite{todorov2012mujoco} 中模拟。在时刻 $t_a$，一个障碍物占据一个空格
-$o$；从此刻起它的位置完全已知（完美感知），碰到它即判定该回合失败。成功的定义是在 800 步内到达终点 $g$ 的 0.5
-范围内且没有碰到 $o$；碰墙另行报告。
-
-\textbf{冻结的规划器。}Diffuser 在计划 $\tau\in\mathbb{R}^{H\times4}$（Large 为 $H=384$）上定义
-$p_\theta(\tau\mid\tau_0=s,\ \tau_{H-1}=(g,0))$，用 $T=256$ 个反向步采样；在反向步 $j$（从噪声最大处 $j=0$
-起算），U-Net 输出一个干净轨迹的估计 $\xh^{(j)}$。PD 控制器按时间跟踪计划。一条完整样本需要 $T$
-次网络评估（NFE），这是我们的算力单位。
-
-\textbf{规划循环即滚动时域控制。}我们的循环是以冻结 Diffuser 为轨迹优化器的滚动时域控制，但按事件、而不是按固定频率重新规划。障碍物只通过这些事件以及保留哪些样本进入规划，从不经过训练。
-
-\textbf{走廊类别。}$o$ 被堵住后，从 $s$ 到 $g$ 的路线按所用的走廊分成类别 $h\in\Hcal$；$h_o$ 是经过 $o$
-的类别。设 $q\le 1-\pi_\theta(h_o\mid s,g)$ 为一条样本\emph{可用}（避开 $o$、穿墙点不超过 5 个、没有跳点）的概率，则
-\begin{equation}
-P(\text{best-of-}N\text{ 找到可用计划}) = 1-(1-q)^N. \label{eq:bon}
-\end{equation}
-只有 $q>0$ 时重新采样才有用，而且代价随 $N$ 线性增长；问题在于是什么让 $q$ 变小。
-
-\textbf{硬限制：长度预算。}用 $H$ 步窗口训练的 Diffuser 学到了这种窗口通常走多远。设 $v$ 为训练数据每步移动距离的中位数，则一条计划大约覆盖
-\begin{equation}
-\ell_H \approx vH \text{ 格。} \label{eq:law}
-\end{equation}
-对 Large，$v=0.0356$ 格/步，得 $vH=13.7$，接近训练窗口长度的中位数（13.2
-格）；无论是否需要绕路，采样出的计划弧长中位数都是 14.6--17.7 格。于是远长于预算的路线超出了一条计划的能力：设 $L^*(s,g;o)$ 为避开
-$o$ 的最短路线，
-\begin{equation}
-L^*(s,g;o) > \ell_{\max} \;\Rightarrow\; \text{对任何 } N,\ q \approx 0, \label{eq:budget}
-\end{equation}
-其中 $\ell_{\max}$ 略高于 $vH$（在 14--15 格时可用绕路就变得罕见，见第~\ref{sec:limits}~节）。任何只保留一条 $H$
-步计划的方法（重新采样、代价 guidance、中间 inpainting）都继承这个限制。它限制的是窗口，而不是网络，第~\ref{sec:stitch}~节利用了这一点。
-
-\textbf{软限制：走廊的 speciation。}当 $L^*\le\ell_{\max}$ 时，$q$ 为正但随情境而变。扩散理论描述了一个早期转变，之后样本就锁定在数据分布的某个模态上~\cite{raya2023spontaneous,biroli2024dynamical}；在规划器里，模态就是走廊类别。设锁定步
-$j^*(\tau)$ 为 $\xh^{(j)}$ 的类别之后不再改变的第一个反向步。若 $j^*$ 很小，则 (i)~在它之后施加的代价梯度只能在类别内部移动样本，(ii)~最终类别可以在很小的
-$j$ 时从 $\xh^{(j)}$ 便宜地读出，早期拒绝正是利用了这一点。
-
-\textbf{分段。}A* 在 $V\setminus\{o\}$ 上给出一条路线，其中的路口（或转角）格子成为路标
-$w_1,\dots,w_m$。每段都很短（用转角时最多 4 格，远低于 $\ell_{\max}$），且其最短路线就是 A* 的子路线，所以两个限制都被避开，每段的
-$q\approx 1$。
+\textbf{采样动态。}扩散采样器在高噪声时先定下粗略结构~\cite{choi2022perception}；理论描述了一个对称性破缺~\cite{raya2023spontaneous}或物种形成（speciation）~\cite{biroli2024dynamical}转变，此后样本就锁定在一个模态上。序贯蒙特卡洛~\cite{wu2023practical}和对噪声的搜索~\cite{ma2025inference}在采样时多花算力，MultiDiffusion~\cite{bartal2023multidiffusion} 融合重叠窗口来生成比训练尺寸更大的图像。我们测量轨迹规划器的锁定步，并把这两个想法用在第~\ref{sec:fixes}~节的修法上。
 
 \section{方法}
+\textbf{设定。}迷宫是 4-连通的自由格网格。一颗球（质点，状态 $s=(x,y,\dot x,\dot y)$，二维力输入）在 MuJoCo~\cite{todorov2012mujoco} 中模拟。在时间 $t_a$ 一个障碍物占据一个自由格 $o$；此后它的位置已知，碰到它即以失败结束。成功指在 800 个控制步内到达终点 $g$ 0.5 格以内且没有碰到 $o$；碰墙另外记录。
+
+\textbf{冻结规划器：两个时钟。}Diffuser 在模型内部用 $T=256$ 个反向去噪步采样一条计划 $\tau\in\mathbb{R}^{H\times4}$（$H=384$ 个控制步）；在反向步 $j$（从最嘈杂的一步算起，$j=0$），U-Net 输出对完成计划的估计 $\xh^{(j)}$。每一步都用 inpainting 固定球和终点；之后由 PD 控制器按时间跟踪计划。障碍物从来不是输入：模型只为空迷宫画计划。一个完整样本耗费 $T$ 次网络函数评估（NFE）。若样本避开 $o$、墙内点不超过 5 个且没有跳跃，就称它\emph{有效}。若一个样本有效的概率为 $q$，best-of-$N$ 找到有效计划的概率是 $1-(1-q)^N$：只有 $q>0$ 时重新采样才有用。
+
+\textbf{事件触发的重新规划（B2）。}我们的循环是以冻结 Diffuser 为轨迹优化器的滚动时域控制，按事件而不是固定频率重新规划（算法~\ref{alg:loop}）。障碍物出现后，每 $k=10$ 个控制步检查当前计划剩下的部分是否进入 $o$ 的球半径加 0.05 范围内；不检查墙。这项检查不需要调用网络。只有预测到碰撞时，才从当前状态一次画出 $N=16$ 条计划，采用第一条避开 $o$ 的。仅此就是基线 B2。
+
 \begin{algorithm}[t]
 \caption{事件触发的改道循环（一个回合）}\label{alg:loop}
 \small
 \begin{algorithmic}[1]
-\State $\tau \gets$ Diffuser$(s_0, g)$；$t_0\gets 0$；分段 $\gets\emptyset$
+\State $\tau \gets$ Diffuser$(s_0, g)$; $t_0\gets 0$; legs $\gets\emptyset$
 \For{$t=0,\dots,799$}
-  \If{$t\ge t_a$ \textbf{且} $(t-t_a)\bmod k=0$}
-    \If{落后：$\|s_t-\tau_{t-t_0}\|>\delta$ \textbf{且} 分段 $=\emptyset$} \State 分段 $\gets$ \Call{Route}{$s_t$}
-    \ElsIf{$\tau_{t-t_0:}$ 撞上 $o$} \Comment{不需网络调用}
-      \If{分段 $\ne\emptyset$} \State 重新规划当前分段（8 条样本）
-      \Else \State $\{\tau^i\}_{i=1}^{N}\gets$ Diffuser$(s_t,g)$ \Comment{或 \textsc{EarlyReject}}
-        \State \textbf{若}有 $\tau^i$ 避开 $o$ \textbf{则}采用它，\textbf{否则}分段 $\gets$ \Call{Route}{$s_t$}
+  \If{$t\ge t_a$ \textbf{and} $(t-t_a)\bmod k=0$}
+    \If{lag: $\|s_t-\tau_{t-t_0}\|>\delta$ \textbf{and} legs $=\emptyset$} \State legs $\gets$ \Call{Route}{$s_t$}
+    \ElsIf{$\tau_{t-t_0:}$ hits $o$} \Comment{不调用网络}
+      \If{legs $\ne\emptyset$} \State 重画当前分段（8 个样本）
+      \Else \State $\{\tau^i\}_{i=1}^{N}\gets$ Diffuser$(s_t,g)$ \Comment{或不需地图的修法}
+        \State \textbf{if} 某个 $\tau^i$ 避开 $o$ \textbf{then} 采用它 \textbf{else} legs $\gets$ \Call{Route}{$s_t$}
       \EndIf
     \EndIf
   \EndIf
-  \State 施加 PD$(s_t,\tau_{t-t_0+1})$；$\|s_t-w\|\le 0.5$ 时进入下一段
+  \State 执行 PD$(s_t,\tau_{t-t_0+1})$；$\|s_t-w\|\le 0.5$ 时换下一段
 \EndFor
-\Function{Route}{$s$}：在 $V\setminus\{o\}$ 上跑 A*，路标取路口（+转角）；规划第一段
+\Function{Route}{$s$}：去掉 $o$ 跑 A*；路标放在路口（+转角）；画第一段
 \EndFunction
 \end{algorithmic}
 \end{algorithm}
 
-\textbf{及早发现堵塞（算法~\ref{alg:loop}）。}障碍物出现后，每 $k=10$ 个控制步，循环检查当前计划剩下的部分是否进入 $o$
-的球半径加 0.05 的范围内（不检查墙）。只有在会撞时，才从当前状态一次批量采样 $N=16$ 条计划，采用第一条避开 $o$
-的（best-of-$N$）；仅此一项就是基线 B2。这个检查不需要网络调用，所以不会撞的计划永远不会被重新采样。
+\textbf{两个限制（假设，第~\ref{sec:limits}~节检验）。}(i)~\emph{太长。}用 $H$ 步窗口训练的 Diffuser 会学到这种窗口走多远：设 $v$ 为训练数据的步长中位数，一条计划约覆盖 $vH$ 格（Large 上 $v=0.0356$ 格/步，$vH=13.7$，接近训练窗口的中位长度 13.2 格）。每条计划都必须在第 384 步到达终点，所以比约 14 格长很多的绕路，无论 $N$ 多大，一条计划都画不出来。(ii)~\emph{走错走廊。}在预算内 $q>0$，但样本在去噪早期就锁定一条走廊~\cite{raya2023spontaneous,biroli2024dynamical}；如果这个选择是随机的，许多样本就浪费在被堵的走廊上。
 
-\textbf{选择可行的走廊。}若 $N$ 条样本全都会撞，就由 A* 在去掉 $o$ 的迷宫图上改道。每一段由冻结的 Diffuser
-规划，起点（静止）和路标用 inpainting 固定，horizon 为每格 32 步（最少 32；U-Net 是全卷积的，所以更短的 horizon
-不需重新训练）。它在 8 条样本中采用一条避开 $o$ 的，优先偏离路线格数少、穿墙点少的；某段用完或预测会撞时就重新规划该段。\emph{路口}模式用有三个以上开放邻格的格子（事先登记的方法）；\emph{转角}模式再加上每个转弯，并把长于
-4 格的段切开。可选的\emph{落后触发}在球落后计划超过 $\delta=1$ 格时把控制交给 A* 分段。
+\subsection{三个不需要地图的修法}\label{sec:fixes}
+\textbf{修法 1：窗口拼接（对付“太长”）。}一条 $L=H+(W{-}1)S$ 步的计划作为一个序列去噪：每个反向步，不变的 U-Net 清理 $W$ 个训练长度 $H$ 的重叠窗口（步幅 $S=H/2$），重叠处的预测 $\xh$ 取平均，与 MultiDiffusion~\cite{bartal2023multidiffusion} 相同，再在整个序列上走原库的后验步，球和终点用 inpainting 固定。$W=2$ 时，$L=576$ 步约覆盖 20 格而不是 14 格。一个样本耗费 $WT$ NFE。它只作为后备：当 16 条一般计划都撞上障碍物、且剩下至少 576 步时，画 16 条拼接计划。穿墙的拼接计划用迷宫布局排除；不读墙的版本去掉这项检查。
 
-\begin{algorithm}[t]
-\caption{\textsc{EarlyReject}$(s,g;o)$：带早期拒绝的 best-of-$N$}\label{alg:er}
-\small
-\begin{algorithmic}[1]
-\Repeat
-  \State 抽一批 16 个粒子；去噪第 $0,\dots,j_c$ 步（$j_c=32$）
-  \State 丢掉 $\xh^{(j_c)}$ 撞上 $o$ 的粒子（每个花 $j_c{+}1$ 次 NFE）
-  \State 把留下的去噪到第 $T{-}1$ 步（每个花 $T$ 次 NFE）
-\Until{有一条完成的计划避开 $o$，\textbf{或}用完 $16\,T$ 次 NFE 的预算}
-\end{algorithmic}
-\end{algorithm}
-
-\textbf{早期拒绝（算法~\ref{alg:er}）。}它把 best-of-$N$ 的 $N$ 条完整样本换成只在 256 个反向步中的第 $j_c=32$
-步检查一次的粒子，检查方法与对完成计划所用的碰撞检查相同。被拒绝的粒子只花 $j_c+1$ 次 NFE，而不是
-$T$ 次。反向步本身不变：关闭拒绝时，采样器与原库的采样器完全相同。$j_c$ 是在任何评估之前，根据锁定步的测量定下的。使用这个采样器的
-B2 称为 B2-ER。
+\textbf{修法 2：早期拒绝（在第 32 步丢掉，对付“走错走廊”）。}粒子以 16 个为一批去噪；在反向步 $j_c=32$，$\xh^{(j_c)}$ 已经撞上 $o$ 的粒子就停止（耗费 $j_c{+}1$ 而不是 $T$ 次 NFE），存活者继续去噪完成，直到有一条完成的计划避开 $o$，或用掉 $16T$ 次 NFE。$j_c$ 在任何评估之前就由锁定测量决定；关掉拒绝时，这个采样器与原库采样器完全一致。使用这个采样器的 B2 称为 B2-ER。
 
 \begin{proposition}[早期拒绝何时划算]\label{prop:er}
-设在第 $j_c$ 步有比例 $r$ 的粒子被拒绝，$\rho$ 为可用粒子中存活下来的比例，$c=(1-r)+r(j_c{+}1)/T$
-为一个粒子以完整样本为单位的平均代价。每单位算力，早期拒绝得到的可用计划是 best-of-$N$ 的 $\rho/c$
-倍：当且仅当 $\rho>c$ 时它有帮助；当可用率 $q$ 很小时，它只需 best-of-$N$ 算力的 $c/\rho$ 就能达到相同的成功率。
+设在第 $j_c$ 步有比例 $r$ 的粒子被拒绝，有效粒子中存活的比例为 $\rho$，一个粒子的平均成本（以完整样本为单位）为 $c=(1-r)+r(j_c{+}1)/T$。每单位算力，早期拒绝得到的有效计划是 best-of-$N$ 的 $\rho/c$ 倍：当且仅当 $\rho>c$ 时有帮助。
 \end{proposition}
-\emph{证明。}粒子彼此独立；每个粒子以概率 $q\rho$ 给出一条存活的可用计划，期望代价为 $c$；完整样本则以概率 $q$、代价
-1 给出。在 $B$ 条完整样本的预算下，$P_{\mathrm{ER}}=1-(1-q\rho)^{B/c}\approx 1-e^{-q\rho B/c}$，
-$P_{\mathrm{BoN}}=1-(1-q)^{B}\approx 1-e^{-qB}$。$\square$
+\emph{证明。}粒子彼此独立；每个粒子以概率 $q\rho$ 得到一条存活的有效计划，期望成本为 $c$；完整样本则是概率 $q$、成本 1。预算为 $B$ 个完整样本时，$P_{\mathrm{ER}}\approx 1-e^{-q\rho B/c}$，$P_{\mathrm{BoN}}\approx 1-e^{-qB}$。$\square$
 
-$r$ 和 $\rho$ 都可以从锁定步的测量得到，所以这个条件在部署前就能检查。预算外 $q=0$，任何采样器都无济于事，但此时
-$r\approx 1$：没有可行绕路这件事只需 $c\approx (j_c{+}1)/T$ 的代价就能发现。
+$r$ 和 $\rho$ 都可以由锁定测量得到，所以这个条件可以在部署前检查。
 
-\textbf{窗口拼接。}长度 $L=H+(W{-}1)S$ 的计划作为一个序列去噪：每个反向步中，未改动的 U-Net 在 $W$ 个训练长度 $H$
-的重叠窗口（步幅 $S=H/2$）上预测 $\xh$，重叠处取平均（同 MultiDiffusion~\cite{bartal2023multidiffusion}），然后在整个序列上执行原库的后验步，起点和终点用
-inpainting 固定。内部窗口的端点（训练时是干净的）设为上一步平均后的 $\xh$。一条样本花 $WT$ 次 NFE；$W=1$
-时采样器与原库相同。\emph{B2-stitch} 是在 B2-ER 上加一个后备：当采用的计划不可用且剩余步数至少 576 时，抽 16 条
-$L=576$（$W=2$）的拼接计划并采用第一条可用的。它的可用性检查要数穿墙点；\emph{不读墙}版本去掉这一项，只用 B2 所知道的信息。
+\textbf{修法 3：早期推动（对付“走错走廊”）。}在反向步 0--63，我们在完成计划的估计 $\xh$ 上计算障碍物成本（边距 0.15；不读墙）的梯度 $\Delta$，把 $g\Delta$（$g=30$）加到含噪声的样本本身。只推 $\xh$ 在高噪声时没有效果，因为反向步给它的权重只有约 0.004。
 
-\textbf{基线。}B0 从不重新规划。B1 每 100 步用 best-of-16 重新规划。B2 使用预测碰撞触发和 best-of-16，但没有地图。A*-line
-是我们的循环，但每段改为沿路线转角的等速直线，并加上落后触发。Oracle 在已知地图上跑 A*，用限速的 PD
-控制器执行；它与我们的循环拥有相同信息，作为参考。
+\subsection{我们的方法：A* 选路线，Diffuser 画动作}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pipeline.pdf}
+\caption{我们的规划循环：以冻结 Diffuser 为规划器的事件触发滚动时域控制。在 16 个样本都撞上障碍物之前与 B2 相同；之后由 A* 选路线，Diffuser 一段一段画出来。绿色：路线（A*）；蓝色：动作（Diffuser）；灰色：执行（PD、MuJoCo）。}
+\label{fig:pipeline}
+\end{figure}
+我们的方法（图~\ref{fig:pipeline}）在 16 条计划都撞上之前与 B2 相同；之后在去掉 $o$ 的迷宫图上，从球所在的格到终点跑 A*，并在路线上放路标。\emph{路口}版本（事先登记）用有三个以上开口的格；\emph{转角}版本再加上每个转弯，并把超过 4 格的分段切开。冻结的 Diffuser 一次画一段：inpainting 固定该段的起点（静止）和下一个路标，时域为每格 32 步（至少 32 步；U-Net 是全卷积的，所以较短的时域不需要重新训练）。它从 8 个样本中采用一个避开 $o$ 的，优先选偏离路线的格较少、墙内点较少的，并在一段用完或预测会撞时重画该段（图~\ref{fig:scenario}b）。每段都轻松放得进一条计划，所以两个限制都避开了。可选的\emph{落后触发}在球落后计划超过 $\delta=1$ 格时把控制交给 A* 分段。障碍物只用来触发重新规划和挑选计划，从不用于训练。
 
 \section{实验设置}
-我们使用 \texttt{maze2d-large-v1} 和原作者的预训练权重（$H=384$，$T=256$），不做任何改动；原始 Diffuser
-代码只被包装、不被修改。没有障碍物时，只规划一次的 Diffuser 在 30 个回合中有 28 个到达固定终点，CPU 上每条计划 2.0\,s；两个失败都是球错过转弯、在计划还在继续时被卡在墙上，而不是计划穿墙。
+\textbf{环境与模型。}我们使用 \texttt{maze2d-large-v1} 和原作者的预训练权重（$H=384$，$T=256$），不作修改；原始程序只被包装，没有改动。每条走廊都只有一格宽。没有障碍物时，只规划一次的 Diffuser 在 30 个回合中有 28 个到达固定终点；两次失败都是错过转弯，而不是计划穿墙。
 
-\textbf{情境。}一个情境包括：重置后的起始状态、距离至少 8 格的随机终点（即~\cite{janner2022diffuser} 的多终点设定）、$t=0$
-的计划、出现时刻 $t_a\in\{60,100,140\}$，以及放在该计划于 $t_a$ 之后会经过的某格上的障碍物（至少在前方 2 格），并且只保留
-A* 能找到可在剩余步数内完成的绕路的情境。所有方法从同一个存好的状态和 $t=0$ 计划出发，重新规划时使用相同的随机种子。\emph{main}
-集有 50 个完全堵塞情境（种子从 1000 起，与所有调参用的探针都不重叠）；其中 4 个因 oracle 的球已经在障碍物格内而剔除，剩下 46
-个成对情境：29 个需要更长的绕路，17 个有一样短的替代路线。
+\textbf{情境。}一个情境包括一个重置后的起始状态、一个至少 8 格远的随机终点（\cite{janner2022diffuser} 的多终点设定）、$t=0$ 的计划、出现时间 $t_a\in\{60,100,140\}$，以及一个位于该计划前方至少 2 格、之后会经过的格上的障碍物；只有当 A* 能找到放得进剩余步数的绕路时才保留。每个方法都从同一个存好的状态和 $t=0$ 计划出发，重新规划时使用相同的随机种子，所以方法可以逐情境比较。\emph{主要}集有 50 个情境（种子从 1000 起，与所有调参探针不重叠）；其中 4 个因球已经在障碍物格内而剔除，剩下 46 个：29 个需要更长的绕路，17 个有同样短的替代路线。\emph{确认}集有 240 个新情境（两批各 120 个，种子从 6000 和 7000 起），其中 239 个还有路可走。我们按球到终点的路径（障碍物出现时，从球所在的格出发、避开障碍物的最短路线）分组：\emph{预算内}（$\le 15$ 格，198 个，其中 123 个需要绕路）和\emph{预算外}（$\ge 16$ 格，41 个）。\emph{限制测试}让球在触发状态静止，每个情境画 64 条计划。
 
-\textbf{事先登记与统计。}每个登记过的实验，其假设、检验和通过标准都在运行前提交；探索性结果都有标明。\emph{main}：一个主要比较，在
-29 个需要更长绕路的情境上比较 B2 与我们的方法（路口），双侧精确 McNemar 检验，$\alpha=0.05$，Wilson 95\%
-区间。\emph{重现}：同样的 50 个情境，用原本的采样种子（rep0）和两组新种子（rep1、rep2）重跑；标准：rep1 和 rep2 都要
-$p<0.05$。\emph{早期拒绝的确认实验}：240 个新的完全堵塞情境（两批各 120，种子从 6000 和 7000
-起；第二批在看到第一批任何结果之前就已登记；其中一个情境没有剩余路线），比较 B2 与 B2-ER，主要检验在预算内（$t_a$
-时剩下的路线 $\le 15$ 格，全文都用这个切点）。另外登记的有：三个模型上的预算定律、guidance 的时机、窗口拼接的离线与闭环测试，以及第~\ref{sec:limits}~节的位置控制和热启动测试。
+\textbf{方法。}B0 在开始时规划一次、之后不再重新规划，与原作者发布的 Maze2D 代码相同。B1 每 100 步用 best-of-16 重新规划。B2 是上述事件触发循环。B2-ER 和 B2-stitch 在 B2 上分别加上修法 2，以及修法 2+1。我们的方法在 B2 上加上 A* 和 Diffuser 分段，分路口和转角两个版本；“我们的方法\,+\,落后”在转角版本上加上落后触发。
 
-\textbf{硬件。}main 实验和重现在一台 8 核 CPU 虚拟机上运行；延伸实验在 Apple M3 Pro 上运行，使用 MuJoCo~3
-的移植版，其 CPU 结果与虚拟机完全相同（B0：50/50 个结果相同）。GPU 产生的随机数不同，因此 GPU 实验有各自的成对基线，不同设备的结果从不合并。离线采样时，我们还把
-U-Net 单独放在 RTX 5080 上运行、噪声仍在 CPU 上产生：计划与 CPU 的完全一致（4608/4608 个可用性标记），速度约为 $13$ 倍。
+\textbf{事先登记与统计。}每个登记过的实验，其假设、检验和通过标准都在运行前提交；探索性结果另外标明。\emph{主要实验}：一个主要比较，在 29 个更长绕路情境上比较 B2 与我们的方法（路口版本），双尾精确 McNemar 检验，$\alpha=0.05$，Wilson 95\% 区间；用原始种子以及两组新的采样种子（rep1、rep2）重跑，标准为两次都 $p<0.05$。\emph{确认实验}：在预算内比较 B2 与 B2-ER（第二批在看到第一批任何结果之前就已登记），再在预算外检验 B2-stitch。确认集上的我们的方法是冻结后补跑的，属于探索性结果。
 
-\section{结果}
-\subsection{先及早发现，再选走廊}
+\textbf{硬件。}主要实验在 8 核 CPU 虚拟机上运行；修法在 Apple M3 Pro 上用 MuJoCo 3 移植版运行，其 CPU 结果与虚拟机一致（B0：50/50 结果相同）。不同设备产生的随机数不同，所以每个比较都在同一设备上成对进行，不同设备的结果从不合并。
+
+\section{结果与讨论}
+\subsection{只靠重新规划，大部分绕路都失败}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.58\textwidth]{fig_scenario.pdf}
-\caption{一个 main 情境（seed 1042）。(a) $t=0$ 的 Diffuser 计划经过一条在 $t=0.6$\,s 被堵住的走廊。(b)
-在去掉被堵格的迷宫图上，A* 给出一条比原路线长 12 格的路线；它的路口（黑色）或转角加路口（橙色）成为路标，冻结的 Diffuser 逐段沿着走。}
+\caption{一个主要情境（种子 1042）。(a) $t=0$ 的 Diffuser 计划经过一条在 $t=0.6$\,s 被堵住的走廊。(b) 在去掉被堵格的迷宫图上跑 A*，得到一条长 12 格的路线；其路口（黑色）或转角加路口（橙色）成为路标，由冻结的 Diffuser 一段一段画出来。}
 \label{fig:scenario}
 \end{figure*}
 
 \begin{table}[t]
 \centering
-\caption{main 集的元件阶梯。更长绕路：29 个需要更长绕路的情境的成功数（Wilson 95\%
-区间），以及换新采样噪声重跑两次的结果。一样短：17 个有一样短替代路线的情境。撞、时间：29 个情境上的撞障碍物次数和每回合平均规划秒数（CPU）。--：$t=0$ 后不采样。}
+\caption{主要集中需要更长绕路的 29 个情境（事先登记）。成功数附 Wilson 95\% 区间，以及两次换新采样噪声的重跑。Same：17 个有同样短替代路线的情境。Hit：29 个情境中撞上障碍物的次数。Time：每回合平均规划秒数（CPU）。--：$t=0$ 之后不再采样。}
 \label{tab:main}
 \setlength{\tabcolsep}{2.2pt}
 \footnotesize
 \begin{tabular}{@{}lcccccr@{}}
 \toprule
-方法 & 更长绕路（区间 \%） & rep1 & rep2 & 一样短 & 撞 & 时间\\
+方法 & Longer (CI \%) & rep1 & rep2 & Same & Hit & Time\\
 \midrule
-B0（只规划一次） & 0/29 (0--12) & -- & -- & 7/17 & 27 & 4\\
-B1（每 100 步） & 14/29 (31--66) & 16 & 11 & 11/17 & 7 & 110\\
-B2（触发，best-of-16） & 10/29 (20--53) & 12 & 10 & 15/17 & 13 & 119\\
-我们的方法，路口 & 23/29 (62--90) & 19 & 17 & 16/17 & 4 & 76\\
-我们的方法，转角 & 25/29 (69--95) & 24 & 23 & 16/17 & 0 & 75\\
-A*-line + 落后 & 29/29 (88--100) & 28 & 29 & 17/17 & 0 & 23\\
-Oracle（A* + PD） & 29/29 (88--100) & -- & -- & 17/17 & 0 & --\\
+B0：从不重新规划 & 0/29 (0--12) & -- & -- & 7/17 & 27 & 4\\
+B1：每 100 步 & 14/29 (31--66) & 16 & 11 & 11/17 & 7 & 110\\
+B2：碰撞之前 & 10/29 (20--53) & 12 & 10 & 15/17 & 13 & 119\\
+我们的方法，路口版本 & 23/29 (62--90) & 19 & 17 & 16/17 & 4 & 76\\
+我们的方法，转角版本 & 25/29 (69--95) & 24 & 23 & 16/17 & 0 & 75\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-表~\ref{tab:main} 可以当作阶梯来读。重新规划是必要的：B0 从未完成更长的绕路，29 个回合中 27 个撞上障碍物；每 100
-步重新规划（B1）完成 14 个。预测碰撞触发（B2）没有提高更长绕路的成功率（10/29；不一致对 4 对 8，$p=0.39$），但在有一样短的替代路线时，它既更好（15/17
-对 11/17）又便宜 2.6 倍（每回合规划 32 对 83\,s），因为它只在计划快要失败时才重新规划。冻结模型缺的是走廊：事先登记的 B2
-对我们的方法（路口）比较得到 13 对 0 个不一致对（$p=0.0002$；34\% 到 79\%），转角版本达到 86\%、没有撞上障碍物，规划时间比 B2
-少 37\%（75 对 119\,s）。
+表~\ref{tab:main} 可以当作阶梯来读。重新规划是必要的：B0 从未完成更长的绕路，29 个回合中有 27 个撞上障碍物；每 100 步重新规划（B1）完成 14 个。在预测碰撞前重画计划（B2）并没有提高更长绕路的成功率（10/29；与 B1 相比不一致对为 4 对 8，$p=0.39$），但在有同样短替代路线时既更好（15/17 对 11/17），又便宜 2.6 倍（每回合规划 32 对 83\,s），因为它只在计划快要失败时才重新规划。然而只靠重画，无法完成大部分绕路。
 
-\textbf{重现。}用原本的种子，350 个回合的结果和步数全部重现。换用新的采样噪声时，效果比第一次测得的小：我们的方法（路口）在
-rep1 和 rep2 都以 9 对 2 胜过 B2（各 $p=0.065$），所以事先登记的标准\emph{没有}达到。转角版本三次都显著（15、12、13 对
-0；$p\le0.0005$），并在每一次都解决 29 个情境中的 19 个，路口版本是 13 个，B2 是 5 个；在 rep2 中转角也胜过路口（6 对
-0，$p=0.031$）。只用路口的分段会受软限制影响：两个路口之间较短的走廊恰好被堵时，分段仍会走进去（原始实验中路口版本的 4 次撞障碍物都是如此）。
-
-\subsection{冻结的 Diffuser 为什么不能自己改道}\label{sec:limits}
+\subsection{B2 为何失败：太长，或走错走廊}\label{sec:limits}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{fig_limits.pdf}
-\caption{两个限制与一个解法（Large）。(a) 硬限制：堵住后剩下的路线 $\le 13$ 或 $\ge 17$ 格、绕路多 2--4 或 $\ge 8$
-格时，可用绕路计划的比例（球静止；除最后一组外每组 12 个情境）。决定因素是剩下的长度，而不是多绕的长度。(b)
-软限制：在每个反向步，走廊（是否经过被堵格）已经定型的样本比例，24 个预算内情境 $\times$ 64 条样本。(c) 第 32 步的早期拒绝对比
-best-of-$N$：给定算力下至少得到一条可用计划的期望概率，合并 24 个预算内情境（每个 256 条样本，Apple GPU）。}
+\caption{两个限制和一个修法（Large）。(a) 太长：被堵后剩下的路线 $\le 13$ 或 $\ge 17$ 格、绕路多 2--4 或 $\ge 8$ 格时，有效绕路计划的比例（球静止；除最后一组外每组 12 个情境）。决定因素是剩下的长度，而不是多出的长度。(b) 走错走廊：每个反向步时走廊（是否经过被堵格）已经定下的样本比例，24 个预算内情境 $\times$ 64 个样本。(c) 第 32 步早期拒绝与 best-of-$N$ 比较：给定算力下至少得到一条有效计划的期望机会，合并 24 个预算内情境（每个 256 个样本，Apple GPU）。}
 \label{fig:limits}
 \end{figure*}
 
-\textbf{硬限制。}球静止且有障碍物时（图~\ref{fig:limits}a），剩下的路线 $\le 13$ 格时，可用绕路出现在 233/768 条样本中（多绕
-2--4 格），多绕 8--10 格时仍有 140/768；剩下的路线 $\ge 17$ 格时只有 1/768，即使只多绕 2--4
-格。这个测试中长路线大多堵在相同的三个格子，所以我们控制位置重做了一次（事先登记）：78 个新情境，分布在 13
-个被堵格，每格都有短、中、长三种路线。短路线得到 285/832 条可用计划，长路线 1/832，且 13 个格子全部是短路线较好（符号检验
-$p=0.0002$）：限制来自路线长度，而不是障碍物的位置。可用比例从 13 格的 28\% 降到 14 格的 15\%、15 格的 0.6\%，16
-格以上只有 1248 条中的 1 条可用。闭环结果一致（事后分析）：在需要更长绕路的 main 情境中，剩下不超过 15 格时 B2 成功
-8/17，更长时 1/11（Fisher $p=0.049$）。
+\textbf{限制 1：太长。}在确认集上，B2 在预算外只有 12\%（5/41）成功。每条计划都必须在第 384 步到达终点；被要求画更长的路线时，模型会抄近路。没有障碍物时，终点在 12、16、17、18 格远的情况下，64 条计划中分别有 0、4、38、43 条穿墙。有障碍物、球静止时（图~\ref{fig:limits}a），剩下路线 $\le 13$ 格、绕路多 2--4 格时，768 个样本中有 233 个有效绕路；多 8--10 格时仍有 140/768；但剩下路线 $\ge 17$ 格时只有 1/768，尽管绕路只多 2--4 格。一个固定位置的事先登记对照（13 个被堵格上的 78 个新情境）中，短路线有 285/832 条有效计划，长路线 1/832，13 个格中短路线全都胜出（符号检验 $p=0.0002$）：限制来自路线长度，而不是障碍物位置。有效比例从 13 格的 28\% 降到 14 格的 15\% 和 15 格的 0.6\%。模型仍能表示长绕路：从加噪的手画绕路出发、剩 256 步中的 128 步时，预算外 19\% 的 384 步计划有效（一般采样为 1/1152），但这些计划很少能执行成功（3/288 个回合）。
 
-\textbf{难以采样，而非无法画出。}从加噪的 BFS 绕路开始去噪、剩 256 步中的 128 步时（这是用到地图的探针，事先登记），19\% 的
-384 步计划在预算外是可用的，而普通采样只有 1/1152：模型能表示这类计划，但几乎抽不到。但可用还不够：真正执行时，这些计划只有 3/288
-个回合成功，而手画路线本身是 15/18（原因未查明）。改用 576 步的拼接序列，同一个探针得到 87\% 可用计划和 216/288 次成功执行（17
-对 0 个情境较好，$p=1.5\times10^{-5}$）。
+\textbf{预算可以预测。}只用数据，预训练的 U-Maze（$H=128$）、Medium（$H=256$）和 Large 模型的预算 $vH$ 分别为 4.1、8.2 和 13.7 格。在没有障碍物时采样，每个模型无论被要求走哪条路线，画出的长度都差不多（在短路线上为 0.87、1.01 和 1.13\,$vH$），超过预算就断掉。登记的检验在 Medium 上成立（在 10 格断掉，预测 10.8），在 U-Maze 的边界处不成立：它最长的路线（$1.45\,vH$）仍有一半计划完好。因此，预训练规划器的硬限制可以在部署前由训练数据估计。
 
-\textbf{软限制。}在预算内，模型画得出绕路：从加噪的手画绕路开始、剩 128 步时，95\% 的样本保持在绕路上，87\% 可用，而普通采样只有
-29\% 避开被堵格。然而走廊很早就定型（图~\ref{fig:limits}b；82\% 的样本在第 32
-步已定型），而且是随机的：共享同一个初始噪声的样本在走廊上的一致程度，并不比无关的样本高（0.70 对
-0.70），选择也与训练数据使用被堵格的频率无关（Spearman $|\rho|\le0.21$）。24 个情境中有 3 个，64 条样本里没有一条避开它。
+\textbf{限制 2：走错走廊。}在预算内，B2 在需要绕路的情境中成功 54\%（66/123）。在路线不超过 13 格的限制测试中，18--30\% 的计划有效；在一个路线为 11 格的测试中，64 条计划有 14 条有效：绕路放得下，模型也画得出来，只是很少选它。走廊早早地、随机地决定（图~\ref{fig:limits}b）：82\% 的样本在 256 步中的第 32 步就有了最终走廊；共享同一初始噪声的样本，在走廊上一致的频率并不比无关样本高（0.70 对 0.70）；而且这个选择与训练数据使用被堵格的频率无关（Spearman $|\rho|\le0.21$）。在 24 个短路线测试中，有 5 个在 64 个样本里没有任何有效计划。
+
+\subsection{三个不需要地图的修法有帮助，但都不会选走廊}
 
 \begin{table}[t]
 \centering
-\caption{把障碍物传给冻结 Diffuser 的几种方式，绕路多 $\ge 8$ 格时。离线：在触发时的状态下，13 个情境 $\times$ 64
-条样本中的可用计划。闭环：11 个这类 main 情境的成功数。}
-\label{tab:channels}
-\setlength{\tabcolsep}{3pt}
-\footnotesize
-\begin{tabular}{@{}llcc@{}}
-\toprule
-通道 & 方法 & 离线 & 闭环\\
-\midrule
-筛选 & best-of-$N$（B2） & 0/832 & 2/11\\
-引导 & 代价梯度（6 种设置） & 各 0/832 & --\\
-条件 & 中间固定点（4 种设置） & 各 0/832 & --\\
-条件 & A* 分段（我们的方法） & -- & 8--9/11\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{其他不需训练的通道。}重新采样、代价 guidance（6 种设置）和 A* 路标的中间 inpainting（4
-种设置）都只保留一条受长度预算限制的计划，在长绕路上得不到任何可用计划（表~\ref{tab:channels}）：guidance
-把计划推进墙里，中间固定点让计划跳点。在预算内，guidance 只在锁定之前有用。在前 32 步只推 $\xh$
-不会改变任何计划，因为高噪声时反向步给 $\xh$ 的权重只有约 0.004。若在第 0--63 步同时推含噪样本，可用计划从 \GDNone{}
-增加到 \GDn{} 条中的 \GDFirst{} 条（\GDbetter{} 对 \GDworse{} 个情境较好，$p=\GDp$），在第 64--127 步推则只到 \GDMid{}；每一步都推得到
-\GDAll{} 条，但撕裂了大部分计划（完整的 \GDAllInt{} 对 \GDNoneInt），因此登记的“早期窗口最好”的预测没有通过。事后分析显示，增益来自模型本来就偶尔会绕路的情境（未加
-guidance 的样本有 2--9\% 避开被堵格时，可用计划增为 3.2 倍；一条都不避开时，192 条中只从 0 到 2）：guidance
-放大已有的走廊，但不会创造新的走廊；在预算外所有设置都 $\le\GDbeyond\%$。
-
-\textbf{三个模型上的预算定律。}只用数据，预训练的 U-Maze（$H=128$）、Medium（$H=256$）和 Large 模型的预算 $vH$ 分别为
-4.1、8.2 和 13.7 格。在没有障碍物时采样，无论要求哪条路线，每个模型画出的计划长度都差不多（短路线上为 0.87、1.01 和
-1.13\,$vH$），超出预算后就破掉。登记的检查在 Medium 上通过（在 10 格破掉，预测 10.8），在 U-Maze 的边界上不通过：它最长的路线（$1.45\,vH$）仍有一半计划完整。因此，预训练规划器的硬限制可以在部署前从训练数据估计出来。
-
-\subsection{早期拒绝：更高的成功率，更少的算力}
-离线（图~\ref{fig:limits}c），第 32 步的检查丢掉 \ERoSSRej\% 和 \ERoSLRej\% 的预算内样本，同时保留
-$\rho=\ERoSSRho$ 和 \ERoSLRho{} 的可用样本，平均代价 $c=\ERoSSCost$ 和 \ERoSLCost{}（多绕 2--4 格和 8--10 格）。由于
-$\rho>c$，命题~\ref{prop:er} 预测每单位算力的可用计划是 \ERoSSGain{} 倍和 \ERoSLGain{} 倍；合并 24 个情境，早期拒绝只用
-best-of-16 \ERcurveFrac\% 的算力就达到其成功率（\ERcurvePsixteen）。在预算外两者都是零，符合式~\eqref{eq:budget}，但有
-\ERoLSRej--\ERoLLRej\% 的样本以完整代价的 \ERoLLCost--\ERoLSCost{} 被拒绝，所以没有绕路这件事能被便宜地发现。检查步在 24--96
-之间增益都成立，第 8 步则不行，因为那时 $\xh$ 噪声仍太大。
-
-\begin{table}[t]
-\centering
-\caption{不需要地图的采样器在 239 个有剩余路线的确认情境上的闭环结果（事先登记；Apple GPU，成对种子）。预算内：剩下的路线
-$\le 15$ 格；预算外：$\ge 16$ 格。撞：撞障碍物次数。NFE：每回合平均网络评估次数（千次）。}
+\caption{确认集中需要绕路的情境的闭环结果。预算内：球到终点路径 $\le 15$ 格（123）；预算外：$\ge 16$（41）。每个修法的行都包含其上方的修法。B2、B2-ER 和标 G 的 B2-stitch 在 Apple GPU 上运行（事先登记；123 的分组是事后的）；标 C 的行在 CPU 虚拟机上运行（探索性，冻结后补跑），给出我们的方法与拼接在同一设备上的比较。}
 \label{tab:confirm}
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{4pt}
 \footnotesize
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-& \multicolumn{3}{c}{预算内（198）} & \multicolumn{3}{c}{预算外（41）}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-方法 & 成功 & 撞 & NFE & 成功 & 撞 & NFE\\
+方法 & 预算内（123） & 预算外（41）\\
 \midrule
-B2 & 133 (67\%) & 51 & 13.0 & 5 (12\%) & 25 & 30.5\\
-B2-ER & 153 (77\%) & 29 & 8.4 & 3 (7\%) & 28 & 26.4\\
-B2-stitch & 163 (82\%) & 28 & 15.9 & 29 (71\%) & 8 & 30.0\\
-\quad 不读墙 & -- & -- & -- & 25 (61\%) & 9 & 23.9\\
+B2：只重画（G） & 66 (54\%) & 5 (12\%)\\
+\quad + 第 32 步丢掉（G） & 87 (71\%) & 3 (7\%)\\
+\quad + 拼接（G） & 95 (77\%) & 29 (71\%)\\
+\quad + 拼接（C） & 95 (77\%) & 25 (61\%)\\
+我们的方法：A*，转角 + 落后（C） & \textbf{113 (92\%)} & \textbf{31 (76\%)}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-在事先登记的确认实验中（表~\ref{tab:confirm}），B2-ER 在预算内成功 \CFinER/\CFinN{} 个回合，B2 为
-\CFinBT/\CFinN{}（不一致对 \CFinOE{} 对 \CFinOB{}，精确 McNemar $p=\CFinP$），撞障碍物更少（\CFinHitER{} 对
-\CFinHitBT），NFE 少 \CFinNfeCut\%。在预算外两者都很低，与预测一致（$p=\CFoutP$）。两批的方向相同（不一致对 \CFaOE{} 对
-\CFaOB{}、\CFbOE{} 对 \CFbOB{}）；只看第一批则不会显著（$p=\CFaP$）。事后分析显示，增益来自 124
-个需要更长绕路的预算内情境（88 对 67；不一致对 30 对 9，$p=0.0011$），74 个有一样短替代路线的情境则没有变化（65 对
-66）。早期拒绝没有减少球卡在墙上的次数（15 对 14），那些是跟踪失败。在 main 集上（探索性）它得到 \ERcER{} 对
-\ERcBT{}（$p=\ERcP$），NFE 少 \ERcNfeCut\%。
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_closed_loop_wide.png}
+\caption{预算外的拼接：三个确认情境的闭环记录（Apple GPU）。上排：只画 384 步计划的 B2-ER 卡在墙上或撞上障碍物（$\times$）。下排：B2-stitch 采用一条 576 步的拼接计划（虚线）并到达终点。圆点：起点；三角形：障碍物（橙色方块）出现时球的位置；星号：终点。}
+\label{fig:stitch}
+\end{figure*}
 
-\subsection{不用地图解除硬限制}\label{sec:stitch}
-离线（事先登记；18 个剩下 17--27 格的情境，每个 64 条样本），一条 384 步的计划在预算外从不可用（\SToPlain），一次采样 768
-步的序列则离开了训练分布（\SToOne）；而 576 步和 768 步的拼接计划分别在 \SToSixScen{} 和 \SToSevenScen{}
-个情境中可用（\SToSix{} 和 \SToSeven{} 条样本；比一次 768 步的计划好的情境 \SToBetter{} 对 \SToWorse{}，$p=\SToSignP$）。每种采样器的计划长度都约为
-$1.1\,vL$：预算定律对每个窗口都成立。在预算内，多出来的长度变成绕圈（576 步时 \SToSixSS\% 和 \SToSixSL\% 可用，384 步时为
-\SToPlainSS\% 和 \SToPlainSL\%），所以拼接只作为后备使用。
+\textbf{修法 1：拼接腾出空间。}离线（事先登记；18 个剩 17--27 格的情境），一条 384 步的计划在预算外从未有效（\SToPlain），而 576 步和 768 步的拼接计划分别在 \SToSixScen{} 和 \SToSevenScen{} 个情境中有效；从加噪的绕路出发时，576 步拼接计划有 87\% 有效，其中 216/288 执行成功，而 384 步计划只有 3/288。在闭环中（表~\ref{tab:confirm}、图~\ref{fig:stitch}），B2-stitch 把预算外的成功从 41 个中的 3 个提高到 29 个（与 B2-ER 相比不一致对为 26 对 0，$p=3\times10^{-8}$）；去掉墙的检查、只用 B2 知道的信息，仍有 25/41。但拼接只是腾出空间：每条长计划仍要靠运气找到绕路，拼接计划只有 5\% 有效，所以它会一直重画（\STcDraws{} 次拼接抽样中只有 \STcDrawsValid{} 次含有效计划）。
 
-在闭环中（表~\ref{tab:confirm}，在离线测试之后登记），B2-stitch 救回了 B2-ER 在预算外失败的 \STcErFail{} 个回合中的
-\STcRescued{} 个，且没有输掉任何一个（$p=\STcStP$），NFE 多 13\%。去掉穿墙检查、也就是只用 B2 知道的信息时，它救回
-\STcNwOA{} 个（$p=\STcNwP$）。它的 \STcDraws{} 次拼接抽样中只有 \STcDrawsValid{} 次含有可用计划，所以重复触发很重要。在预算内它不会变差（对
-B2-ER 的不一致对 \STiOA{} 对 \STiOB{}，$p=\STiP$），主要是球卡墙次数减少（\STiStuckSt{} 对 \STiStuckER），但 NFE
-约为两倍，并且用到了穿墙检查。800 步的回合上限把 $L$ 限制在 576，而离线时，24 格以上的路线在这个长度下没有可用计划。
+\textbf{修法 2：在第 32 步丢掉，把算力花在对的样本上。}在事先登记的确认实验中，B2-ER 在预算内成功 \CFinER/\CFinN{} 个回合，B2 为 \CFinBT/\CFinN{}（不一致对 \CFinOE{} 对 \CFinOB{}，精确 McNemar $p=\CFinP$），撞障碍物更少（\CFinHitER{} 对 \CFinHitBT），NFE 少 \CFinNfeCut\%；在需要绕路的 123 个情境上，成功率从 54\% 提高到 71\%。离线时，早期拒绝只用 best-of-16 的 \ERcurveFrac\% 算力就达到它的成功率（图~\ref{fig:limits}c）。在预算外它帮不上忙（3/41），但能便宜地发现没有绕路。
 
-\subsection{学出来的分段何时有用？}
-只给路口时，Diffuser 从静止出发能走完迷宫全部 24 条有向走廊，路口到路口的直线只能走完 18 条；在 28 个只有路口信息的探针情境中，13
-个不一致对全部是 Diffuser 赢：路线是拓扑信息时（如 G2SD~\cite{yang2026g2sd} 或 HaltNav~\cite{yu2026haltnav}），Diffuser
-补上了走廊的几何形状。路线是度量信息时它没有额外贡献：A*-line 以我们的方法（转角）约三分之一的规划时间成功 29/29，碰墙也更少（每回合 0.8 对
-2.1--2.3 次）；我们的方法（转角）加上落后触发达到 \OLagLong{}（探索性），剩下的失败都是超时。
+\textbf{修法 3：早期推动保留更多绕路。}在 24 个预算内限制测试上离线测试，在第 0--63 步推动含噪声的样本，把有效计划从 \GDn{} 条中的 \GDNone{} 条提高到 \GDFirst{} 条（\GDbetter{} 对 \GDworse{} 个情境更好，$p=\GDp$），在第 64--127 步推动则只到 \GDMid：推动必须在走廊锁定之前起作用。它只做了离线测试。增益来自模型本来就偶尔会绕路的情境（未引导样本中 2--9\% 避开被堵格时，有效计划为 3.2 倍；没有任何样本避开时，192 个中从 0 到 2），而在预算外所有变体都停在 $\le\GDbeyond\%$：推动只会放大模型本来就会画的走廊，不会凭空造出一条。
 
-\textbf{部分堵塞。}唯一路线上留下 0.5 格的空隙时，guidance 让离线计划穿过空隙的比例从 1\% 提高到 32\%，但闭环成功率仍是
-5/15 对 6/15（oracle 8/15）：穿过空隙需要 $\pm0.12$ 以内的跟踪精度。
+每个修法都去掉了限制的一部分，但都还靠运气。拼接无法选走廊，丢掉或推动也造不出模型从不画的绕路。
 
-\section{讨论与局限}
-\textbf{设计规则。}(i)~及早发现，只在预测碰撞时重新规划：检查不需要网络调用，而且更少的重新规划既更便宜，在有一样短的替代路线时也更成功。(ii)~把剩下的路线和可由训练数据算出的
-$vH$ 比较：在预算内，带早期拒绝的重新采样是提高成功率最便宜的方式；在预算外，再多的重新采样或 guidance
-都没有用，计划必须变长，可以借助地图（分段）或窗口拼接。(iii)~guidance 必须在走廊锁定之前作用到含噪样本上，而且只能放大模型本来就画得出的绕路。(iv)~有度量路标时，在
-Maze2D 中直线分段就足够；在直线路线无法执行的环境（例如 AntMaze），学出来的分段才可能有用。
+\subsection{A* 选走廊，Diffuser 画动作}
+给定走廊后，成功率大幅上升（表~\ref{tab:main}）。事先登记的 B2 与我们的方法（路口版本）比较给出 13 对 0 个不一致对（$p=0.0002$；从 34\% 到 79\%），转角版本达到 86\%，没有撞上障碍物，规划时间比 B2 少 37\%（75 对 119\,s）。短分段很重要：在一条长计划内部固定 A* 路标，在长绕路上 832 条中 0 条有效，因为内部固定点会让计划跳跃。
 
-\textbf{局限。}改道实验只用了一个迷宫和一个模型（预算定律用了三个）。事先登记的主要效果在新的采样噪声下变小，而且三次运行共用情境，不能合并。15/16
-格的预算切点是沿用的，不是从 $vH$ 推出的，14--15 格属于灰色地带。阈值是在探针上选的；限制实验从静止出发；预算外可用的 384
-步计划很少能执行成功，原因未查明。B2-stitch 在预算内的增益用到了墙的信息，不读墙版本只在预算外测过，而且是在读墙版本的结果出来之后才登记的。B2-stitch
-和 A* 没有在同一批情境上比较过。我们的方法 + 落后触发、以及 main 集上的 B2-ER 是探索性的。部分堵塞在执行层面仍未解决。
+\textbf{用新的采样噪声重跑。}用原始种子时，全部 350 个回合的结果和步数都重现。换新噪声后，路口版本的差距在两次重跑中都缩小为 9 对 2（$p=0.065$），所以事先登记的标准\emph{没有}达到；转角版本三次都显著（15、12、13 对 0；$p\le0.0005$）。只用路口的分段受走错走廊的限制影响：当两个路口之间较短的那条走廊正是被堵的那条时，分段还是会走它（路口版本撞上障碍物的 4 次全是这样）。
+
+\textbf{与不需地图的修法比较（探索性）。}在确认集上，当预算内必须换走廊时 A* 帮助最大：我们的方法成功 113/123，拼接 95/123，在同一设备上不一致对为 24 对 6（$p=0.0014$）。在预算外，拼接已经解决长度问题，差距不显著（41 个中 31 对 25，11 对 5，$p=0.21$）；我们的 10 次失败中有 9 次是超时，放宽到 1200 步时这 9 次中有 7 次到达终点。拼接解决长度问题；只有 A* 能可靠地换走廊。
+
+\subsection{讨论}
+\textbf{动作仍然可用，路线需要帮助。}给定走廊时，冻结模型的动作仍然可用：从加噪的绕路出发，87\% 的计划有效，它的分段也完成了 A* 路线。它自己的路线有两个限制，即每条计划约 14 格、走廊在第 32 步前决定，重新采样、引导和拼接都只能去掉一部分。训练后世界发生变化时，保留冻结模型来产生动作，让另一个规划器选路线：这里是 A*，一般情况下可以是 SLAM 或拓扑图。Maze2D 的球是完全驱动的；在欠驱动机器人（例如 AntMaze）上，Diffuser 学到的动作应该更重要。
+
+\textbf{局限。}A* 需要迷宫布局。我们只用了一个迷宫和一个模型。事先登记的主要效果在新采样噪声下变小，而且几次重跑共享情境，不能合并。15/16 格的分界是沿用的，不是由 $vH$ 推导出来的，14--15 格是灰色地带。限制测试从静止开始。推动没有做闭环测试。B2-stitch 在预算内用到墙的信息，而我们的方法与各修法的比较是探索性的，并且只在每一行内配对设备。
 
 \section{结论}
-走廊在执行途中被堵住时，只要外面的循环及早做出决定，冻结的 Diffuser 不需重新训练也能到达终点。预测碰撞触发在碰撞之前、不需网络调用就决定何时重新规划；A*
-决定走哪条走廊，把更长绕路的成功率从 34\% 提高到 79--86\%，规划时间也更少（转角路标版本在重跑中依然稳健）。在模型内部，一条计划约覆盖 $vH$
-格，走廊在去噪早期就已决定：第二个限制导出早期拒绝，在预算内提高成功率并把算力减少约三分之一；把第一个限制看作窗口的性质，就导出窗口拼接，不用地图也能在预算外改道。未来工作：在同一批情境上直接比较拼接与
-A*、学习 guidance 的代价函数，以及欠驱动的环境。
+训练后出现预训练 Diffuser 从没见过的东西时，只改变冻结模型的使用方式能走得很远，但只靠模型本身走不到底。预测碰撞触发器决定何时重新规划，在碰撞之前、而且不需要调用网络。在模型内部，一条计划约覆盖 14 格，走廊在去噪早期就决定；拼接、早期拒绝和早期推动由这两个限制导出并提高了成功率，但都不会选走廊。让 A* 选走廊、冻结的 Diffuser 画分段，把更长绕路的成功率从 34\% 提高到 79--86\%，规划时间更少。未来工作：欠驱动机器人（AntMaze）、从传感器建图而不是假设地图已知、用三个以上窗口拼接来处理约 23 格以上的路线、用 $H>384$ 重新训练以确认预算来自训练长度、学出来的引导成本，以及移动或多个障碍物。
 
 \begin{thebibliography}{99}
 \bibitem{janner2022diffuser} M.~Janner, Y.~Du, J.~B. Tenenbaum, and S.~Levine, ``Planning with diffusion for
 flexible behavior synthesis,'' in \emph{Proc. ICML}, PMLR vol.~162, 2022, pp.~9902--9915.
 \bibitem{fu2020d4rl} J.~Fu, A.~Kumar, O.~Nachum, G.~Tucker, and S.~Levine, ``D4RL: Datasets for deep
 data-driven reinforcement learning,'' arXiv:2004.07219, 2020.
-\bibitem{zhou2023adaptive} S.~Zhou \emph{et al.}, ``Adaptive online replanning with diffusion models,'' in
-\emph{Proc. NeurIPS}, vol.~36, 2023, pp.~44000--44016.
+\bibitem{chen2024simple} C.~Chen, F.~Deng, K.~Kawaguchi, C.~Gulcehre, and S.~Ahn, ``Simple hierarchical
+planning with diffusion,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{liu2026dagstl} R.~Liu, A.~Hou, X.~Yu, and X.~Yin, ``DAG-STL: A hierarchical framework for zero-shot
+trajectory planning under signal temporal logic specifications,'' arXiv:2604.18343, 2026.
+\bibitem{yang2026g2sd} N.~Yang, K.~Lee, and S.~Han, ``Graph-guided safe diffuser: Topological graph guidance
+for safe diffusion planning,'' arXiv:2608.09484, 2026.
 \bibitem{punyamoorty2025dynamic} V.~Punyamoorty, P.~Jutras-Dub\'e, R.~Zhang, V.~Aggarwal, D.~Conover, and
 A.~Bera, ``Dynamic obstacle avoidance through uncertainty-based adaptive planning with diffusion,'' in
 \emph{Proc. IEEE/RSJ IROS}, 2025, pp.~21368--21373.
-\bibitem{liu2026dagstl} R.~Liu, A.~Hou, X.~Yu, and X.~Yin, ``DAG-STL: A hierarchical framework for zero-shot
-trajectory planning under signal temporal logic specifications,'' arXiv:2604.18343, 2026.
+\bibitem{zhou2023adaptive} S.~Zhou \emph{et al.}, ``Adaptive online replanning with diffusion models,'' in
+\emph{Proc. NeurIPS}, vol.~36, 2023, pp.~44000--44016.
 \bibitem{teshome2025realtime} W.~Teshome, K.~Behzad, O.~Camps, M.~Everett, M.~Siami, and M.~Sznaier,
 ``Real-time adaptive motion planning via point cloud-guided, energy-based diffusion and potential fields,''
 \emph{IEEE Robot. Autom. Lett.}, vol.~10, no.~9, pp.~9160--9167, 2025.
-\bibitem{chen2024simple} C.~Chen, F.~Deng, K.~Kawaguchi, C.~Gulcehre, and S.~Ahn, ``Simple hierarchical
-planning with diffusion,'' in \emph{Proc. ICLR}, 2024.
-\bibitem{yang2026g2sd} N.~Yang, K.~Lee, and S.~Han, ``Graph-guided safe diffuser: Topological graph guidance
-for safe diffusion planning,'' arXiv:2608.09484, 2026.
+\bibitem{sridhar2023nomad} A.~Sridhar, D.~Shah, C.~Glossop, and S.~Levine, ``NoMaD: Goal masked diffusion
+policies for navigation and exploration,'' arXiv:2310.07896, 2023.
+\bibitem{ma2024hdp} X.~Ma, S.~Patidar, I.~Haughton, and S.~James, ``Hierarchical diffusion policy for
+kinematics-aware multi-task robotic manipulation,'' in \emph{Proc. IEEE/CVF CVPR}, 2024.
 \bibitem{yu2026haltnav} Z.~Yu, P.~Li, B.~Zhang, and S.~Schwertfeger, ``HaltNav: Reactive visual halting over
 lightweight topological priors for robust vision-language navigation,'' arXiv:2603.12696, 2026.
 \bibitem{hart1968formal} P.~E. Hart, N.~J. Nilsson, and B.~Raphael, ``A formal basis for the heuristic
 determination of minimum cost paths,'' \emph{IEEE Trans. Syst. Sci. Cybern.}, vol.~4, no.~2, pp.~100--107, 1968.
-\bibitem{chi2023diffusion} C.~Chi \emph{et al.}, ``Diffusion policy: Visuomotor policy learning via action
-diffusion,'' in \emph{Proc. RSS}, 2023.
 \bibitem{choi2022perception} J.~Choi, J.~Lee, C.~Shin, S.~Kim, H.~Kim, and S.~Yoon, ``Perception prioritized
 training of diffusion models,'' in \emph{Proc. IEEE/CVF CVPR}, 2022, pp.~11472--11481.
 \bibitem{raya2023spontaneous} G.~Raya and L.~Ambrogioni, ``Spontaneous symmetry breaking in generative diffusion
@@ -431,8 +261,6 @@ diffusion models,'' \emph{Nature Commun.}, vol.~15, 2024, doi:10.1038/s41467-024
 and asymptotically exact conditional sampling in diffusion models,'' in \emph{Proc. NeurIPS}, vol.~36, 2023.
 \bibitem{ma2025inference} N.~Ma \emph{et al.}, ``Inference-time scaling for diffusion models beyond scaling
 denoising steps,'' arXiv:2501.09732, 2025.
-\bibitem{meng2022sdedit} C.~Meng \emph{et al.}, ``SDEdit: Guided image synthesis and editing with stochastic
-differential equations,'' in \emph{Proc. ICLR}, 2022.
 \bibitem{bartal2023multidiffusion} O.~Bar-Tal, L.~Yariv, Y.~Lipman, and T.~Dekel, ``MultiDiffusion: Fusing
 diffusion paths for controlled image generation,'' in \emph{Proc. ICML}, PMLR vol.~202, 2023.
 \bibitem{todorov2012mujoco} E.~Todorov, T.~Erez, and Y.~Tassa, ``MuJoCo: A physics engine for model-based

@@ -6,24 +6,32 @@
 | `zh/main.tex`, `zh/main.pdf` | Simplified Chinese translation of the same text, paragraph by paragraph, for review |
 | `SOURCES.md` | Where every number in the paper comes from |
 
-Built on `report/en/main.tex` (Alec's draft): same figures, number macros (`report/figures/numbers.tex`), algorithms,
-proposition and references. Story: a small, unforeseen map change (one blocked cell) with model and map otherwise
-fixed; detect earlier, choose a feasible corridor, spend less compute.
+Version on branch `alec/paper` (2026-12-06): title, storyline and headline numbers follow the presentation
+`report/Diffuser_Rerouting_Waterloo_EN.pdf` (Dec 4); the format stays IEEE conference (two columns, 6 pages) with
+the sections abstract; introduction and related work; methodology; experimental setup; results and discussion;
+conclusion. Both `en/` and `zh/` were rewritten; `zh/` is still a paragraph-by-paragraph translation of `en/`.
 
-Changes with respect to `report/en/main.tex`:
+Storyline (as in the deck): an unseen obstacle appears after the plan is sampled -> replanning alone fails most
+detours (B0/B1/B2) -> two limits of the frozen model (too long: ~14 cells per plan; wrong corridor: fixed by
+denoising step 32) -> three map-free fixes (window stitching, discard at step 32, early push) help but none picks the
+corridor -> A* picks the corridor and the frozen Diffuser draws the legs (34% -> 79-86%) -> "the motion holds, the
+route needs help".
 
-1. Title and introduction follow the proposal title and the research question (no "When does it need A*?").
-2. Table I adds the two reruns with new sampling noise (`experiments/verification/`); the text reports that the
-   pre-registered criterion was not met (junctions vs. B2: 9 vs. 2, p = 0.065 twice) and that corners stay significant.
-3. The closed-loop budget evidence uses only the longer-detour scenarios: 8/17 vs. 1/11, p = 0.049 (was 24/34 vs. 1/12).
-4. Hard limit: location control P1 (`experiments/ken_diagnostics/`) and the warm-start test P2 ("hard to sample, not
-   impossible to draw"; valid 384-step plans rarely execute). "About 16 cells" is replaced by the measured 14-15 cells.
-5. Early rejection and window stitching share one closed-loop table (Table III, NFE included); the post hoc split of
-   the confirmatory test by detour type is reported; the within-budget gain of B2-stitch is marked as using walls.
-6. The confirmatory test is described once as 240 scenarios (two batches of 120); the setup no longer says 120.
-7. B0 without obstacle is described with the corrected failure cause (missed turns, `sirius/b0-correction`).
-8. The budget law is text only (its figure was dropped to fit 6 pages); the acknowledgment was removed.
+Changes with respect to the 2026-12-03 version (`sirius/paper`, commit 1df3743):
 
-Compile: `tectonic main.tex` in `en/` or `zh/` (Tectonic 0.17, used for the committed PDFs), or `xelatex main.tex`.
+1. Title without subtitle, as on the deck. Sections merged to the six required ones.
+2. Introduction motivated as on the deck (blocked road, slipping object); research question and objectives quoted
+   from the deck. Related work adds NoMaD and HDP (route/motion split with retraining), from the deck's backup slide.
+3. Results reordered as the deck: baselines -> two limits -> three fixes -> A*. Table III is the deck's closed-loop
+   ladder on the 123 within-budget scenarios that need a detour and the 41 beyond the budget, with ours (deck p. 19);
+   the device of every row is marked and only same-device pairs are tested.
+4. Removed: A*-line and the oracle (team decision of 12-02 not to report A*-line), the "learned legs" subsection,
+   partial blockage, and the guidance-channel table. The guidance result stays as Fix 3 (offline only).
+5. Added: the pipeline figure (`experiments/blocked/figures/fig_pipeline.pdf`) and the closed-loop stitching
+   example (`experiments/blocked/results/diag/stitch/fig_closed_loop_wide.png`).
+6. Not used from the deck: "short legs: 98%" (no source found in the results); the paper reports the measured 0/832
+   for one long plan with interior pins instead.
+
+Compile: `xelatex main.tex` twice in `en/` or `zh/` (TeX Live 2024 XeLaTeX, used for the PDFs on `alec/paper`), or `tectonic main.tex`.
 `en/` switches to Times-like fonts only under XeTeX, so pdflatex (Overleaf) should also work; not tested here. The
 Chinese version uses the Fandol fonts that ship with TeX Live and Tectonic.
