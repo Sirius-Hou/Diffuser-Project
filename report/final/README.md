@@ -29,8 +29,16 @@ Changes with respect to the 2026-12-03 version (`sirius/paper`, commit 1df3743):
    partial blockage, and the guidance-channel table. The guidance result stays as Fix 3 (offline only).
 5. Added: the pipeline figure (`experiments/blocked/figures/fig_pipeline.pdf`) and the closed-loop stitching
    example (`experiments/blocked/results/diag/stitch/fig_closed_loop_wide.png`).
-6. Not used from the deck: "short legs: 98%" (no source found in the results); the paper reports the measured 0/832
-   for one long plan with interior pins instead.
+6. "Short legs: 98%" (deck p. 16) is in the paper since branch `alec/paper-polish` (2026-12-06), next to the measured
+   0/832 for one long plan with interior pins; source in `SOURCES.md`.
+
+Checked against the deck on `alec/paper-polish` (2026-12-06): the paper follows the deck wherever they overlap. Fixed
+there: contribution (1) now says replanning alone completes at most 14 of 29 (B1 reaches 48%, not 34%); the early push
+is written as on deck p. 12, x_t <- x_t + g sqrt(alpha_bar_t) Delta; the limit tests hold the ball at the centre of a
+start cell (deck p. 10 "ball held at the start", as in `diag/budget_law.py` and `diag/early_reject.py`); "or gets
+bumped" (p. 3) and "longer episodes" (p. 23) added. Kept on purpose where the deck is loose or inconsistent: 123
+within-budget detour scenarios (p. 19; pp. 10, 12, 13 say 124/165 from an older split, same percentages); "valid"
+instead of the deck's "avoid" for 18-30% and 14 of 64 (these count valid plans; 29 of the 64 avoid the cell).
 
 Compile: `xelatex main.tex` twice in `en/` or `zh/` (TeX Live 2024 XeLaTeX, used for the PDFs on `alec/paper`), or `tectonic main.tex`.
 `en/` switches to Times-like fonts only under XeTeX, so pdflatex (Overleaf) should also work; not tested here. The

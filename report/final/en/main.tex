@@ -51,7 +51,7 @@ within the budget. The learned motion still holds; the route needs a planner.
 
 \section{Introduction and Related Work}
 A plan sampled for one scene can become infeasible when the scene changes after sampling: the road ahead of an
-autonomous car is suddenly blocked, or a grasped object slips. Following the old plan blindly crashes. A planner
+autonomous car is suddenly blocked, or a grasped object slips or gets bumped. Following the old plan blindly crashes. A planner
 should detect the change and replan, without retraining, reliably and at low extra compute.
 
 Diffuser~\cite{janner2022diffuser} plans by denoising an entire state--action trajectory, with the start and goal
@@ -64,7 +64,7 @@ and to reach a higher success rate at lower compute, changing only planning and 
 
 \textbf{Contributions.}
 (1)~A controlled testbed and a ladder of training-free planning loops around the released Maze2D-Large Diffuser,
-evaluated under pre-registered, paired protocols: replanning alone completes only 34\% of longer detours.
+evaluated under pre-registered, paired protocols: replanning alone fails most longer detours (at most 14 of 29).
 (2)~Two limits of the frozen model that explain why: a plan length budget of about 14 cells, and early, random
 corridor commitment during denoising.
 (3)~Three map-free fixes derived from the limits (window stitching, early rejection, early push), each tested; they
@@ -175,8 +175,8 @@ $P_{\mathrm{ER}}\approx 1-e^{-q\rho B/c}$ and $P_{\mathrm{BoN}}\approx 1-e^{-qB}
 Both $r$ and $\rho$ follow from the commitment measurement, so the condition can be checked before deployment.
 
 \textbf{Fix 3: early push (for ``wrong corridor'').} In reverse steps 0--63 we compute the gradient $\Delta$ of an
-obstacle cost (margin 0.15; walls are not read) on the guess $\xh$ of the finished plan and add $g\Delta$ with
-$g=30$ to the noisy sample itself. Pushing $\xh$ alone has no effect at high noise, where the reverse step weights it
+obstacle cost (margin 0.15; walls are not read) on the guess $\xh$ of the finished plan and move the noisy sample
+itself, $x_t\gets x_t+g\sqrt{\bar\alpha_t}\,\Delta$ with $g=30$ ($\sqrt{\bar\alpha_t}$: signal scale at that step). Pushing $\xh$ alone has no effect at high noise, where the reverse step weights it
 by about 0.004.
 
 \subsection{Ours: A* picks the route, Diffuser draws the motion}
@@ -213,8 +213,8 @@ probes); 4 are dropped because the ball was already inside the obstacle cell, le
 17 have an equally short alternative. The \emph{confirmatory} set has 240 new scenarios (two batches of 120, seeds
 from 6000 and 7000), 239 with a route left. We split it by the ball-to-goal path, the shortest obstacle-free route
 from the ball's cell at $t_a$: \emph{within budget} ($\le 15$ cells, 198 scenarios, 123 of which need a detour) and
-\emph{beyond budget} ($\ge 16$ cells, 41). The \emph{limit tests} hold the ball at rest at the trigger state and draw
-64 plans per scenario.
+\emph{beyond budget} ($\ge 16$ cells, 41). The \emph{limit tests} hold the ball at rest at the centre of a start cell and
+draw 64 plans per scenario.
 
 \textbf{Methods.} B0 plans once at the start and never replans, as in the released Maze2D code. B1 replans every 100
 steps with best-of-16. B2 is the event-triggered loop above. B2-ER and B2-stitch add Fix 2 and Fixes 2+1 to B2. Ours
@@ -378,7 +378,8 @@ discarding or pushing cannot create a detour the model never draws.
 Given the corridor, success rises sharply (Table~\ref{tab:main}). The pre-registered comparison of B2 with ours
 (junction) gives 13 vs.\ 0 discordant pairs ($p=0.0002$; 34\% to 79\%), and the corner version reaches 86\% with no
 obstacle collision and 37\% less planning time than B2 (75 vs.\ 119\,s). Short legs matter: one long plan with A*
-waypoints pinned inside it yields 0/832 valid plans on long detours, because interior pins make the plan jump.
+waypoints pinned inside it yields 0/832 valid plans on long detours, because interior pins make the plan jump, while 98\% of the samples drawn
+for short legs avoid the obstacle (1822/1864, corner version, post hoc).
 
 \textbf{Rerun with new sampling noise.} With the original seeds all 350 episodes reproduce outcome and step count.
 With new noise the junction version's gap shrinks to 9 vs.\ 2 in both reruns ($p=0.065$), so the pre-registered
@@ -413,7 +414,8 @@ contact and without a network call. Inside the model, one plan covers about 14 c
 early in denoising; stitching, early rejection and an early push follow from these limits and raise success, but
 none picks the corridor. Letting A* pick the corridor while the frozen Diffuser draws the legs raises longer-detour
 success from 34\% to 79--86\% with less planning time. Future work: under-actuated robots (AntMaze), building the map
-from sensors instead of assuming it, routes longer than about 23 cells by stitching three or more windows,
+from sensors instead of assuming it, routes longer than about 23 cells with longer episodes and three or more stitched
+windows,
 retraining with $H>384$ to confirm that the budget comes from the training length, learned guidance costs, and
 moving or multiple obstacles.
 

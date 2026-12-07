@@ -46,3 +46,5 @@ it into the main results; to be decided by the team). References were carried ov
 | Table III, Sec. IV-C/D | within budget, detour needed: B2 66, B2-ER 87, B2-stitch 95 of 123; ours 113; beyond: 5, 3, 29 (GPU) / 25 (CPU), 31 of 41; ours vs stitching 24 vs 6 (p = 0.0014), 11 vs 5 (p = 0.21); 9 of 10 failures timeouts, 7/9 reach the goal with 1200 steps | `experiments/blocked/results/confirm/astar.md` on `ken/confirm-astar`; `experiment_progress/實驗進度_2026-12-02.md` and `_2026-12-03.md` on `ken/rerouting` |
 | Sec. IV-C "Fix 1" | only 5% of stitched plans valid | `experiments/blocked/results/confirm/stitch.md` (mean valid share per draw 0.050) |
 | Sec. IV-B "Limit 1" | B2 beyond the budget 12% (5/41) | `results/confirm/stitch.md` |
+| Sec. IV-D | short legs: 98% of leg samples avoid the obstacle (1822/1864; corner version, 233 leg plans in 23 scenarios; post hoc) | `experiment_progress/時間預算實驗計畫_2026-11-25.md` section 10.2 (deck p. 16) |
+| Sec. II-A "Fix 3" | push update x_t <- x_t + g sqrt(alpha_bar_t) Delta, g = 30, steps 0-63 | deck p. 12; `experiments/blocked/diag/speciation_guidance.py` |
