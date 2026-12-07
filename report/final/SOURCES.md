@@ -34,7 +34,9 @@ its source. Paths are on `sirius/paper` (the base of `alec/paper`) unless anothe
 | Sec. VI-E | partial blockage 1% -> 32%, 5/15 vs 6/15, oracle 8/15 | `results/partial_fresh/summary.md`, `guided_loop.md` |
 
 Not in the paper, on purpose: Xin-Yi's implementation (`xinyi/rerouting`, not read here; Alec's progress document of 2026-11-28 chose not to mix
-it into the main results; to be decided by the team). References were carried over from the proposal and Alec's draft; they were not re-checked.
+it into the main results; to be decided by the team). References were carried over from the proposal and Alec's draft. On 2026-12-06 (`alec/paper-polish`) every entry was
+checked against arXiv (titles and authors of all 13 arXiv papers), Crossref (5 DOIs, page ranges match) and the PMLR and
+CVF pages; each entry's title now links to that page (DOI, PMLR, CVF open access, or arXiv), in `en/` and `zh/`.
 
 ## Added on `alec/paper` (2026-12-06, deck-based version)
 

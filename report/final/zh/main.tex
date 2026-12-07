@@ -225,46 +225,46 @@ B2：只重画（G） & 66 (54\%) & 5 (12\%)\\
 训练后出现预训练 Diffuser 从没见过的东西时，只改变冻结模型的使用方式能走得很远，但只靠模型本身走不到底。预测碰撞触发器决定何时重新规划，在碰撞之前、而且不需要调用网络。在模型内部，一条计划约覆盖 14 格，走廊在去噪早期就决定；拼接、早期拒绝和早期推动由这两个限制导出并提高了成功率，但都不会选走廊。让 A* 选走廊、冻结的 Diffuser 画分段，把更长绕路的成功率从 34\% 提高到 79--86\%，规划时间更少。未来工作：欠驱动机器人（AntMaze）、从传感器建图而不是假设地图已知、用三个以上窗口拼接来处理约 23 格以上的路线、用 $H>384$ 重新训练以确认预算来自训练长度、学出来的引导成本，以及移动或多个障碍物。
 
 \begin{thebibliography}{99}
-\bibitem{janner2022diffuser} M.~Janner, Y.~Du, J.~B. Tenenbaum, and S.~Levine, ``Planning with diffusion for
-flexible behavior synthesis,'' in \emph{Proc. ICML}, PMLR vol.~162, 2022, pp.~9902--9915.
-\bibitem{fu2020d4rl} J.~Fu, A.~Kumar, O.~Nachum, G.~Tucker, and S.~Levine, ``D4RL: Datasets for deep
-data-driven reinforcement learning,'' arXiv:2004.07219, 2020.
-\bibitem{chen2024simple} C.~Chen, F.~Deng, K.~Kawaguchi, C.~Gulcehre, and S.~Ahn, ``Simple hierarchical
-planning with diffusion,'' in \emph{Proc. ICLR}, 2024.
-\bibitem{liu2026dagstl} R.~Liu, A.~Hou, X.~Yu, and X.~Yin, ``DAG-STL: A hierarchical framework for zero-shot
-trajectory planning under signal temporal logic specifications,'' arXiv:2604.18343, 2026.
-\bibitem{yang2026g2sd} N.~Yang, K.~Lee, and S.~Han, ``Graph-guided safe diffuser: Topological graph guidance
-for safe diffusion planning,'' arXiv:2608.09484, 2026.
+\bibitem{janner2022diffuser} M.~Janner, Y.~Du, J.~B. Tenenbaum, and S.~Levine, \href{https://proceedings.mlr.press/v162/janner22a.html}{``Planning with diffusion for
+flexible behavior synthesis,''} in \emph{Proc. ICML}, PMLR vol.~162, 2022, pp.~9902--9915.
+\bibitem{fu2020d4rl} J.~Fu, A.~Kumar, O.~Nachum, G.~Tucker, and S.~Levine, \href{https://arxiv.org/abs/2004.07219}{``D4RL: Datasets for deep
+data-driven reinforcement learning,''} \href{https://arxiv.org/abs/2004.07219}{arXiv:2004.07219}, 2020.
+\bibitem{chen2024simple} C.~Chen, F.~Deng, K.~Kawaguchi, C.~Gulcehre, and S.~Ahn, \href{https://arxiv.org/abs/2401.02644}{``Simple hierarchical
+planning with diffusion,''} in \emph{Proc. ICLR}, 2024.
+\bibitem{liu2026dagstl} R.~Liu, A.~Hou, X.~Yu, and X.~Yin, \href{https://arxiv.org/abs/2604.18343}{``DAG-STL: A hierarchical framework for zero-shot
+trajectory planning under signal temporal logic specifications,''} \href{https://arxiv.org/abs/2604.18343}{arXiv:2604.18343}, 2026.
+\bibitem{yang2026g2sd} N.~Yang, K.~Lee, and S.~Han, \href{https://arxiv.org/abs/2608.09484}{``Graph-guided safe diffuser: Topological graph guidance
+for safe diffusion planning,''} \href{https://arxiv.org/abs/2608.09484}{arXiv:2608.09484}, 2026.
 \bibitem{punyamoorty2025dynamic} V.~Punyamoorty, P.~Jutras-Dub\'e, R.~Zhang, V.~Aggarwal, D.~Conover, and
-A.~Bera, ``Dynamic obstacle avoidance through uncertainty-based adaptive planning with diffusion,'' in
+A.~Bera, \href{https://doi.org/10.1109/IROS60139.2025.11246234}{``Dynamic obstacle avoidance through uncertainty-based adaptive planning with diffusion,''} in
 \emph{Proc. IEEE/RSJ IROS}, 2025, pp.~21368--21373.
-\bibitem{zhou2023adaptive} S.~Zhou \emph{et al.}, ``Adaptive online replanning with diffusion models,'' in
+\bibitem{zhou2023adaptive} S.~Zhou \emph{et al.}, \href{https://arxiv.org/abs/2310.09629}{``Adaptive online replanning with diffusion models,''} in
 \emph{Proc. NeurIPS}, vol.~36, 2023, pp.~44000--44016.
 \bibitem{teshome2025realtime} W.~Teshome, K.~Behzad, O.~Camps, M.~Everett, M.~Siami, and M.~Sznaier,
-``Real-time adaptive motion planning via point cloud-guided, energy-based diffusion and potential fields,''
+\href{https://doi.org/10.1109/LRA.2025.3592048}{``Real-time adaptive motion planning via point cloud-guided, energy-based diffusion and potential fields,''}
 \emph{IEEE Robot. Autom. Lett.}, vol.~10, no.~9, pp.~9160--9167, 2025.
-\bibitem{sridhar2023nomad} A.~Sridhar, D.~Shah, C.~Glossop, and S.~Levine, ``NoMaD: Goal masked diffusion
-policies for navigation and exploration,'' arXiv:2310.07896, 2023.
-\bibitem{ma2024hdp} X.~Ma, S.~Patidar, I.~Haughton, and S.~James, ``Hierarchical diffusion policy for
-kinematics-aware multi-task robotic manipulation,'' in \emph{Proc. IEEE/CVF CVPR}, 2024.
-\bibitem{yu2026haltnav} Z.~Yu, P.~Li, B.~Zhang, and S.~Schwertfeger, ``HaltNav: Reactive visual halting over
-lightweight topological priors for robust vision-language navigation,'' arXiv:2603.12696, 2026.
-\bibitem{hart1968formal} P.~E. Hart, N.~J. Nilsson, and B.~Raphael, ``A formal basis for the heuristic
-determination of minimum cost paths,'' \emph{IEEE Trans. Syst. Sci. Cybern.}, vol.~4, no.~2, pp.~100--107, 1968.
-\bibitem{choi2022perception} J.~Choi, J.~Lee, C.~Shin, S.~Kim, H.~Kim, and S.~Yoon, ``Perception prioritized
-training of diffusion models,'' in \emph{Proc. IEEE/CVF CVPR}, 2022, pp.~11472--11481.
-\bibitem{raya2023spontaneous} G.~Raya and L.~Ambrogioni, ``Spontaneous symmetry breaking in generative diffusion
-models,'' in \emph{Proc. NeurIPS}, vol.~36, 2023.
-\bibitem{biroli2024dynamical} G.~Biroli, T.~Bonnaire, V.~de~Bortoli, and M.~M\'ezard, ``Dynamical regimes of
-diffusion models,'' \emph{Nature Commun.}, vol.~15, 2024, doi:10.1038/s41467-024-54281-3.
-\bibitem{wu2023practical} L.~Wu, B.~L. Trippe, C.~A. Naesseth, D.~M. Blei, and J.~P. Cunningham, ``Practical
-and asymptotically exact conditional sampling in diffusion models,'' in \emph{Proc. NeurIPS}, vol.~36, 2023.
-\bibitem{ma2025inference} N.~Ma \emph{et al.}, ``Inference-time scaling for diffusion models beyond scaling
-denoising steps,'' arXiv:2501.09732, 2025.
-\bibitem{bartal2023multidiffusion} O.~Bar-Tal, L.~Yariv, Y.~Lipman, and T.~Dekel, ``MultiDiffusion: Fusing
-diffusion paths for controlled image generation,'' in \emph{Proc. ICML}, PMLR vol.~202, 2023.
-\bibitem{todorov2012mujoco} E.~Todorov, T.~Erez, and Y.~Tassa, ``MuJoCo: A physics engine for model-based
-control,'' in \emph{Proc. IEEE/RSJ IROS}, 2012, pp.~5026--5033.
+\bibitem{sridhar2023nomad} A.~Sridhar, D.~Shah, C.~Glossop, and S.~Levine, \href{https://arxiv.org/abs/2310.07896}{``NoMaD: Goal masked diffusion
+policies for navigation and exploration,''} \href{https://arxiv.org/abs/2310.07896}{arXiv:2310.07896}, 2023.
+\bibitem{ma2024hdp} X.~Ma, S.~Patidar, I.~Haughton, and S.~James, \href{https://openaccess.thecvf.com/content/CVPR2024/html/Ma_Hierarchical_Diffusion_Policy_for_Kinematics-Aware_Multi-Task_Robotic_Manipulation_CVPR_2024_paper.html}{``Hierarchical diffusion policy for
+kinematics-aware multi-task robotic manipulation,''} in \emph{Proc. IEEE/CVF CVPR}, 2024.
+\bibitem{yu2026haltnav} Z.~Yu, P.~Li, B.~Zhang, and S.~Schwertfeger, \href{https://arxiv.org/abs/2603.12696}{``HaltNav: Reactive visual halting over
+lightweight topological priors for robust vision-language navigation,''} \href{https://arxiv.org/abs/2603.12696}{arXiv:2603.12696}, 2026.
+\bibitem{hart1968formal} P.~E. Hart, N.~J. Nilsson, and B.~Raphael, \href{https://doi.org/10.1109/TSSC.1968.300136}{``A formal basis for the heuristic
+determination of minimum cost paths,''} \emph{IEEE Trans. Syst. Sci. Cybern.}, vol.~4, no.~2, pp.~100--107, 1968.
+\bibitem{choi2022perception} J.~Choi, J.~Lee, C.~Shin, S.~Kim, H.~Kim, and S.~Yoon, \href{https://openaccess.thecvf.com/content/CVPR2022/html/Choi_Perception_Prioritized_Training_of_Diffusion_Models_CVPR_2022_paper.html}{``Perception prioritized
+training of diffusion models,''} in \emph{Proc. IEEE/CVF CVPR}, 2022, pp.~11472--11481.
+\bibitem{raya2023spontaneous} G.~Raya and L.~Ambrogioni, \href{https://arxiv.org/abs/2305.19693}{``Spontaneous symmetry breaking in generative diffusion
+models,''} in \emph{Proc. NeurIPS}, vol.~36, 2023.
+\bibitem{biroli2024dynamical} G.~Biroli, T.~Bonnaire, V.~de~Bortoli, and M.~M\'ezard, \href{https://doi.org/10.1038/s41467-024-54281-3}{``Dynamical regimes of
+diffusion models,''} \emph{Nature Commun.}, vol.~15, 2024, \href{https://doi.org/10.1038/s41467-024-54281-3}{doi:10.1038/s41467-024-54281-3}.
+\bibitem{wu2023practical} L.~Wu, B.~L. Trippe, C.~A. Naesseth, D.~M. Blei, and J.~P. Cunningham, \href{https://arxiv.org/abs/2306.17775}{``Practical
+and asymptotically exact conditional sampling in diffusion models,''} in \emph{Proc. NeurIPS}, vol.~36, 2023.
+\bibitem{ma2025inference} N.~Ma \emph{et al.}, \href{https://arxiv.org/abs/2501.09732}{``Inference-time scaling for diffusion models beyond scaling
+denoising steps,''} \href{https://arxiv.org/abs/2501.09732}{arXiv:2501.09732}, 2025.
+\bibitem{bartal2023multidiffusion} O.~Bar-Tal, L.~Yariv, Y.~Lipman, and T.~Dekel, \href{https://proceedings.mlr.press/v202/bar-tal23a.html}{``MultiDiffusion: Fusing
+diffusion paths for controlled image generation,''} in \emph{Proc. ICML}, PMLR vol.~202, 2023.
+\bibitem{todorov2012mujoco} E.~Todorov, T.~Erez, and Y.~Tassa, \href{https://doi.org/10.1109/IROS.2012.6386109}{``MuJoCo: A physics engine for model-based
+control,''} in \emph{Proc. IEEE/RSJ IROS}, 2012, pp.~5026--5033.
 \end{thebibliography}
 
 \end{document}
