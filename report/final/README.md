@@ -39,6 +39,9 @@ start cell (deck p. 10 "ball held at the start", as in `diag/budget_law.py` and 
 bumped" (p. 3) and "longer episodes" (p. 23) added. Kept on purpose where the deck is loose or inconsistent: 123
 within-budget detour scenarios (p. 19; pp. 10, 12, 13 say 124/165 from an older split, same percentages); "valid"
 instead of the deck's "avoid" for 18-30% and 14 of 64 (these count valid plans; 29 of the 64 avoid the cell).
+`zh/` has the same fixes, plus one translation error corrected: the Fig. 2 caption said the A* route is 12 cells
+long; it is 12 cells longer than the blocked route (deck p. 6: 9 -> 21 cells). All numbers in `zh/` were compared
+paragraph by paragraph with `en/` and match.
 
 Compile: `xelatex main.tex` twice in `en/` or `zh/` (TeX Live 2024 XeLaTeX, used for the PDFs on `alec/paper`), or `tectonic main.tex`.
 `en/` switches to Times-like fonts only under XeTeX, so pdflatex (Overleaf) should also work; not tested here. The
