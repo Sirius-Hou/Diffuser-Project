@@ -52,7 +52,9 @@ within the budget. The learned motion still holds; the route needs a planner.
 \section{Introduction and Related Work}
 A plan sampled for one scene can become infeasible when the scene changes after sampling: the road ahead of an
 autonomous car is suddenly blocked, or a grasped object slips or gets bumped. Following the old plan blindly crashes. A planner
-should detect the change and replan, without retraining, reliably and at low extra compute.
+should detect the change and replan, without retraining, reliably and at low extra compute. This is a deployment
+problem of robot learning: generative planners and policies are trained once on logged data and then run
+frozen~\cite{janner2022diffuser,chi2023diffusion}, so whatever changes after training must be handled at test time.
 
 Diffuser~\cite{janner2022diffuser} plans by denoising an entire state--action trajectory, with the start and goal
 pinned by inpainting. On D4RL Maze2D~\cite{fu2020d4rl} it is trained on navigation data whose only obstacles are
@@ -64,13 +66,16 @@ and to reach a higher success rate at lower compute, changing only planning and 
 
 \textbf{Contributions.}
 (1)~A controlled testbed and a ladder of training-free planning loops around the released Maze2D-Large Diffuser,
-evaluated under pre-registered, paired protocols: replanning alone fails most longer detours (at most 14 of 29).
-(2)~Two limits of the frozen model that explain why: a plan length budget of about 14 cells, and early, random
-corridor commitment during denoising.
-(3)~Three map-free fixes derived from the limits (window stitching, early rejection, early push), each tested; they
-raise success but none chooses the corridor.
+evaluated under pre-registered, paired protocols: replanning alone fails most longer detours (at most 14 of 29;
+Sec.~\ref{sec:replan}).
+(2)~Two limits of the frozen model that explain why (Sec.~\ref{sec:limits}): a plan length budget of about 14 cells,
+predicted from the training data alone, and early, random corridor commitment during denoising; Eq.~\eqref{eq:q}
+links both to the success of resampling.
+(3)~Three map-free fixes derived from the limits (window stitching, early rejection with a closed-form pay-off
+condition, early push), each tested; they raise success but none chooses the corridor (Sec.~\ref{sec:fixres}).
 (4)~A route/motion split: A* picks the corridor and the frozen Diffuser draws it leg by leg, raising longer-detour
-success to 79--86\%; we argue this split is the general lesson when the world changes after training.
+success to 79--86\% (Sec.~\ref{sec:ours}); we argue this split is the general lesson when the world changes after
+training.
 
 \textbf{Diffusion planning with waypoints.} Diffuser supports inpainting at any time step; Hierarchical
 Diffuser~\cite{chen2024simple} and DAG-STL~\cite{liu2026dagstl} chain segments through subgoals, and
@@ -82,7 +87,8 @@ obstacle that appears during execution.
 return~\cite{zhou2023adaptive}; adaptive methods trigger on the model's likelihood~\cite{zhou2023adaptive},
 ensemble uncertainty~\cite{punyamoorty2025dynamic} or tracking error~\cite{liu2026dagstl}, none of which checks
 whether the rest of the plan will hit a new obstacle. Local repulsion~\cite{teshome2025realtime} bends a plan away
-from an obstacle but cannot switch corridors. We trigger on a predicted collision.
+from an obstacle but cannot switch corridors. We trigger on a predicted collision, a check
+that needs no network call.
 
 \textbf{Splitting route and motion.} Others split the problem too: NoMaD~\cite{sridhar2023nomad} takes subgoals
 from a topological graph and generates navigation actions with diffusion, HDP~\cite{ma2024hdp} predicts the next arm
@@ -140,13 +146,21 @@ $N=16$ plans from the current state in one batch and adopt the first that avoids
 \end{algorithmic}
 \end{algorithm}
 
-\textbf{Two limits (hypotheses tested in Sec.~\ref{sec:limits}).} (i)~\emph{Too long.} A Diffuser trained on
+\textbf{Two limits (hypotheses tested in Sec.~\ref{sec:limits}).} Group samples by \emph{corridor} $h$, the
+junction-to-junction corridors a plan passes through; with $\pi_\theta(h)$ the chance that a sample takes $h$ and
+$\nu(h)$ the chance that it is then valid,
+\begin{equation}
+q=\textstyle\sum_{h:\,o\notin h}\pi_\theta(h)\,\nu(h),\label{eq:q}
+\end{equation}
+where $\pi_\theta$ cannot depend on $o$, which the model never sees. (i)~\emph{Too long.} A Diffuser trained on
 $H$-step windows learns how far such windows travel: with $v$ the median step length of its training data, a plan
 covers about $vH$ cells ($v=0.0356$ cells/step gives $vH=13.7$ for Large, close to the median training window of 13.2
-cells). Every plan must end at the goal at step 384, so a detour much longer than ${\sim}14$ cells is out of reach of
-one plan for every $N$. (ii)~\emph{Wrong corridor.} Within the budget, $q>0$, but a sample commits to one corridor
-early in denoising~\cite{raya2023spontaneous,biroli2024dynamical}; if that choice is random, many samples are spent
-on the blocked corridor.
+cells). Every plan must end at the goal at step 384, so $\pi_\theta(h)\approx0$ for corridors much longer than
+${\sim}14$ cells, and no $N$ helps. (ii)~\emph{Wrong corridor.} Within the budget $\pi_\theta(h)>0$, but a sample
+commits to one corridor early in denoising~\cite{raya2023spontaneous,biroli2024dynamical}; if that choice is random,
+many samples are spent on the blocked corridor. Each method below acts on one factor of~\eqref{eq:q}: resampling
+raises $N$, stitching extends the budget, early rejection lowers the cost per sample, the push moves samples toward
+corridors the model already draws, and ours lets A* choose $h$, in legs too short to leave the model a choice.
 
 \subsection{Three map-free fixes}\label{sec:fixes}
 \textbf{Fix 1: window stitching (for ``too long'').} A plan of $L=H+(W{-}1)S$ steps is denoised as one sequence: at
@@ -200,7 +214,7 @@ its plan. The obstacle only triggers replanning and selects plans; it is never u
 
 \section{Experimental Setup}
 \textbf{Environment and model.} We use \texttt{maze2d-large-v1} with the authors' pretrained weights ($H=384$,
-$T=256$), unchanged; the original code is wrapped, not modified. Every corridor is one cell wide. Without an
+$T=256$), unchanged; the original code is wrapped, not modified. Without an
 obstacle, plan-once Diffuser reaches a fixed goal in 28 of 30 episodes; both failures are missed turns, not plans
 through walls.
 
@@ -233,7 +247,7 @@ port whose CPU runs reproduce the virtual machine (B0: 50/50 identical outcomes)
 numbers, so every comparison is paired within one device and devices are never pooled.
 
 \section{Results and Discussion}
-\subsection{Replanning alone fails most detours}
+\subsection{Replanning alone fails most detours}\label{sec:replan}
 
 \begin{figure*}[t]
 \centering
@@ -270,7 +284,8 @@ obstacle in 27 of 29 episodes; replanning every 100 steps (B1) completes 14. Red
 collision (B2) does not raise success on longer detours (10/29; 4 vs.\ 8 discordant against B1, $p=0.39$), but where
 an equally short alternative exists it is both better (15/17 vs.\ 11/17) and 2.6 times cheaper (32 vs.\ 83\,s of
 planning per episode), because it replans only when the plan is about to fail. Redrawing alone, however, cannot
-complete most detours.
+complete most detours. Its 19 failures are 13 obstacle hits and 6 balls stuck on a wall, and success drops with the
+route left: 8 of 17 longer detours with at most 15 cells left, 1 of 11 with 16 or more (post hoc, Fisher $p=0.049$).
 
 \subsection{Why B2 fails: too long, or the wrong corridor}\label{sec:limits}
 
@@ -287,7 +302,7 @@ for a given compute, pooled over the 24 within-budget scenarios (256 samples eac
 \end{figure*}
 
 \textbf{Limit 1: too long.} On the confirmatory set B2 succeeds in only 12\% (5/41) of the scenarios beyond the
-budget. Every plan must end at the goal at step 384; asked for a longer route, the model cuts corners. Without an
+budget. Asked for a longer route, the model cuts corners. Without an
 obstacle, 0, 4, 38 and 43 of 64 plans cut through walls for goals 12, 16, 17 and 18 cells away. With an obstacle
 and the ball at rest (Fig.~\ref{fig:limits}a), a valid detour appears in 233/768 samples when the route left is
 $\le 13$ cells and the detour adds 2--4 cells, still in 140/768 when it adds 8--10 cells, but in only 1/768 when the
@@ -313,14 +328,13 @@ corridor no more often than unrelated samples (0.70 vs.\ 0.70), and the choice i
 training data use the blocked cell (Spearman $|\rho|\le0.21$). In 5 of 24 short-route tests no valid plan appears
 among 64 samples.
 
-\subsection{Three map-free fixes help, but none picks the corridor}
+\subsection{Three map-free fixes help, but none picks the corridor}\label{sec:fixres}
 
 \begin{table}[t]
 \centering
-\caption{Closed loop on the confirmatory scenarios that need a detour. Within: ball-to-goal path $\le 15$ cells
-(123); beyond: $\ge 16$ (41). Each fix row includes the fixes above it. B2, B2-ER and the B2-stitch row marked G ran
-on the Apple GPU (pre-registered; the 123 split is post hoc); the rows marked C ran on the CPU virtual machine
-(exploratory, after the freeze) and give the same-device comparison of ours with stitching.}
+\caption{Closed loop, confirmatory scenarios that need a detour. Within/beyond: ball-to-goal path $\le 15$ (123)
+or $\ge 16$ cells (41). Each fix row adds to the rows above. G: Apple GPU, pre-registered (the 123 split is post
+hoc); C: CPU virtual machine, exploratory, after the freeze.}
 \label{tab:confirm}
 \setlength{\tabcolsep}{4pt}
 \footnotesize
@@ -339,7 +353,7 @@ Ours: A*, corner + lag (C) & \textbf{113 (92\%)} & \textbf{31 (76\%)}\\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{fig_closed_loop_wide.png}
+\includegraphics[width=0.70\textwidth]{fig_closed_loop_wide.png}
 \caption{Stitching beyond the budget: three confirmatory scenarios, recorded closed-loop episodes (Apple GPU). Top:
 B2-ER, which draws only 384-step plans, gets stuck on a wall or hits the obstacle ($\times$). Bottom: B2-stitch adopts a
 576-step stitched plan (dashed) and reaches the goal. Dot: start; triangle: ball when the obstacle (orange square)
@@ -361,35 +375,42 @@ stitched draws hold a valid plan).
 B2-ER succeeds within the budget in \CFinER/\CFinN{} episodes against \CFinBT/\CFinN{} for B2 (\CFinOE{} vs.\
 \CFinOB{} discordant, exact McNemar $p=\CFinP$), with fewer obstacle collisions (\CFinHitER{} vs.\ \CFinHitBT) and
 \CFinNfeCut\% fewer NFE; on the 123 scenarios that need a detour success rises from 54\% to 71\%. Offline, early
-rejection reaches the success of best-of-16 with \ERcurveFrac\% of its compute (Fig.~\ref{fig:limits}c). Beyond the
-budget it cannot help (3/41), but there it detects the missing detour cheaply.
+rejection reaches the success of best-of-16 with \ERcurveFrac\% of its compute (Fig.~\ref{fig:limits}c), and
+$\rho>c$ (Prop.~\ref{prop:er}) holds with room: at step 32, $\rho=\ERoSSRho$ vs.\ $c=\ERoSSCost$ (detours adding 2--4 cells) and
+$\rho=\ERoSLRho$ vs.\ $c=\ERoSLCost$ (8--10 cells), i.e.\ \ERoSSGain{} and \ERoSLGain{} times as many valid plans per NFE.
+Beyond the budget it cannot help (3/41) but stops \ERoLSRej--\ERoLLRej\% of the samples at 13--18\% of the cost,
+detecting the missing detour cheaply.
 
 \textbf{Fix 3: pushing early keeps more detours.} Offline on the 24 within-budget limit tests, pushing the noisy
 sample in steps 0--63 raises valid plans from \GDNone{} to \GDFirst{} of \GDn{} (\GDbetter{} vs.\ \GDworse{}
-scenarios better, $p=\GDp$), in steps 64--127 only to \GDMid: the push must act before the corridor commits. It was
-tested offline only. The gain comes from scenarios in which the model already detours occasionally (3.2 times as many
+scenarios better, $p=\GDp$), in steps 64--127 only to \GDMid: the push must act before the corridor commits. The gain comes from scenarios in which the model already detours occasionally (3.2 times as many
 valid plans when 2--9\% of unguided samples avoid the cell, 0 to 2 of 192 when none does), and beyond the budget all
 variants stay at $\le\GDbeyond\%$: the push amplifies a corridor the model already draws but does not create one.
 
 Each fix removes part of a limit, and each still relies on luck. Stitching cannot choose the corridor, and
 discarding or pushing cannot create a detour the model never draws.
 
-\subsection{A* picks the corridor; Diffuser draws the motion}
+\subsection{A* picks the corridor; Diffuser draws the motion}\label{sec:ours}
 Given the corridor, success rises sharply (Table~\ref{tab:main}). The pre-registered comparison of B2 with ours
 (junction) gives 13 vs.\ 0 discordant pairs ($p=0.0002$; 34\% to 79\%), and the corner version reaches 86\% with no
 obstacle collision and 37\% less planning time than B2 (75 vs.\ 119\,s). Short legs matter: one long plan with A*
 waypoints pinned inside it yields 0/832 valid plans on long detours, because interior pins make the plan jump, while 98\% of the samples drawn
-for short legs avoid the obstacle (1822/1864, corner version, post hoc).
+for short legs avoid the obstacle (1822/1864, corner version, post hoc). The corner
+version's 4 failures are 3 timeouts and 1 ball stuck on a wall, which the lag trigger of Table~\ref{tab:confirm}
+recovers (26/29, exploratory). With success radii of 0.75 and 1.0 cells, B2 stays at 10/29 and ours at 24--26/29
+(pre-registered).
 
 \textbf{Rerun with new sampling noise.} With the original seeds all 350 episodes reproduce outcome and step count.
 With new noise the junction version's gap shrinks to 9 vs.\ 2 in both reruns ($p=0.065$), so the pre-registered
 criterion is \emph{not} met; the corner version stays significant all three times (15, 12 and 13 vs.\ 0;
 $p\le0.0005$). Junction-only legs suffer from the wrong-corridor limit: when the shorter of two corridors between
-junctions is the blocked one, the leg takes it anyway (all 4 obstacle hits of the junction version).
+junctions is blocked, only 8 of 488 leg samples avoid it (96\% when it is open), and these legs cause all 4 obstacle
+hits of the junction version; within a short leg, $\pi_\theta$ in~\eqref{eq:q} sits on the shortest corridor, blocked
+or not.
 
 \textbf{Against the map-free fixes (exploratory).} On the confirmatory set, A* helps most when the corridor must
 change within the budget: ours succeeds in 113/123 against 95/123 for stitching, 24 vs.\ 6 discordant on the same
-device ($p=0.0014$). Beyond the budget, stitching has fixed the length problem and the gap is not significant (31 vs.\
+device ($p=0.0014$). Beyond the budget the gap is not significant (31 vs.\
 25 of 41, 11 vs.\ 5, $p=0.21$); 9 of our 10 failures are timeouts, and with 1200 steps 7 of these 9 reach the goal.
 Stitching fixes the length problem; only A* reliably changes the corridor.
 
@@ -399,7 +420,10 @@ from a noised detour, 87\% of its plans are valid, and its legs complete the A* 
 alone, has two limits, about 14 cells per plan and a corridor fixed by step 32, which resampling, guidance and
 stitching only partly remove. When the world changes after training, keep the frozen model for motion and let a
 separate planner pick the route: A* here, SLAM or a topological graph in general. The Maze2D ball is fully actuated;
-Diffuser's learned motion should matter more on under-actuated robots such as AntMaze.
+Diffuser's learned motion should matter more on under-actuated robots such as AntMaze. Both limits should also
+hold for diffusion policies that generate fixed-length action chunks in receding horizon~\cite{chi2023diffusion}: $vH$
+follows from the training data before deployment, and once the mode is fixed a cheap feasibility check on $\xh$ can
+discard a sample when Prop.~\ref{prop:er} says it pays.
 
 \textbf{Limitations.} A* needs the maze layout. We use one maze and one model. The pre-registered primary effect was
 smaller under new sampling noise, and the reruns share their scenarios, so they cannot be pooled. The 15/16-cell cut
@@ -409,19 +433,20 @@ the fixes is exploratory and pairs devices only row by row.
 
 \section{Conclusion}
 When something a pretrained Diffuser never saw appears after training, changing only how the frozen model is used
-gets far, but not all the way by the model alone. A predicted-collision trigger decides when to replan, before
-contact and without a network call. Inside the model, one plan covers about 14 cells and the corridor is decided
+gets far, but not all the way by the model alone. A predicted-collision trigger replans before contact, without a
+network call. Inside the model, one plan covers about 14 cells and the corridor is decided
 early in denoising; stitching, early rejection and an early push follow from these limits and raise success, but
-none picks the corridor. Letting A* pick the corridor while the frozen Diffuser draws the legs raises longer-detour
-success from 34\% to 79--86\% with less planning time. Future work: under-actuated robots (AntMaze), building the map
-from sensors instead of assuming it, routes longer than about 23 cells with longer episodes and three or more stitched
-windows,
-retraining with $H>384$ to confirm that the budget comes from the training length, learned guidance costs, and
-moving or multiple obstacles.
+none picks the corridor; both limits can be measured before deployment. Letting A* pick the corridor while the frozen Diffuser draws the legs raises longer-detour
+success from 34\% to 79--86\% with less planning time. Future work: under-actuated robots (AntMaze), maps built
+from sensors, routes longer than about 23 cells (longer episodes, three or more stitched windows), retraining with
+$H>384$ to confirm that the budget comes from the training length, learned guidance costs, and moving or multiple
+obstacles.
 
 \begin{thebibliography}{99}
 \bibitem{janner2022diffuser} M.~Janner, Y.~Du, J.~B. Tenenbaum, and S.~Levine, \href{https://proceedings.mlr.press/v162/janner22a.html}{``Planning with diffusion for
 flexible behavior synthesis,''} in \emph{Proc. ICML}, PMLR vol.~162, 2022, pp.~9902--9915.
+\bibitem{chi2023diffusion} C.~Chi \emph{et al.}, \href{https://doi.org/10.15607/RSS.2023.XIX.026}{``Diffusion policy: Visuomotor
+policy learning via action diffusion,''} in \emph{Proc. RSS}, 2023.
 \bibitem{fu2020d4rl} J.~Fu, A.~Kumar, O.~Nachum, G.~Tucker, and S.~Levine, \href{https://arxiv.org/abs/2004.07219}{``D4RL: Datasets for deep
 data-driven reinforcement learning,''} \href{https://arxiv.org/abs/2004.07219}{arXiv:2004.07219}, 2020.
 \bibitem{chen2024simple} C.~Chen, F.~Deng, K.~Kawaguchi, C.~Gulcehre, and S.~Ahn, \href{https://arxiv.org/abs/2401.02644}{``Simple hierarchical
@@ -451,7 +476,7 @@ training of diffusion models,''} in \emph{Proc. IEEE/CVF CVPR}, 2022, pp.~11472-
 \bibitem{raya2023spontaneous} G.~Raya and L.~Ambrogioni, \href{https://arxiv.org/abs/2305.19693}{``Spontaneous symmetry breaking in generative diffusion
 models,''} in \emph{Proc. NeurIPS}, vol.~36, 2023.
 \bibitem{biroli2024dynamical} G.~Biroli, T.~Bonnaire, V.~de~Bortoli, and M.~M\'ezard, \href{https://doi.org/10.1038/s41467-024-54281-3}{``Dynamical regimes of
-diffusion models,''} \emph{Nature Commun.}, vol.~15, 2024, \href{https://doi.org/10.1038/s41467-024-54281-3}{doi:10.1038/s41467-024-54281-3}.
+diffusion models,''} \emph{Nature Commun.}, vol.~15, Art.~no.~9957, 2024.
 \bibitem{wu2023practical} L.~Wu, B.~L. Trippe, C.~A. Naesseth, D.~M. Blei, and J.~P. Cunningham, \href{https://arxiv.org/abs/2306.17775}{``Practical
 and asymptotically exact conditional sampling in diffusion models,''} in \emph{Proc. NeurIPS}, vol.~36, 2023.
 \bibitem{ma2025inference} N.~Ma \emph{et al.}, \href{https://arxiv.org/abs/2501.09732}{``Inference-time scaling for diffusion models beyond scaling

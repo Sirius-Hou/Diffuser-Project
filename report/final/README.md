@@ -43,6 +43,21 @@ instead of the deck's "avoid" for 18-30% and 14 of 64 (these count valid plans; 
 long; it is 12 cells longer than the blocked route (deck p. 6: 9 -> 21 cells). All numbers in `zh/` were compared
 paragraph by paragraph with `en/` and match.
 
+Strengthened for the five grading criteria on `alec/paper-polish` (2026-12-07), still 6 pages, nothing the deck
+says was changed (only additions, and a few repeated sentences cut to make room):
+
+| Criterion | What was added |
+|---|---|
+| Technical depth (30%) | Eq. (1), q = sum over corridors avoiding o of pi(h) nu(h), in Sec. II "Two limits"; each method is mapped to the factor it changes. Prop. 1 is checked with the measured r, rho, c at step 32 (rho/c = 1.9 and 2.5 within the budget). |
+| Experimental validation (25%) | B2 failure modes (13 hits, 6 stuck) and the closed-loop split by route left (8/17 vs 1/11, Fisher p = 0.049); ours (corner) failure modes (3 timeouts, 1 stuck, recovered by the lag trigger: 26/29); pre-registered success-radius check (0.75 and 1.0); junction legs whose shortest corridor is blocked: 8/488 samples clear vs 96% when open. |
+| Originality / insight (15%) | Contributions name what is new (budget predicted from training data alone; a closed-form pay-off condition for early rejection); conclusion: both limits can be measured before deployment. |
+| Relevance to robot learning (10%) | Intro: the deployment problem of frozen generative planners and policies; Discussion: the two limits applied to diffusion policies over action chunks (new reference: Chi et al., RSS 2023, checked on Crossref and doi.org). |
+| Clarity (20%) | Each contribution points to its section; Table II caption shortened; repeated sentences removed. |
+
+To fit 6 pages: Fig. 4 is 0.70 instead of 0.86 text width; the Biroli reference uses its article number (9957,
+from Crossref) instead of the DOI text (the title still links to the DOI). In `zh/` the Table II caption is a little
+shorter than a literal translation, which removes a 5-line gap at the bottom of page 4.
+
 Compile: `xelatex main.tex` twice in `en/` or `zh/` (TeX Live 2024 XeLaTeX, used for the PDFs on `alec/paper`), or `tectonic main.tex`.
 `en/` switches to Times-like fonts only under XeTeX, so pdflatex (Overleaf) should also work; not tested here. The
 Chinese version uses the Fandol fonts that ship with TeX Live and Tectonic.

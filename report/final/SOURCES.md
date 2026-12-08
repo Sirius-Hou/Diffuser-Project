@@ -50,3 +50,18 @@ CVF pages; each entry's title now links to that page (DOI, PMLR, CVF open access
 | Sec. IV-B "Limit 1" | B2 beyond the budget 12% (5/41) | `results/confirm/stitch.md` |
 | Sec. IV-D | short legs: 98% of leg samples avoid the obstacle (1822/1864; corner version, 233 leg plans in 23 scenarios; post hoc) | `experiment_progress/時間預算實驗計畫_2026-11-25.md` section 10.2 (deck p. 16) |
 | Sec. II-A "Fix 3" | push update x_t <- x_t + g sqrt(alpha_bar_t) Delta, g = 30, steps 0-63 | deck p. 12; `experiments/blocked/diag/speciation_guidance.py` |
+
+## Added on `alec/paper-polish` (2026-12-07, grading criteria)
+
+| Paper location | Number(s) | Source |
+|---|---|---|
+| Sec. II "Two limits", Eq. (1) | no new numbers (definitions only) | follows from the definition of a valid sample in Sec. II |
+| Sec. IV-A | B2 on the 29 longer detours: 19 failures = 13 obstacle hits + 6 stuck on a wall | `experiments/blocked/results/main/episodes.csv` (column `failure_reason`, dropped seeds excluded) |
+| Sec. IV-A | B2: 8/17 longer detours with <= 15 cells left vs 1/11 with >= 16, Fisher p = 0.049 (post hoc; n = 28) | `experiments/blocked/results/diag/budget/closed_loop.md`, "main: longer detour" |
+| Sec. IV-C "Fix 2" | at step 32: rho = 0.84, c = 0.44, x1.9 (2-4 extra cells); rho = 0.94, c = 0.37, x2.5 (8-10 extra); beyond the budget 94-100% rejected at 0.13-0.18 of the cost | `numbers.tex` (`\ERoSS*`, `\ERoSL*`, `\ERoLS*`, `\ERoLL*`), from `experiments/blocked/results/diag/early_reject/summary_mps_n256.md` |
+| Sec. IV-D | ours (corner): 4 failures = 3 timeouts + 1 stuck on a wall | `experiments/blocked/results/main/episodes.csv` |
+| Sec. IV-D | ours (corner) + lag trigger 26/29 (rescues seed 1010; exploratory, Mac CPU) | `experiments/blocked/results/main_lag_ours/analysis.md` |
+| Sec. IV-D | success radius 0.75 / 1.0: B2 10/10, corner 25/26, junction 24/24 of 29 (pre-registered secondary 4) | `experiments/blocked/results/main_primary.md` |
+| Sec. IV-D "Rerun" | junction legs whose shortest corridor is blocked: 8/488 samples clear; open: 1111/1152 = 96% | `experiments/blocked/results/diag/budget/closed_loop.md`, "ours: legs" |
+| Sec. I, IV-E | Diffusion Policy reference | Crossref (RSS 2023, doi 10.15607/RSS.2023.XIX.026; 7 authors, so "et al." in IEEE style), doi.org resolves |
+| References | Biroli et al., Nature Commun. vol. 15, Art. no. 9957 | Crossref for doi 10.1038/s41467-024-54281-3 |
