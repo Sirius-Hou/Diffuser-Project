@@ -8,7 +8,7 @@
 这一版只根据专业编辑（professional editor）的 diagnostic feedback 做了 targeted edits。
 
 - **结构不变：** 论文结构（outline）、段落顺序、核心观点（core ideas）、实验数字和图表都没有动。
-- **改动范围：** 一共 14 处，31 行新增、29 行删除。
+- **改动范围：** 一共 14 处（#1–#14），31 行新增、29 行删除；另外按作业要求补上了组员的 full name 和 student ID（#15）。
 - **编译：** 编译后仍为 6 页，没有报错。
 - **新数字：** 所有新出现的数字都来自论文已有的内容（Table I、Sec. IV-D、rerun 段落），或由已有参数直接算出，没有引入新的实验数据。
 
@@ -133,6 +133,27 @@
 2. **Recap-heavy ending：** 原结论按摘要的顺序把 trigger、14 格预算、早期 corridor 选择、三个 fixes 和 34% → 79–86% 又说了一遍。
 3. **漏掉了最关键的解读差异：** junction 版本在新采样噪声下**没有达到** pre-registered criterion（p=0.065），而 corner 版本三次都显著（Sec. IV-D 的 rerun 段落）。这是读者判断结论可靠性最需要的信息，现在写进了结论。
 4. **数字来源：** 10/29、23/29、25/29、75 vs. 119 s 来自 Table I；p=0.065 来自 rerun 段落；113 vs. 95 来自 Table III 和 Sec. IV-D，并标注为 exploratory，和正文保持一致。
+
+### #15 Author block（作者信息，原第 31–32 行）
+
+这一条不属于编辑意见，是作业的格式要求：论文必须列出每位组员的 full name 和 student ID。
+
+- **Before:**
+  ```latex
+  \author{\IEEEauthorblockN{Ke-Ting Wu, Xin-Yi Lin, Ken Chiang, Sirius Hou}
+  \IEEEauthorblockA{ECE 780 Robot Learning, University of Waterloo}}
+  ```
+- **After:**
+  ```latex
+  \author{\IEEEauthorblockN{Ke-Ting Wu (ID: k284wu), Xin-Yi Lin (ID: x64lin), Ken Chiang (ID: k5chiang),
+  Sirius Hou (ID: y45hou)}
+  \IEEEauthorblockA{ECE 780 Robot Learning, University of Waterloo\\
+  \{k284wu, x64lin, k5chiang, y45hou\}@uwaterloo.ca}}
+  ```
+- **Why：**
+  - 作业明确要求在论文上写出所有组员的 full names 和 student IDs。
+  - 我先试了 IEEE 常见的每人一栏（四个 author block，各三行）。那样标题区会多出约 9 行，论文被挤到 7 页，超出 6 页的限制。
+  - 现在的版本把姓名和 ID 写在同一行，邮箱合并成一行，只比原来多一行，论文仍是 6 页。
 
 ---
 
